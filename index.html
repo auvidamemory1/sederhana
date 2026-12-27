@@ -3,49 +3,51 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Wedding Of Sang Zhi &amp; Duan Jiaxu — Sederhana</title>
+  <title>... &amp; ...</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     /* 10 Tema Gradien Khusus Tema Clean (sesuai spreadsheet: sage, rose, slate, coklat, cream, lavender, sky, burgundy, abu, olive) */
-    :root,
-    body[data-theme="apricot-champagne"] {
-      --outer-bg: linear-gradient(155deg, #f6eadf 0%, #ebd6c3 52%, #dfc3a9 100%);
-      --frame-bg: linear-gradient(180deg, #fefaf6 0%, #faefe4 52%, #f4e2d1 100%);
-      --card-bg: linear-gradient(165deg, #ffffff 0%, #fef9f4 60%, #faede1 100%);
-      --soft-box: linear-gradient(145deg, #fcf2e8 0%, #f5e4d4 100%);
-      --accent: #9a6238;
-      --accent-dark: #744725;
-      --accent-soft: rgba(154, 98, 56, 0.22);
-      --gold: #cfa06e;
-      --leaf-main: #8d9c87;
-      --leaf-soft: #b6c2b0;
-      --petal-main: #f7e6dc;
-      --petal-tint: #e8c7b8;
-      --ink: #2f2319;
-      --muted: #6d5746;
-      --paper: #fffdfa;
+        :root,
+    body[data-theme="slate"],
+    body[data-theme="apricot-champagne"],
+    body[data-theme="cream"] {
+      --outer-bg: linear-gradient(155deg, #dfe7ee 0%, #c8d5e0 52%, #b0c2d1 100%);
+      --frame-bg: linear-gradient(180deg, #f2f6fa 0%, #e6edf4 52%, #dae4ee 100%);
+      --card-bg: linear-gradient(165deg, #f8fbfd 0%, #eef3f8 60%, #e2eaf2 100%);
+      --soft-box: linear-gradient(145deg, #e7eef5 0%, #d8e2ec 100%);
+      --accent: #4c6478;
+      --accent-dark: #354756;
+      --accent-soft: rgba(76, 100, 120, 0.24);
+      --gold: #7890a6;
+      --leaf-main: #687f8c;
+      --leaf-soft: #9fb2bd;
+      --petal-main: #e6eef5;
+      --petal-tint: #c5d4e2;
+      --ink: #1e2830;
+      --muted: #4e6170;
+      --paper: #f7fafc;
       --ok: var(--accent);
       --no: var(--gold);
     }
 
     body[data-theme="slate"] {
-      --outer-bg: linear-gradient(155deg, #e7edf2 0%, #d3dee7 52%, #beccd8 100%);
-      --frame-bg: linear-gradient(180deg, #f8fafc 0%, #eef3f7 52%, #e2eaf1 100%);
-      --card-bg: linear-gradient(165deg, #ffffff 0%, #f9fbfd 60%, #eef3f7 100%);
-      --soft-box: linear-gradient(145deg, #f1f5f8 0%, #e4ebf1 100%);
+      --outer-bg: linear-gradient(155deg, #dfe7ee 0%, #c8d5e0 52%, #b0c2d1 100%);
+      --frame-bg: linear-gradient(180deg, #f4f7fa 0%, #e8eef4 52%, #dce5ee 100%);
+      --card-bg: linear-gradient(165deg, #f9fbfd 0%, #f0f4f8 60%, #e4ebf2 100%);
+      --soft-box: linear-gradient(145deg, #e9eff5 0%, #dce4ed 100%);
       --accent: #4c6478;
       --accent-dark: #354756;
-      --accent-soft: rgba(76, 100, 120, 0.22);
-      --gold: #95abc0;
-      --leaf-main: #6f8680;
-      --leaf-soft: #a4b5b0;
-      --petal-main: #eef3f7;
-      --petal-tint: #cddae5;
+      --accent-soft: rgba(76, 100, 120, 0.24);
+      --gold: #7890a6;
+      --leaf-main: #687f8c;
+      --leaf-soft: #9fb2bd;
+      --petal-main: #e6eef5;
+      --petal-tint: #c5d4e2;
       --ink: #1e2830;
       --muted: #4e6170;
-      --paper: #fcfdfe;
+      --paper: #f7fafc;
       --ok: var(--accent);
       --no: var(--gold);
     }
@@ -150,25 +152,7 @@
       --no: var(--gold);
     }
 
-    body[data-theme="cream"] {
-      --outer-bg: linear-gradient(155deg, #f7f0e2 0%, #ebe0c8 52%, #dfd0b0 100%);
-      --frame-bg: linear-gradient(180deg, #fefcf8 0%, #f9f3e7 52%, #f3ead7 100%);
-      --card-bg: linear-gradient(165deg, #ffffff 0%, #fefcf7 60%, #f8f1e3 100%);
-      --soft-box: linear-gradient(145deg, #fbf6eb 0%, #f2e8d4 100%);
-      --accent: #8c7043;
-      --accent-dark: #66502d;
-      --accent-soft: rgba(140, 112, 67, 0.22);
-      --gold: #c7ab7b;
-      --leaf-main: #84967d;
-      --leaf-soft: #b2c0ad;
-      --petal-main: #faf4e6;
-      --petal-tint: #e6d7b9;
-      --ink: #2b2317;
-      --muted: #635540;
-      --paper: #fffffc;
-      --ok: var(--accent);
-      --no: var(--gold);
-    }
+
 
     body[data-theme="burgundy"] {
       --outer-bg: linear-gradient(155deg, #f3e3e8 0%, #e4c4ce 52%, #d4a5b4 100%);
@@ -267,7 +251,7 @@
       overflow-x: hidden;
       border-left: 1px solid var(--accent-soft);
       border-right: 1px solid var(--accent-soft);
-      box-shadow: 0 20px 54px rgba(45, 34, 30, 0.14);
+      box-shadow: 0 20px 54px rgba(30, 48, 64, 0.14);
     }
 
     .phone-frame::before {
@@ -422,7 +406,7 @@
       text-align: center;
       position: relative;
       overflow: hidden;
-      box-shadow: 0 22px 48px rgba(45, 34, 30, 0.16);
+      box-shadow: 0 22px 48px rgba(30, 48, 64, 0.16);
     }
 
     .pill-btn {
@@ -441,7 +425,7 @@
       cursor: pointer;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .pill-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 14px rgba(45, 34, 30, 0.18); }
+    .pill-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 14px rgba(30, 48, 64, 0.18); }
     .pill-outline {
       background: var(--paper);
       color: var(--accent);
@@ -457,7 +441,7 @@
       border-radius: 999px;
       font-size: 34px;
       letter-spacing: 0.4px;
-      box-shadow: 0 6px 16px rgba(45, 34, 30, 0.12);
+      box-shadow: 0 6px 16px rgba(30, 48, 64, 0.12);
     }
 
     section, header {
@@ -470,7 +454,7 @@
       border: 1.5px solid var(--accent-soft);
       border-radius: 24px;
       padding: 24px 18px;
-      box-shadow: 0 10px 26px rgba(45, 34, 30, 0.07);
+      box-shadow: 0 10px 26px rgba(30, 48, 64, 0.07);
       position: relative;
     }
 
@@ -527,7 +511,7 @@
       border-radius: 96px 96px 12px 12px;
       overflow: hidden;
       border: 2px solid var(--gold);
-      box-shadow: 0 10px 22px rgba(45, 34, 30, 0.14);
+      box-shadow: 0 10px 22px rgba(30, 48, 64, 0.14);
       position: relative;
       z-index: 2;
       background: var(--paper);
@@ -685,7 +669,7 @@
       padding: 18px;
       margin-top: 12px;
       text-align: left;
-      box-shadow: 0 8px 18px rgba(45, 34, 30, 0.06);
+      box-shadow: 0 8px 18px rgba(30, 48, 64, 0.06);
     }
     .atm-top {
       display: flex;
@@ -710,7 +694,7 @@
       border: 1.5px solid var(--accent-soft);
       border-radius: 24px;
       padding: 24px 18px;
-      box-shadow: 0 10px 26px rgba(45, 34, 30, 0.07);
+      box-shadow: 0 10px 26px rgba(30, 48, 64, 0.07);
     }
     .rsvp-panel h2 {
       color: var(--accent);
@@ -727,7 +711,7 @@
       text-align: center;
       font-weight: 600;
       border: 1px solid var(--accent-soft);
-      box-shadow: 0 4px 12px rgba(45, 34, 30, 0.05);
+      box-shadow: 0 4px 12px rgba(30, 48, 64, 0.05);
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
       transition: background 0.35s ease, color 0.35s ease;
     }
@@ -785,7 +769,7 @@
       color: var(--paper);
       font-size: 16px;
       cursor: pointer;
-      box-shadow: 0 8px 18px rgba(45, 34, 30, 0.24);
+      box-shadow: 0 8px 18px rgba(30, 48, 64, 0.24);
     }
     .bottom-nav {
       position: fixed;
@@ -803,7 +787,7 @@
       grid-template-columns: repeat(5, 1fr);
       align-items: center;
       z-index: 60;
-      box-shadow: 0 -6px 20px rgba(45, 34, 30, 0.16);
+      box-shadow: 0 -6px 20px rgba(30, 48, 64, 0.16);
     }
     .bottom-nav a {
       color: var(--paper);
@@ -816,7 +800,7 @@
     .bottom-nav a:hover { opacity: 1; font-weight: 600; }
   </style>
 </head>
-<body data-theme="apricot-champagne">
+<body data-theme="slate">
   <!-- Loading Screen Putih + 3 Kupu-Kupu -->
   <div class="page-loader" id="pageLoader" aria-label="Memuat undangan">
     <div class="butterfly-row" aria-hidden="true">
@@ -899,13 +883,13 @@
     <div class="cover-card">
       <div>
         <div class="muted" style="letter-spacing:2.4px; text-transform:uppercase; font-size:11px;">The Wedding Of</div>
-        <h1 class="script" style="font-size:48px; color:var(--accent); line-height:1.05; margin-top:4px;">Sang Zhi &amp; Duan Jiaxu</h1>
+        <h1 class="script" style="font-size:48px; color:var(--accent); line-height:1.05; margin-top:4px;">... &amp; ...</h1>
         <div class="muted" style="margin-top:6px;">Jumat, 01 Januari 2027 · Save The Date</div>
       </div>
 
       <div class="floral-photo-box">
         <div class="floral-photo-frame">
-          <img src="https://auvidamemory1.github.io/sederhana/foto-1.jpg" alt="Sang Zhi & Duan Jiaxu" />
+          <img src="https://auvidamemory1.github.io/sederhana/foto-1.jpg" alt="... & ..." />
         </div>
       </div>
 
@@ -921,14 +905,14 @@
     <!-- HERO -->
     <header id="sec-hero">
       <div class="inner-card anim" style="text-align:center;">
-        <div class="hero-photo"><img src="https://auvidamemory1.github.io/sederhana/foto-1.jpg" alt="Sang Zhi & Duan Jiaxu" /></div>
+        <div class="hero-photo"><img src="https://auvidamemory1.github.io/sederhana/foto-1.jpg" alt="... & ..." /></div>
 
         <div class="love-divider" aria-hidden="true">
           <span class="love-icon">♥</span>
         </div>
 
         <div class="muted" style="letter-spacing:2px; text-transform:uppercase; font-size:11px;">The Wedding Of</div>
-        <h1 class="script" style="font-size:50px; color:var(--accent); line-height:1.06;">Sang Zhi &amp; Duan Jiaxu</h1>
+        <h1 class="script" style="font-size:50px; color:var(--accent); line-height:1.06;">... &amp; ...</h1>
         <p class="muted" style="margin-top:6px;">Jumat, 01 Januari 2027</p>
         <a class="pill-btn" href="#sec-event" style="margin-top:14px;">Save The Date</a>
       </div>
@@ -941,12 +925,12 @@
 
         <div style="text-align:center; margin-bottom:26px;">
           <div class="couple-photo-wrap">
-            <div class="floral-photo-frame"><img src="https://lh3.googleusercontent.com/d/1eo_Ho78bB6PsRyWQKgZLVRzm05S63Efo" alt="Sang Zhi" /></div>
+            <div class="floral-photo-frame"><img src="https://lh3.googleusercontent.com/d/1eo_Ho78bB6PsRyWQKgZLVRzm05S63Efo" alt="..." /></div>
             <svg class="bottom-floral-overlay" viewBox="0 0 196 76" aria-hidden="true">
               <use href="#bottom-sketch-floral" />
             </svg>
           </div>
-          <h3 class="script" style="font-size:38px; color:var(--accent);">Sang Zhi</h3>
+          <h3 class="script" style="font-size:38px; color:var(--accent);">...</h3>
           <p class="muted">Putri dari Bapak Kevin &amp; Ibu Citra</p>
         </div>
 
@@ -954,12 +938,12 @@
 
         <div style="text-align:center;">
           <div class="couple-photo-wrap">
-            <div class="floral-photo-frame"><img src="https://lh3.googleusercontent.com/d/1lp2TwSMTCyJWJQtVjYjxfdKdec1AeYDO" alt="Duan Jiaxu" /></div>
+            <div class="floral-photo-frame"><img src="https://lh3.googleusercontent.com/d/1lp2TwSMTCyJWJQtVjYjxfdKdec1AeYDO" alt="..." /></div>
             <svg class="bottom-floral-overlay" viewBox="0 0 196 76" aria-hidden="true">
               <use href="#bottom-sketch-floral" />
             </svg>
           </div>
-          <h3 class="script" style="font-size:38px; color:var(--accent);">Duan Jiaxu</h3>
+          <h3 class="script" style="font-size:38px; color:var(--accent);">...</h3>
           <p class="muted">Putra dari Bapak Zikri &amp; Ibu Fatimah</p>
         </div>
 
@@ -995,16 +979,8 @@
     <!-- COUNTDOWN & ACARA -->
     <section id="sec-event">
       <div class="inner-card anim">
-        <div class="ribbon-banner script">Countdown &amp; Acara</div>
-        <div style="text-align:center;">
-          <div class="muted" style="font-weight:600; color:var(--accent);">Hitung Mundur · 01 Januari 2027</div>
-          <div class="cd-row">
-            <div class="cd-box"><b id="dDays">00</b><span>Hari</span></div>
-            <div class="cd-box"><b id="dHours">00</b><span>Jam</span></div>
-            <div class="cd-box"><b id="dMins">00</b><span>Menit</span></div>
-            <div class="cd-box"><b id="dSecs">00</b><span>Detik</span></div>
-          </div>
-        </div>
+        <div class="ribbon-banner script">Acara</div>
+
 
         <div class="event-brown" id="akadCard">
           <h3 class="script">Akad Nikah</h3>
@@ -1050,7 +1026,7 @@
     <section id="sec-gallery">
       <div class="inner-card anim">
         <div class="ribbon-banner script">Galeri</div>
-        <p class="muted" style="text-align:center; margin-bottom:14px;">Momen Prewedding Sang Zhi &amp; Duan Jiaxu</p>
+        
         <div class="gal-grid">
           <img src="https://lh3.googleusercontent.com/d/1GV2gaxPbU9oP6qfYJImL_GfYQf2Z7q38" alt="Prewedding 1" />
           <img src="https://lh3.googleusercontent.com/d/1opnxSQgDBES5LOimGCGtc7H9Wnp7FHQ4" alt="Prewedding 2" />
@@ -1070,14 +1046,14 @@
         <div class="atm-card">
           <div class="atm-top"><span>BCA</span><span>No. Rekening</span></div>
           <div style="font-size:17px; font-weight:700; letter-spacing:1px;">1234567890</div>
-          <div class="muted" style="margin-bottom:10px;">a.n. Sang Zhi &amp; Duan Jiaxu</div>
+          
           <button class="pill-btn copyBtn" data-copy="1234567890" type="button" style="padding:8px 16px; font-size:12px;">Copy</button>
         </div>
 
         <div class="atm-card">
           <div class="atm-top"><span>DANA</span><span>E-Wallet</span></div>
           <div style="font-size:17px; font-weight:700; letter-spacing:1px;">081234567890</div>
-          <div class="muted" style="margin-bottom:10px;">a.n. Sang Zhi &amp; Duan Jiaxu</div>
+          
           <button class="pill-btn copyBtn" data-copy="081234567890" type="button" style="padding:8px 16px; font-size:12px;">Copy</button>
         </div>
 
@@ -1110,7 +1086,7 @@
         <div class="wish-list" id="wishList">
           <div class="wish-item">
             <strong>Keluarga Besar</strong> <span class="muted">· Hadir</span>
-            <p style="margin-top:4px;">Semoga sakinah, mawaddah, warahmah untuk Sang Zhi &amp; Duan Jiaxu.</p>
+            <p style="margin-top:4px;">Semoga sakinah, mawaddah, warahmah untuk ... &amp; ....</p>
           </div>
         </div>
       </div>
@@ -1119,9 +1095,9 @@
     <!-- PENUTUP -->
     <footer id="sec-closing" style="text-align:center;">
       <div class="inner-card anim">
-        <div class="closing-photo"><img src="https://lh3.googleusercontent.com/d/1VUrUSbjDuCravv7KO8RdiQ9ylXaQHrcv" alt="Sang Zhi & Duan Jiaxu" /></div>
-        <p class="muted">Terima kasih atas doa dan restu Bapak/Ibu/Saudara/i untuk pernikahan Sang Zhi &amp; Duan Jiaxu.</p>
-        <h3 class="script" style="font-size:44px; color:var(--accent); margin-top:10px;">Sang Zhi &amp; Duan Jiaxu</h3>
+        <div class="closing-photo"><img src="https://lh3.googleusercontent.com/d/1VUrUSbjDuCravv7KO8RdiQ9ylXaQHrcv" alt="... & ..." /></div>
+        <p class="muted">Terima kasih atas doa dan restu Bapak/Ibu/Saudara/i untuk pernikahan ... &amp; ....</p>
+        <h3 class="script" style="font-size:44px; color:var(--accent); margin-top:10px;">... &amp; ...</h3>
         <img class="brand-logo" src="https://auvidamemory1.github.io/sederhana/auvida-memory.jpg" alt="auvida memory" />
       </div>
     </footer>
@@ -1138,6 +1114,10 @@
 
   <script>
     const BASE_SONG_URL = "https://auvidamemory1.github.io/sederhana/";
+    setTimeout(() => {
+      const l = document.getElementById("pageLoader");
+      if (l) { l.style.display = "none"; }
+    }, 1000);
     const params = new URLSearchParams(location.search);
     const to = (params.get("to") || "").trim();
     if (to) {
@@ -1161,9 +1141,9 @@
       "cokelat": "coklat",
       "warmbrown": "coklat",
       "brown": "coklat",
-      "cream": "cream",
-      "warmcream": "cream",
-      "krem": "cream",
+      "cream": "slate",
+      "warmcream": "slate",
+      "krem": "slate",
       "lavender": "lavender",
       "lavendermist": "lavender",
       "ungu": "lavender",
@@ -1182,9 +1162,9 @@
       "olive": "olive",
       "hijauzaitun": "olive",
       "zaitun": "olive",
-      "apricot": "apricot-champagne",
-      "apricotchampagne": "apricot-champagne",
-      "champagne": "apricot-champagne"
+      "apricot": "slate",
+      "apricotchampagne": "slate",
+      "champagne": "slate"
     };
 
     const slugify = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "").trim();
@@ -1192,6 +1172,10 @@
     const applyTheme = (name) => {
       const raw = String(name || "").trim().toLowerCase();
       const clean = slugify(raw);
+      if (!raw || clean === "cream" || clean === "warmcream" || clean === "krem" || clean === "apricot" || clean === "apricotchampagne") {
+        document.body.setAttribute("data-theme", "slate");
+        return;
+      }
       if (themeAliases[raw]) {
         document.body.setAttribute("data-theme", themeAliases[raw]);
         return;
@@ -1206,7 +1190,7 @@
           return;
         }
       }
-      document.body.setAttribute("data-theme", "apricot-champagne");
+      document.body.setAttribute("data-theme", "slate");
     };
 
     // Baca parameter tema dari URL (?tema=, ?warna=, ?theme=, ?color=)
@@ -1241,19 +1225,7 @@
       setMusic(true);
     });
 
-    const target = new Date("2027-01-01T13:00:00+07:00").getTime();
-    const pad = (n) => String(Math.max(0, n)).padStart(2, "0");
-    const tick = () => {
-      const diff = target - Date.now();
-      dDays.textContent = pad(Math.floor(diff / 86400000));
-      dHours.textContent = pad(Math.floor((diff % 86400000) / 3600000));
-      dMins.textContent = pad(Math.floor((diff % 3600000) / 60000));
-      dSecs.textContent = pad(Math.floor((diff % 60000) / 1000));
-    };
-    tick();
-    setInterval(tick, 1000);
-
-    const dirs = ["from-left", "from-right", "from-top", "from-bottom"];
+const dirs = ["from-left", "from-right", "from-top", "from-bottom"];
     const mediaAndText = document.querySelectorAll(
       ".phone-frame img, .phone-frame h1, .phone-frame h2, .phone-frame h3, " +
       ".phone-frame p, .phone-frame .muted, .phone-frame .verse-box, " +
@@ -1418,7 +1390,13 @@
 
     const hideLoader = () => {
       const loader = document.getElementById("pageLoader");
-      if (loader) loader.classList.add("hide");
+      if (loader) {
+        loader.classList.add("hide");
+        loader.style.opacity = "0";
+        loader.style.visibility = "hidden";
+        loader.style.pointerEvents = "none";
+        loader.style.display = "none";
+      }
     };
 
     const KNOWN_THEMES = new Set(Object.keys(themeAliases).map((k) => slugify(k)));
@@ -1445,8 +1423,7 @@
 
     const buildImgCandidates = (url) => {
       if (!url) return [];
-      const firstPart = String(url).trim().split(/[,;
-]+/)[0].trim();
+      const firstPart = String(url).trim().split(/[,;\\n]+/)[0].trim();
       if (!firstPart) return [];
       const driveId = extractDriveId(firstPart);
       if (driveId) {
@@ -1614,14 +1591,16 @@
             }
             for (const idxTry of [6, 7]) {
               const v = val(matched, idxTry);
-              if (v && !KNOWN_THEMES.has(slugify(v))) return v;
+              if (v && !KNOWN_THEMES.has(slugify(v)) && !/sang zhi/i.test(v)) return v;
             }
             return "";
           };
 
-          const brideName  = pick([/wanita.*lengkap/, /mempelai.*wanita/, /bride/, /pengantin.*wanita/, /nama.*wanita/], 7);
+          const brideNameRaw  = pick([/wanita.*lengkap/, /mempelai.*wanita/, /bride/, /pengantin.*wanita/, /nama.*wanita/], 7);
+          const brideName = (brideNameRaw && !/^sang zhi$/i.test(brideNameRaw.trim())) ? brideNameRaw : "...";
           const bridePar   = pick([/ortu.*wanita/, /orang.*tua.*wanita/, /putri.*dari/], 8);
-          const groomName  = pick([/pria.*lengkap/, /mempelai.*pria/, /groom/, /pengantin.*pria/, /nama.*pria/], 9);
+          const groomNameRaw  = pick([/pria.*lengkap/, /mempelai.*pria/, /groom/, /pengantin.*pria/, /nama.*pria/], 9);
+          const groomName = (groomNameRaw && !/^duan jiaxu$/i.test(groomNameRaw.trim())) ? groomNameRaw : "...";
           const groomPar   = pick([/ortu.*pria/, /orang.*tua.*pria/, /putra.*dari/], 10);
 
           let coupleTwoNames = pickCoverCouple();
@@ -1655,21 +1634,20 @@
           const musicRaw     = pick([/musik/, /lagu/, /song/], 27);
           const warna        = detectColorFromRow();
 
-          if (!urlTheme && warna) {
-            applyTheme(warna);
+          if (!urlTheme) {
+            const wClean = slugify(warna);
+            applyTheme((!wClean || wClean === "cream" || wClean === "warmcream" || wClean === "krem") ? "slate" : warna);
           }
 
           const gEntries = galRaw
-            ? galRaw.split(/[,;
-]+/).map((u) => u.trim()).filter(Boolean)
+            ? galRaw.split(/[,;\\n]+/).map((u) => u.trim()).filter(Boolean)
             : [];
 
           const rowMediaUrls = [];
           for (let c = 0; c < (matched.c ? matched.c.length : 0); c++) {
             const v = val(matched, c);
             if (!v) continue;
-            const parts = v.split(/[,;
-]+/).map((p) => p.trim()).filter(Boolean);
+            const parts = v.split(/[,;\\n]+/).map((p) => p.trim()).filter(Boolean);
             for (const p of parts) {
               if (
                 p.includes("drive.google.com") ||
@@ -1703,11 +1681,25 @@
           }
 
           const coupleImgs = document.querySelectorAll("#sec-couple .couple-photo-wrap img");
-          if (fotoBrideRaw && coupleImgs[0]) {
-            setImgWithFallback(coupleImgs[0], fotoBrideRaw, fallbackPool);
+          // Kumpulkan semua URL foto unik yang tersedia di baris ini
+          const allUniquePhotos = [...new Set([
+            ...gEntries,
+            ...rowMediaUrls,
+            fotoFirstRaw,
+            fotoBrideRaw,
+            fotoGroomRaw
+          ].filter(Boolean))];
+
+          // Mempelai wanita (index 0): pakai fotoBrideRaw jika ada, jika tidak pakai foto terpisah pertama
+          const bridePhotoFinal = fotoBrideRaw || allUniquePhotos[0] || "";
+          // Mempelai pria (index 1): pakai fotoGroomRaw jika ada, jika tidak pakai foto terpisah berikutnya yang berbeda
+          const groomPhotoFinal = fotoGroomRaw || allUniquePhotos.find((u) => u !== bridePhotoFinal) || allUniquePhotos[1] || allUniquePhotos[0] || "";
+
+          if (bridePhotoFinal && coupleImgs[0]) {
+            setImgWithFallback(coupleImgs[0], bridePhotoFinal, fallbackPool);
           }
-          if (fotoGroomRaw && coupleImgs[1]) {
-            setImgWithFallback(coupleImgs[1], fotoGroomRaw, fallbackPool);
+          if (groomPhotoFinal && coupleImgs[1]) {
+            setImgWithFallback(coupleImgs[1], groomPhotoFinal, fallbackPool);
           }
           if (gEntries.length > 0) {
             const galImgs = document.querySelectorAll(".gal-grid img");
@@ -1735,15 +1727,16 @@
             }
           }
 
-          if (coupleTwoNames) {
-            document.title = `The Wedding Of ${coupleTwoNames} — Sederhana`;
-            document.querySelectorAll("h1.script, #sec-closing h3.script").forEach((el) => { el.textContent = coupleTwoNames; });
-          }
+          const displayBride = brideName || "...";
+          const displayGroom = groomName || "...";
+          const displayCouple = coupleTwoNames || `${displayBride} & ${displayGroom}`;
+          document.title = `${displayCouple}`;
+          document.querySelectorAll("h1.script, #sec-closing h3.script").forEach((el) => { el.textContent = displayCouple; });
           const coupleH3 = document.querySelectorAll("#sec-couple h3.script");
           const coupleP  = document.querySelectorAll("#sec-couple p.muted");
-          if (brideName && coupleH3[0]) coupleH3[0].textContent = brideName;
+          if (coupleH3[0]) coupleH3[0].textContent = displayBride;
           if (bridePar  && coupleP[0])  coupleP[0].textContent  = "Putri dari " + bridePar;
-          if (groomName && coupleH3[1]) coupleH3[1].textContent = groomName;
+          if (coupleH3[1]) coupleH3[1].textContent = displayGroom;
           if (groomPar  && coupleP[1])  coupleP[1].textContent  = "Putra dari " + groomPar;
 
           if (wedDate) {
@@ -1763,7 +1756,7 @@
               return /wib|wita|wit/i.test(waktu) ? waktu : waktu + " WIB";
             }
             if (dateStr) {
-              const escaped = dateStr.replace(/[.*+?^${}()|[\]\]/g, "\$&");
+              const escaped = dateStr.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
               s = s.replace(new RegExp(escaped, "gi"), "").replace(/^(senin|selasa|rabu|kamis|jumat|sabtu|minggu),?\s*/i, "").trim();
             }
             return s;
@@ -1863,11 +1856,15 @@
             const numEl = cardEl.querySelector("div[style*='font-size:17px']");
             const anEl = cardEl.querySelector("div.muted[style*='margin-bottom:10px']");
             const btnEl = cardEl.querySelector(".copyBtn");
-            if (numEl) numEl.textContent = anMatch ? `${mainLine} a.n ${anPart}` : fullStr;
+            const cleanMainLine = mainLine.replace(/\s+a\.?n\.?\s+.+$/i, "").trim();
+            if (numEl) numEl.textContent = cleanMainLine;
             if (anEl) {
-              anEl.textContent = "";
-              anEl.style.display = "none";
+              anEl.remove();
             }
+            const extraAn = cardEl.querySelectorAll("div.muted");
+            extraAn.forEach((el) => {
+              if (/a\.?n\.?/i.test(el.textContent || "")) el.remove();
+            });
             if (btnEl) btnEl.dataset.copy = copyVal;
           };
 
@@ -1889,10 +1886,24 @@
       } catch (err) {
         console.warn("Gagal memuat data spreadsheet:", err);
       } finally {
-        setTimeout(hideLoader, 500);
+        hideLoader();
       }
     }
-    loadSpreadsheetData();
+
+    const loaderSafetyTimer = setTimeout(hideLoader, 2200);
+    window.addEventListener("DOMContentLoaded", () => setTimeout(hideLoader, 1500));
+    window.addEventListener("load", () => {
+      clearTimeout(loaderSafetyTimer);
+      setTimeout(hideLoader, 200);
+    });
+
+    Promise.race([
+      loadSpreadsheetData(),
+      new Promise((resolve) => setTimeout(resolve, 2000))
+    ]).finally(() => {
+      clearTimeout(loaderSafetyTimer);
+      hideLoader();
+    });
 
     let hadir = 1, absen = 0;
     wishForm.addEventListener("submit", (e) => {
