@@ -1102,18 +1102,51 @@
     }
 
     // Muat & cocokkan seluruh data dari Google Spreadsheet sebelum menampilkan konten utama
+    function fetchGvizWithTimeout(url, timeoutMs = 1800) {
+      return new Promise((resolve, reject) => {
+        let settled = false;
+        const timer = setTimeout(() => {
+          if (!settled) {
+            settled = true;
+            reject(new Error("timeout"));
+          }
+        }, timeoutMs);
+
+        if (window.fetch) {
+          fetch(url, { cache: "no-store" })
+            .then((r) => r.text())
+            .then((txt) => {
+              if (!settled) {
+                settled = true;
+                clearTimeout(timer);
+                resolve(txt);
+              }
+            })
+            .catch((err) => {
+              if (!settled) {
+                settled = true;
+                clearTimeout(timer);
+                reject(err);
+              }
+            });
+        } else {
+          settled = true;
+          clearTimeout(timer);
+          reject(new Error("no fetch"));
+        }
+      });
+    }
+
     async function loadSheetData() {
+      const safetyTimer = setTimeout(finishHydration, 2000);
       if (!SHEET_ID) {
+        clearTimeout(safetyTimer);
         finishHydration();
         return;
       }
       const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?sheet=${encodeURIComponent(SHEET_NAME)}&tqx=out:json&_=${Date.now()}`;
       try {
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 2200);
-        const resp = await fetch(url, { signal: controller.signal });
-        clearTimeout(timer);
-        const rawText = await resp.text();
+        const rawText = await fetchGvizWithTimeout(url, 1800);
         const sIdx = rawText.indexOf("{");
         const eIdx = rawText.lastIndexOf("}");
         if (sIdx === -1 || eIdx === -1) return;
@@ -1474,6 +1507,7 @@
       } catch (_) {
         // Tetap gunakan data default bila jaringan atau sheet tidak dapat diakses
       } finally {
+        clearTimeout(safetyTimer);
         finishHydration();
       }
     }
@@ -1492,6 +1526,9 @@
       });
     });
 
+    window.addEventListener("load", () => {
+      setTimeout(finishHydration, 600);
+    });
     loadSheetData();
   </script>
 </body>
