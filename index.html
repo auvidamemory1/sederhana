@@ -341,13 +341,13 @@
     }
     .anim.in, .m-enter.in {
       opacity: 1;
-      animation-duration: 1.25s;
+      animation-duration: 2.15s;
       animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
       animation-fill-mode: both;
     }
     .phone-frame img.m-enter.in,
     .cover-card img.m-enter.in {
-      animation-duration: 1.95s;
+      animation-duration: 2.9s;
       animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
     }
     .from-left.in   { animation-name: enterLeft; }
@@ -1286,7 +1286,7 @@
 
     mediaAndText.forEach((el, idx) => {
       el.classList.add("m-enter", dirs[idx % dirs.length]);
-      el.style.animationDelay = ((idx % 3) * 0.14) + "s";
+      el.style.animationDelay = ((idx % 3) * 0.24) + "s";
     });
 
     const animEls = document.querySelectorAll(".anim, .m-enter");
@@ -1705,8 +1705,8 @@
           const fotoBrideRaw = pick([/foto.*wanita/, /foto.*bride/], 18);
           const fotoGroomRaw = pick([/foto.*pria/, /foto.*groom/], 19);
           const galRaw       = pick([/galeri/, /gallery/, /foto.*prewed/], 20);
-          const bank1        = pick([/rekening.*1/, /bank.*1/, /no.*rek.*1/, /rekening/, /no.*rek/], 21);
-          const bank2        = pick([/rekening.*2/, /bank.*2/, /no.*rek.*2/, /ewallet/, /e-wallet/], 22);
+          const bank1        = pick([/rekening.*1/, /bank.*1/, /no.*rek.*1/, /atas.*nama.*1/, /rekening/, /no.*rek/], 22);
+          const bank2        = pick([/rekening.*2/, /bank.*2/, /no.*rek.*2/, /atas.*nama.*2/, /ewallet/, /e-wallet/], 23);
           const giftAddr     = pick([/kado/, /alamat.*kado/, /penerima/], 23);
           const story1       = pick([/cerita.*1/, /awal/], 24);
           const story2       = pick([/cerita.*2/, /lamaran/], 25);
@@ -1911,22 +1911,29 @@
           const atmCard2 = document.getElementById("atmCard2");
           const renderRekCard = (cardEl, rawRek) => {
             if (!cardEl || !rawRek) return;
-            const fullStr = String(rawRek).trim();
+            let fullStr = String(rawRek).trim();
+            // Bersihkan prefix aneh seperti "?id " jika ada
+            fullStr = fullStr.replace(/^[^A-Za-z0-9]*id\s+/i, "").trim();
+
             const anMatch = fullStr.match(/^(.*?)\s+(?:a\.?n\.?|atas nama)\s+(.+)$/i);
-            const mainLine = anMatch ? anMatch[1].trim() : fullStr;
+            let mainLine = anMatch ? anMatch[1].trim() : fullStr;
             const anPart = anMatch ? anMatch[2].trim() : "";
+
+            // Ambil nama bank di awal, lalu buang pengulangan nama bank yang sama persis di depannya
             const firstTokenMatch = mainLine.match(/^([A-Za-zÀ-ÿ0-9_-]+)\s+(.+)$/);
             const bankLabel = firstTokenMatch ? firstTokenMatch[1] : "Rekening";
-            const numOnlyMatch = mainLine.match(/([0-9][0-9\s-]{4,})/);
-            const copyVal = numOnlyMatch ? numOnlyMatch[1].trim() : (firstTokenMatch ? firstTokenMatch[2].trim() : mainLine);
+            let restLine = firstTokenMatch ? firstTokenMatch[2].trim() : mainLine;
+            restLine = restLine.replace(new RegExp(`^(?:${bankLabel}\s*)+`, "i"), "").trim();
+
+            const numOnlyMatch = restLine.match(/([0-9][0-9\s-]{4,})/);
+            const copyVal = numOnlyMatch ? numOnlyMatch[1].trim() : restLine;
 
             const bankEl = cardEl.querySelector(".atm-bank");
             const numEl = cardEl.querySelector(".atm-num");
             const btnEl = cardEl.querySelector(".copyBtn");
-            const cleanNumLine = mainLine.replace(new RegExp(`^${bankLabel}\s+`, "i"), "").trim();
 
             if (bankEl) bankEl.textContent = bankLabel.toUpperCase();
-            if (numEl) numEl.textContent = anMatch ? `${cleanNumLine} a.n ${anPart}` : cleanNumLine;
+            if (numEl) numEl.textContent = anMatch ? `${restLine} a.n ${anPart}` : restLine;
             if (btnEl) btnEl.dataset.copy = copyVal;
             cardEl.style.display = "block";
           };
