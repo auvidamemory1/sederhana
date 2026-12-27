@@ -201,12 +201,21 @@
       position: fixed;
       inset: 0;
       z-index: 95;
-      background: #000000;
-      color: #ffffff;
+      background: var(--base-dark, #09121a);
+      color: var(--ink-accent, #d4e5f4);
       display: grid;
       place-items: center;
-      font-size: 28px;
+      font-size: 30px;
       transition: none;
+    }
+    .loader-flowers {
+      display: inline-block;
+      letter-spacing: 6px;
+      animation: flowerPulse 1.35s ease-in-out infinite;
+    }
+    @keyframes flowerPulse {
+      0%, 100% { transform: scale(0.92) rotate(-4deg); opacity: 0.65; }
+      50%      { transform: scale(1.1) rotate(4deg); opacity: 1; }
     }
     .preloader.hide { display: none; }
 
@@ -336,13 +345,13 @@
     /* Efek masuk teks dan foto */
     .anim-rise, .anim-left, .anim-right, .anim-zoom {
       opacity: 0;
-      transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s ease;
+      transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s ease;
       will-change: transform, opacity;
     }
-    .anim-rise { transform: translateY(32px); }
-    .anim-left { transform: translateX(-38px); }
-    .anim-right { transform: translateX(38px); }
-    .anim-zoom { transform: translateY(18px) scale(0.95); }
+    .anim-rise { transform: translateY(36px); }
+    .anim-left { transform: translateX(-42px); }
+    .anim-right { transform: translateX(42px); }
+    .anim-zoom { transform: translateY(20px) scale(0.93); }
     .anim-rise.in, .anim-left.in, .anim-right.in, .anim-zoom.in {
       opacity: 1;
       transform: translate3d(0, 0, 0) scale(1);
@@ -473,7 +482,7 @@
     <div class="b-fly" style="top:78%; left:18%; --dur:11.2s; font-size:14px;"><span>🦋</span></div>
   </div>
 
-  <div class="preloader" id="preloader" aria-label="Memuat">🤍🤍🤍</div>
+  <div class="preloader" id="preloader" aria-label="Memuat"><span class="loader-flowers">✿ ❀ ✿</span></div>
   <audio id="bgMusic" src="shower.mp3" preload="metadata" loop></audio>
 
   <div class="cover" id="cover">
