@@ -383,6 +383,7 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
     }
     .butterfly-row {
       display: flex;
@@ -1276,7 +1277,7 @@
 
     const dirs = ["from-left", "from-right", "from-top", "from-bottom"];
     const mediaAndText = document.querySelectorAll(
-      ".phone-frame img, .phone-frame h1, .phone-frame h2, .phone-frame h3, " +
+      "img, .bottom-floral-overlay, .phone-frame h1, .phone-frame h2, .phone-frame h3, " +
       ".phone-frame p, .phone-frame .muted, .phone-frame .verse-box, " +
       ".phone-frame .ribbon-banner, .phone-frame .timeline-item, .phone-frame .cd-box, " +
       ".phone-frame .event-brown, .phone-frame .atm-card, .phone-frame .gift-address, " +
@@ -1451,7 +1452,7 @@
       return BASE_SONG_URL + rawStr.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") + ".mp3";
     };
 
-    const waitForKeyImages = (timeoutMs = 4000) => {
+    const waitForKeyImages = (timeoutMs = 1200) => {
       const imgs = Array.from(document.querySelectorAll(".cover-card .floral-photo-frame img, .hero-photo img, #sec-couple .floral-photo-frame img, .story-photo img, .gal-grid img, .closing-photo img"));
       if (!imgs.length) return Promise.resolve();
       const promises = imgs.map((img) => {
@@ -1938,11 +1939,25 @@
             cardEl.style.display = "block";
           };
 
+          const splitRekEntries = (raw) => {
+            const s = String(raw || "").trim();
+            if (!s || s === "-") return [];
+            // Jika ada pemisah jelas antar 2 rekening (mis. " | ", " ; ", baris baru, atau " / " di luar nomor rek)
+            const parts = s.split(/\s*(?:\n+|;|\|\|)\s*/).map((p) => p.trim()).filter(Boolean);
+            return parts.length ? parts : [s];
+          };
+
+          const rawCandidates = [
+            ...splitRekEntries(bank1),
+            ...splitRekEntries(bank2)
+          ];
+
           const uniqueReks = [];
-          for (const r of [bank1, bank2]) {
+          for (const r of rawCandidates) {
             const clean = String(r || "").trim();
             if (!clean || clean === "-") continue;
-            if (!uniqueReks.some((existing) => existing.toLowerCase() === clean.toLowerCase())) {
+            const norm = clean.replace(/^[^A-Za-z0-9]*id\s+/i, "").toLowerCase();
+            if (!uniqueReks.some((existing) => existing.replace(/^[^A-Za-z0-9]*id\s+/i, "").toLowerCase() === norm)) {
               uniqueReks.push(clean);
             }
           }
@@ -1963,7 +1978,7 @@
       } catch (err) {
         console.warn("Gagal memuat data spreadsheet:", err);
       } finally {
-        await waitForKeyImages(4000);
+        await waitForKeyImages(1200);
         hideLoader();
       }
     }
