@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
-    /* 10 Tema Gradien Khusus Tema Clean */
+    /* 10 Tema Gradien Khusus Tema Clean (sesuai spreadsheet: sage, rose, slate, coklat, cream, lavender, sky, burgundy, abu, olive) */
     :root,
     body[data-theme="apricot-champagne"] {
       --outer-bg: linear-gradient(155deg, #f6eadf 0%, #ebd6c3 52%, #dfc3a9 100%);
@@ -30,7 +30,27 @@
       --no: var(--gold);
     }
 
-    body[data-theme="lavender-mist"] {
+    body[data-theme="slate"] {
+      --outer-bg: linear-gradient(155deg, #e7edf2 0%, #d3dee7 52%, #beccd8 100%);
+      --frame-bg: linear-gradient(180deg, #f8fafc 0%, #eef3f7 52%, #e2eaf1 100%);
+      --card-bg: linear-gradient(165deg, #ffffff 0%, #f9fbfd 60%, #eef3f7 100%);
+      --soft-box: linear-gradient(145deg, #f1f5f8 0%, #e4ebf1 100%);
+      --accent: #4c6478;
+      --accent-dark: #354756;
+      --accent-soft: rgba(76, 100, 120, 0.22);
+      --gold: #95abc0;
+      --leaf-main: #6f8680;
+      --leaf-soft: #a4b5b0;
+      --petal-main: #eef3f7;
+      --petal-tint: #cddae5;
+      --ink: #1e2830;
+      --muted: #4e6170;
+      --paper: #fcfdfe;
+      --ok: var(--accent);
+      --no: var(--gold);
+    }
+
+    body[data-theme="lavender"] {
       --outer-bg: linear-gradient(155deg, #ece8f5 0%, #ded7ee 52%, #cfc6e5 100%);
       --frame-bg: linear-gradient(180deg, #faf8fe 0%, #f2eefb 52%, #e8e2f6 100%);
       --card-bg: linear-gradient(165deg, #ffffff 0%, #fbf9ff 60%, #f3effc 100%);
@@ -50,7 +70,7 @@
       --no: var(--gold);
     }
 
-    body[data-theme="sky-breeze"] {
+    body[data-theme="sky"] {
       --outer-bg: linear-gradient(155deg, #e5eff6 0%, #d1e2ee 52%, #bdd5e6 100%);
       --frame-bg: linear-gradient(180deg, #f8fbfe 0%, #ecf4fa 52%, #dfecf6 100%);
       --card-bg: linear-gradient(165deg, #ffffff 0%, #f9fcff 60%, #edf5fb 100%);
@@ -1126,30 +1146,29 @@
     }
 
     const themeAliases = {
-      "apricot": "apricot-champagne",
-      "apricot-champagne": "apricot-champagne",
-      "apricotchampagne": "apricot-champagne",
-      "lavender": "lavender-mist",
-      "lavender-mist": "lavender-mist",
-      "lavendermist": "lavender-mist",
-      "sky": "sky-breeze",
-      "sky-breeze": "sky-breeze",
-      "skybreeze": "sky-breeze",
       "sage": "sage",
       "hijausage": "sage",
       "rose": "rose",
       "dustyrose": "rose",
+      "slate": "slate",
+      "slateblue": "slate",
       "coklat": "coklat",
       "cokelat": "coklat",
       "warmbrown": "coklat",
       "cream": "cream",
       "warmcream": "cream",
+      "lavender": "lavender",
+      "lavendermist": "lavender",
+      "sky": "sky",
+      "skybreeze": "sky",
       "burgundy": "burgundy",
       "merahanggur": "burgundy",
       "abu": "abu",
       "abuminimalis": "abu",
       "olive": "olive",
-      "hijauzaitun": "olive"
+      "hijauzaitun": "olive",
+      "apricot": "apricot-champagne",
+      "apricotchampagne": "apricot-champagne"
     };
 
     const slugify = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "").trim();
@@ -1174,7 +1193,7 @@
       document.body.setAttribute("data-theme", "apricot-champagne");
     };
 
-    const urlTheme = (params.get("tema") || "").trim().toLowerCase();
+    const urlTheme = (params.get("tema") || params.get("warna") || "").trim().toLowerCase();
     if (urlTheme) applyTheme(urlTheme);
 
     const audio = document.getElementById("bgMusic");
@@ -1291,10 +1310,18 @@
 
     const toDriveImgUrl = (url) => {
       if (!url) return "";
-      const s = String(url).trim();
-      const idMatch = s.match(/[?&]id=([a-zA-Z0-9_-]+)/) || s.match(/\/d\/([a-zA-Z0-9_-]+)/);
+      let s = String(url).trim();
+      if (s.includes(",")) s = s.split(",")[0].trim();
+      const idMatch =
+        s.match(/[?&]id=([a-zA-Z0-9_-]{10,})/) ||
+        s.match(/\/file\/d\/([a-zA-Z0-9_-]{10,})/) ||
+        s.match(/\/d\/([a-zA-Z0-9_-]{10,})/) ||
+        s.match(/uc\?export=download&id=([a-zA-Z0-9_-]{10,})/);
       if (idMatch && idMatch[1]) {
         return `https://lh3.googleusercontent.com/d/${idMatch[1]}`;
+      }
+      if (/^[a-zA-Z0-9_-]{20,}$/.test(s)) {
+        return `https://lh3.googleusercontent.com/d/${s}`;
       }
       if (!/^https?:\/\//i.test(s) && !s.startsWith("data:") && !s.startsWith("blob:")) {
         return BASE_SONG_URL + s.replace(/^\/+/, "");
@@ -1383,7 +1410,6 @@
       if (loader) loader.classList.add("hide");
     };
 
-    // Pencocokan header kolom secara fleksibel agar sesuai dengan struktur kolom spreadsheet pesanan
     const findColIndex = (cols, patterns) => {
       for (let i = 0; i < cols.length; i++) {
         const label = String((cols[i] && (cols[i].label || cols[i].id)) || "").toLowerCase();
@@ -1418,7 +1444,6 @@
 
         const val = (row, idx) => (idx >= 0 && row.c && row.c[idx] && row.c[idx].v != null) ? String(row.c[idx].v).trim() : "";
 
-        // Cocokkan baris berdasarkan slug, nama mempelai, atau nomor baris
         const matched = rows.find((r) => {
           const slugVal = val(r, slugCol).toLowerCase();
           if (slugVal && (slugVal === weddingSlug || slugVal.includes(weddingSlug) || weddingSlug.includes(slugVal))) {
@@ -1445,7 +1470,6 @@
           };
 
           const pickCoverCouple = () => {
-            // Prioritaskan kolom nama cover pasangan / panggilan pasangan (bukan nama lengkap)
             for (let i = 0; i < cols.length; i++) {
               const label = String((cols[i] && (cols[i].label || cols[i].id)) || "").toLowerCase();
               if (/cover.*pasangan|pasangan.*cover|nama.*cover|panggilan|couple/.test(label)) {
@@ -1453,8 +1477,11 @@
                 if (v) return v;
               }
             }
-            const col5 = val(matched, 5);
-            if (col5) return col5;
+            // Pada tangkapan layar spreadsheet, kolom G (indeks 6) berisi "Nama cover pasangan..."
+            for (const idxTry of [6, 5]) {
+              const v = val(matched, idxTry);
+              if (v) return v;
+            }
             return "";
           };
 
@@ -1497,13 +1524,29 @@
           if (warna && !urlTheme) applyTheme(warna);
 
           const gUrls = galRaw ? galRaw.split(",").map((u) => toDriveImgUrl(u)).filter(Boolean) : [];
-          // Foto cover disamakan dengan foto isi pertama (fotoFirst -> gUrls[0] -> fotoBride)
-          const mainPhoto = fotoFirst || gUrls[0] || fotoBride || "";
+          const anyRowImg = (() => {
+            for (let c = 0; c < (matched.c ? matched.c.length : 0); c++) {
+              const v = val(matched, c);
+              if (v && (v.includes("drive.google.com") || v.includes("googleusercontent.com") || /\.(jpg|jpeg|png|webp)(\?|$)/i.test(v))) {
+                const conv = toDriveImgUrl(v);
+                if (conv) return conv;
+              }
+            }
+            return "";
+          })();
+          // Samakan foto cover dengan foto pertama di bagian isi (.hero-photo img)
+          const mainPhoto = fotoFirst || gUrls[0] || fotoBride || fotoGroom || anyRowImg || "";
           if (mainPhoto) {
             document.querySelectorAll(".cover-card img, .hero-photo img").forEach((img) => {
               img.loading = "eager";
               img.src = mainPhoto;
             });
+          } else {
+            const heroImgEl = document.querySelector(".hero-photo img");
+            const coverImgEl = document.querySelector(".cover-card img");
+            if (heroImgEl && coverImgEl && heroImgEl.getAttribute("src")) {
+              coverImgEl.src = heroImgEl.getAttribute("src");
+            }
           }
 
           const coupleImgs = document.querySelectorAll("#sec-couple .couple-photo-wrap img");
@@ -1559,7 +1602,6 @@
             });
           }
 
-          // Bersihkan tanggal double dari teks jam agar di bawah tanggal hanya jam saja
           const cleanJamOnly = (rawStr, dateStr) => {
             let s = String(rawStr || "").trim();
             if (!s) return "";
@@ -1650,24 +1692,30 @@
           if (story2 && storyPs[1]) storyPs[1].textContent = story2;
           if (story3 && storyPs[2]) storyPs[2].textContent = story3;
 
-          // Rekening: ikuti tepat jumlah & isi dari spreadsheet tanpa menambah label/kartu lain
           const atmCards = document.querySelectorAll(".atm-card");
           const renderRekCard = (cardEl, rawRek) => {
             if (!cardEl || !rawRek) return;
-            const parts = String(rawRek).split(/(?:a\.?n\.?|atas nama|\|)/i);
-            const rekPart = (parts[0] || rawRek).trim();
-            const anPart = parts[1] ? parts[1].trim() : coupleTwoNames;
-            const bankMatch = rekPart.match(/^([A-Za-z0-9]+)\s+(.+)$/);
+            const fullStr = String(rawRek).trim();
+            const anMatch = fullStr.match(/^(.*?)\s+(?:a\.?n\.?|atas nama)\s+(.+)$/i);
+            const mainLine = anMatch ? anMatch[1].trim() : fullStr;
+            const anPart = anMatch ? anMatch[2].trim() : "";
+            const firstTokenMatch = mainLine.match(/^([A-Za-zÀ-ÿ0-9_-]+)\s+(.+)$/);
+            const bankLabel = firstTokenMatch ? firstTokenMatch[1] : "Rekening";
+            const numOnlyMatch = mainLine.match(/([0-9][0-9\s-]{4,})/);
+            const copyVal = numOnlyMatch ? numOnlyMatch[1].trim() : (firstTokenMatch ? firstTokenMatch[2].trim() : mainLine);
+
             const topSpans = cardEl.querySelectorAll(".atm-top span");
-            if (bankMatch && topSpans[0]) {
-              topSpans[0].textContent = bankMatch[1].toUpperCase();
+            if (topSpans[0]) {
+              topSpans[0].textContent = bankLabel.charAt(0).toUpperCase() + bankLabel.slice(1);
             }
             const numEl = cardEl.querySelector("div[style*='font-size:17px']");
             const anEl = cardEl.querySelector("div.muted[style*='margin-bottom:10px']");
             const btnEl = cardEl.querySelector(".copyBtn");
-            const copyVal = bankMatch ? bankMatch[2].trim() : rekPart;
-            if (numEl) numEl.textContent = rekPart;
-            if (anEl) anEl.textContent = anPart ? ("a.n. " + anPart) : "";
+            if (numEl) numEl.textContent = anMatch ? `${mainLine} a.n ${anPart}` : fullStr;
+            if (anEl) {
+              anEl.textContent = "";
+              anEl.style.display = "none";
+            }
             if (btnEl) btnEl.dataset.copy = copyVal;
           };
 
