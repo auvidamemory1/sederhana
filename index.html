@@ -811,33 +811,9 @@
     }
 
   
-    .top-music-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--paper-light);
-      border: 1px solid var(--border-light);
-      border-radius: 999px;
-      padding: 7px 12px;
-      margin-bottom: 12px;
-      font-size: 12px;
-      color: var(--base-main);
-    }
-    .top-music-btn {
-      border: 1px solid var(--border-light);
-      background: var(--base-main);
-      color: var(--ink-light);
-      border-radius: 999px;
-      padding: 4px 12px;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
   </style>
 </head>
-<body data-theme="burgundy" class="hydrating">
+<body data-theme="slate" class="hydrating">
   <!-- Loading Screen Putih + 3 Kupu-Kupu -->
   <div class="page-loader" id="pageLoader" aria-label="Memuat undangan">
     <div class="butterfly-row" aria-hidden="true">
@@ -921,7 +897,7 @@
       <div>
         <div class="muted" style="letter-spacing:2.4px; text-transform:uppercase; font-size:11px;">The Wedding Of</div>
         <h1 class="script" id="coverTitle" style="font-size:48px; color:var(--base-main); line-height:1.05; margin-top:4px;">Yon Jung &amp; Sonho</h1>
-        <div class="muted" id="coverDate" style="margin-top:6px;">Sabtu, 03 Maret 2027 · Save The Date</div>
+        <div class="muted" id="coverDate" style="margin-top:6px;">03 Maret 2027</div>
       </div>
 
       <div class="floral-photo-box">
@@ -942,10 +918,6 @@
     <!-- HERO -->
     <header id="sec-hero">
       <div class="inner-card anim" style="text-align:center;">
-        <div class="top-music-bar" id="topMusicBar">
-          <span>♪ <strong id="topSongTitle">Musik Latar</strong></span>
-          <button type="button" class="top-music-btn" id="topMusicToggle">Putar</button>
-        </div>
         <div class="hero-photo"><img id="heroImg" src="https://lh3.googleusercontent.com/d/1GV2gaxPbU9oP6qfYJImL_GfYQf2Z7q38" alt="Yon Jung & Sonho" /></div>
 
         <div class="love-divider" aria-hidden="true">
@@ -1084,13 +1056,13 @@
         <div id="giftAccounts">
           <div class="atm-card">
             <div class="atm-top"><span>Jago</span><span>a.n. seonho</span></div>
-            <div style="font-size:17px; font-weight:700; letter-spacing:1px;">019847489</div>
+            <div style="font-size:17px; font-weight:700; letter-spacing:1px; margin-bottom:10px;">019847489</div>
             <button class="pill-btn copyBtn" data-copy="019847489" type="button" style="padding:8px 16px; font-size:12px;">Copy</button>
           </div>
 
           <div class="atm-card">
             <div class="atm-top"><span>Seabank</span><span>a.n. yo joung</span></div>
-            <div style="font-size:17px; font-weight:700; letter-spacing:1px;">92820101872737</div>
+            <div style="font-size:17px; font-weight:700; letter-spacing:1px; margin-bottom:10px;">92820101872737</div>
             <button class="pill-btn copyBtn" data-copy="92820101872737" type="button" style="padding:8px 16px; font-size:12px;">Copy</button>
           </div>
         </div>
@@ -1264,8 +1236,8 @@
 
     const audio = document.getElementById("bgMusic");
     const musicBtn = document.getElementById("musicBtn");
-    const songLabel = document.getElementById("topSongTitle");
-    const topMusicToggle = document.getElementById("topMusicToggle");
+    const songLabel = null;
+    const topMusicToggle = null;
     let playing = false;
     const setMusic = async (play) => {
       if (!audio) return;
@@ -1424,7 +1396,8 @@
       return val;
     };
 
-    const GH_BASE = "https://auvidamemory1.github.io/";
+    const GH_BASE = "https://auvidamemory1.github.io/sederhana/";
+    const GH_ROOT = "https://auvidamemory1.github.io/";
     const musicMap = {
       "menikahimu": GH_BASE + "menikahimu.mp3",
       "menuabersama": GH_BASE + "menua-bersama.mp3",
@@ -1437,7 +1410,30 @@
       "kabagyan": GH_BASE + "Kabagyan.mp3",
       "sekararum": GH_BASE + "sekar-arum.mp3"
     };
+    const musicFallbackMap = {
+      "menikahimu": GH_ROOT + "menikahimu.mp3",
+      "menuabersama": GH_ROOT + "menua-bersama.mp3",
+      "sampaijadidebu": GH_ROOT + "sampai-jadi-debu.mp3",
+      "aminpalingserius": GH_ROOT + "amin-paling-serius.mp3",
+      "marryyou": GH_ROOT + "marry-you.mp3",
+      "beautifulinwhite": GH_ROOT + "beautiful-in-white.mp3",
+      "birdscallyourname": GH_ROOT + "birds-call-your-name.mp3",
+      "jalaringtresna": GH_ROOT + "jalaring-tresna.mp3",
+      "kabagyan": GH_ROOT + "Kabagyan.mp3",
+      "sekararum": GH_ROOT + "sekar-arum.mp3"
+    };
     const DEFAULT_MUSIC_URL = GH_BASE + "menikahimu.mp3";
+    if (audio) {
+      audio.addEventListener("error", () => {
+        const cur = audio.getAttribute("src") || "";
+        if (cur.startsWith(GH_BASE)) {
+          const alt = cur.replace(GH_BASE, GH_ROOT);
+          audio.src = alt;
+          audio.load();
+          if (playing) audio.play().catch(() => {});
+        }
+      });
+    }
     if (audio && !audio.getAttribute("src")) {
       audio.src = DEFAULT_MUSIC_URL;
       audio.load();
@@ -1523,17 +1519,30 @@
           if (gcl) gcl.textContent = displayPair;
         }
 
-        const formatParentsText = (raw, rolePrefix) => {
+        const formatParentsText = (raw, rolePrefix, coupleName) => {
           const clean = String(raw || "").trim().replace(/\s+/g, " ");
           if (!clean) return "";
-          if (/^(putri|putra|anak)\s+(dari|ke)/i.test(clean)) return clean;
+          if (coupleName && clean.toLowerCase() === String(coupleName).trim().toLowerCase()) return "";
+          if (/^(putri|putra|anak)\s+(dari|ke)\s+/i.test(clean)) {
+            const inner = clean.replace(/^(putri|putra|anak)\s+(dari|ke)\s+/i, "").trim();
+            if (coupleName && inner.toLowerCase() === String(coupleName).trim().toLowerCase()) return "";
+            return clean;
+          }
           return `${rolePrefix} ${clean}`;
         };
 
         if (brideName && document.getElementById("brideName")) document.getElementById("brideName").textContent = brideName;
-        if (bridePar && document.getElementById("brideParents")) document.getElementById("brideParents").textContent = formatParentsText(bridePar, "Putri dari");
+        const formattedBridePar = formatParentsText(bridePar, "Putri dari", brideName);
+        if (document.getElementById("brideParents")) {
+          document.getElementById("brideParents").textContent = formattedBridePar;
+          document.getElementById("brideParents").style.display = formattedBridePar ? "" : "none";
+        }
         if (groomName && document.getElementById("groomName")) document.getElementById("groomName").textContent = groomName;
-        if (groomPar && document.getElementById("groomParents")) document.getElementById("groomParents").textContent = formatParentsText(groomPar, "Putra dari");
+        const formattedGroomPar = formatParentsText(groomPar, "Putra dari", groomName);
+        if (document.getElementById("groomParents")) {
+          document.getElementById("groomParents").textContent = formattedGroomPar;
+          document.getElementById("groomParents").style.display = formattedGroomPar ? "" : "none";
+        }
 
         const wedDate = pickByHeader([/tanggalpernikahan/, /tglpernikahan/, /tanggal/], 10);
         const akadDate = pickByHeader([/tanggalakad/, /akad.*tanggal/, /tglakad/], -1);
@@ -1546,7 +1555,7 @@
 
         if (wedDate) {
           if (document.getElementById("heroDate")) document.getElementById("heroDate").textContent = wedDate;
-          if (document.getElementById("coverDate")) document.getElementById("coverDate").textContent = `${wedDate} · Save The Date`;
+          if (document.getElementById("coverDate")) document.getElementById("coverDate").textContent = wedDate;
         }
         if (akadDate && document.getElementById("akadDateFull")) document.getElementById("akadDateFull").textContent = akadDate;
         if (akadTime && document.getElementById("akadTime")) document.getElementById("akadTime").textContent = akadTime;
@@ -1654,32 +1663,33 @@
         const rawGiftAddr = pickByHeader([/alamatkado/, /kado.*alamat/, /alamatgift/, /kirimkado/], 23);
         const giftAddr = !isUrlOrMediaList(rawGiftAddr) ? rawGiftAddr : "";
 
-        const parseBankEntry = (entryStr, fallbackName, fallbackLabel) => {
-          const clean = String(entryStr || "").trim();
-          const parts = clean.split(/\s*\|\s*|\s*\/\s*|\s*-\s*(?=\d)/);
-          if (parts.length >= 2) {
-            return {
-              bankName: parts[0].trim() || fallbackLabel,
-              accNum: parts.slice(1).join(" - ").trim(),
-              holder: fallbackName
-            };
+        const parseBankEntry = (entryStr, fallbackHolder) => {
+          const raw = String(entryStr || "").trim();
+          let holder = "";
+          const anMatch = raw.match(/\b(?:a\.?n\.?|atas\s*nama)\s*[:\-]?\s*(.+)$/i);
+          let mainPart = raw;
+          if (anMatch) {
+            holder = anMatch[1].trim();
+            mainPart = raw.slice(0, anMatch.index).trim();
           }
+          const parts = mainPart.split(/\s*\|\s*|\s*\/\s*|\s+-\s+|\s+(?=\d{5,})/);
+          const bankName = (parts[0] || "").trim() || "Bank";
+          const accNum = parts.slice(1).join(" ").trim() || mainPart;
           return {
-            bankName: fallbackLabel,
-            accNum: clean,
-            holder: fallbackName
+            bankName,
+            accNum,
+            holder: holder || fallbackHolder || ""
           };
         };
 
         const cards = [];
-        if (bank1) cards.push(parseBankEntry(bank1, displayPair || "Mempelai", "Rekening"));
-        if (bank2) cards.push(parseBankEntry(bank2, displayPair || "Mempelai", "Rekening"));
+        if (bank1) cards.push(parseBankEntry(bank1, ""));
+        if (bank2) cards.push(parseBankEntry(bank2, ""));
         if (cards.length > 0 && document.getElementById("giftAccounts")) {
           document.getElementById("giftAccounts").innerHTML = cards.map((c) => `
             <div class="atm-card">
-              <div class="atm-top"><span>${escapeHtml(c.bankName)}</span><span>${escapeHtml(c.holder)}</span></div>
-              <div style="font-size:17px; font-weight:700; letter-spacing:1px;">${escapeHtml(c.accNum)}</div>
-              <div class="muted" style="margin-bottom:10px;">a.n. ${escapeHtml(c.holder)}</div>
+              <div class="atm-top"><span>${escapeHtml(c.bankName)}</span><span>${c.holder ? "a.n. " + escapeHtml(c.holder) : ""}</span></div>
+              <div style="font-size:17px; font-weight:700; letter-spacing:1px; margin-bottom:10px;">${escapeHtml(c.accNum)}</div>
               <button class="pill-btn copyBtn" data-copy="${escapeHtml(c.accNum)}" type="button" style="padding:8px 16px; font-size:12px;">Copy</button>
             </div>
           `).join("");
