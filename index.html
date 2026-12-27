@@ -1425,13 +1425,14 @@
         /\/folders\/([a-zA-Z0-9_-]{10,})/,
         /\/d\/([a-zA-Z0-9_-]{10,})/,
         /uc\?export=download&id=([a-zA-Z0-9_-]{10,})/,
-        /uc\?export=view&id=([a-zA-Z0-9_-]{10,})/
+        /uc\?export=view&id=([a-zA-Z0-9_-]{10,})/,
+        /thumbnail\?id=([a-zA-Z0-9_-]{10,})/
       ];
       for (const p of patterns) {
         const m = s.match(p);
         if (m && m[1]) return m[1];
       }
-      if (/^[a-zA-Z0-9_-]{20,}$/.test(s)) return s;
+      if (/^[a-zA-Z0-9_-]{15,}$/.test(s)) return s;
       return "";
     };
 
@@ -1443,7 +1444,8 @@
       if (driveId) {
         return [
           `https://lh3.googleusercontent.com/d/${driveId}`,
-          `https://drive.google.com/thumbnail?id=${driveId}&sz=w1200`,
+          `https://drive.google.com/thumbnail?id=${driveId}&sz=w1600`,
+          `https://lh3.googleusercontent.com/u/0/d/${driveId}`,
           `https://drive.google.com/uc?export=view&id=${driveId}`
         ];
       }
@@ -1507,24 +1509,47 @@
         const idxSlug = findColIndex(cols, [/slug/, /link/, /wedding/]);
         const slugCol = idxSlug >= 0 ? idxSlug : 30;
 
+        const nonEmptyRows = rows.filter((r) => r && Array.isArray(r.c) && r.c.some((cell) => cell && cell.v != null && String(cell.v).trim() !== ""));
+        const rowParam = (params.get("row") || params.get("baris") || params.get("no") || "").trim();
         let matched = null;
-        if (weddingSlug) {
-          matched = rows.find((r) => {
+
+        if (rowParam && /^\d+$/.test(rowParam)) {
+          const idxNum = parseInt(rowParam, 10) - 1;
+          if (idxNum >= 0 && idxNum < nonEmptyRows.length) {
+            matched = nonEmptyRows[idxNum];
+          }
+        }
+
+        if (!matched && weddingSlug) {
+          if (/^\d+$/.test(weddingSlug)) {
+            const idxNum = parseInt(weddingSlug, 10) - 1;
+            if (idxNum >= 0 && idxNum < nonEmptyRows.length) {
+              matched = nonEmptyRows[idxNum];
+            }
+          }
+        }
+
+        if (!matched && weddingSlug) {
+          const cleanSlug = slugify(weddingSlug);
+          matched = nonEmptyRows.find((r) => {
             const slugVal = val(r, slugCol).toLowerCase();
             if (slugVal && (slugVal === weddingSlug || slugVal.includes(weddingSlug) || weddingSlug.includes(slugVal))) {
               return true;
             }
             for (let c = 0; c < (r.c ? r.c.length : 0); c++) {
               const cellStr = val(r, c).toLowerCase();
-              if (cellStr && cellStr === weddingSlug) return true;
+              if (!cellStr) continue;
+              if (cellStr === weddingSlug || (cleanSlug.length >= 3 && slugify(cellStr).includes(cleanSlug))) {
+                return true;
+              }
             }
             return false;
           });
         }
 
         // Jika parameter ?wedding= tidak diisi di URL, gunakan baris pertama yang punya data agar warna & foto tetap sinkron
-        if (!matched && rows.length > 0) {
-          matched = rows.find((r) => r && Array.isArray(r.c) && r.c.some((cell) => cell && cell.v != null && String(cell.v).trim() !== "")) || null;
+        if (!matched && nonEmptyRows.length > 0) {
+          matched = nonEmptyRows[0];
         }
 
         if (matched) {
@@ -1545,19 +1570,25 @@
             const labeledIdx = findColIndex(cols, [/^warna$/, /warna/, /tema/, /theme/]);
             if (labeledIdx >= 0) {
               const v = val(matched, labeledIdx).toLowerCase();
-              if (v) return v;
+              if (v && KNOWN_THEMES.has(slugify(v))) return v;
             }
-            // Cek juga kolom-kolom umum (seperti kolom E / index 4 pada tangkapan layar spreadsheet)
-            for (const candIdx of [4, 5, 29, 28, 27]) {
+            // Cek kolom Warna (index 5 pada tangkapan layar spreadsheet) dan kolom lainnya
+            for (const candIdx of [5, 4, 29, 28, 27]) {
               const v = val(matched, candIdx).toLowerCase();
               if (v && KNOWN_THEMES.has(slugify(v))) return v;
             }
             // Scan seluruh sel di baris ini untuk nilai warna yang dikenali
             for (let c = 0; c < (matched.c ? matched.c.length : 0); c++) {
-              const v = val(matched, c).toLowerCase();
+              const v = val(matched, c).toLowerCase().trim();
+              if (!v || v.includes("http") || v.includes("drive.google.com")) continue;
               const slugV = slugify(v);
-              if (slugV && KNOWN_THEMES.has(slugV) && !v.includes("http")) {
+              if (slugV && KNOWN_THEMES.has(slugV)) {
                 return v;
+              }
+              for (const kt of KNOWN_THEMES) {
+                if (slugV === kt || (slugV.length <= 14 && slugV.includes(kt) && !v.includes(" "))) {
+                  return kt;
+                }
               }
             }
             return "";
@@ -1577,17 +1608,17 @@
                 if (v) return v;
               }
             }
-            for (const idxTry of [6, 5]) {
+            for (const idxTry of [6, 7]) {
               const v = val(matched, idxTry);
               if (v && !KNOWN_THEMES.has(slugify(v))) return v;
             }
             return "";
           };
 
-          const brideName  = pick([/wanita.*lengkap/, /mempelai.*wanita/, /bride/, /pengantin.*wanita/, /nama.*wanita/], 6);
-          const bridePar   = pick([/ortu.*wanita/, /orang.*tua.*wanita/, /putri.*dari/], 7);
-          const groomName  = pick([/pria.*lengkap/, /mempelai.*pria/, /groom/, /pengantin.*pria/, /nama.*pria/], 8);
-          const groomPar   = pick([/ortu.*pria/, /orang.*tua.*pria/, /putra.*dari/], 9);
+          const brideName  = pick([/wanita.*lengkap/, /mempelai.*wanita/, /bride/, /pengantin.*wanita/, /nama.*wanita/], 7);
+          const bridePar   = pick([/ortu.*wanita/, /orang.*tua.*wanita/, /putri.*dari/], 8);
+          const groomName  = pick([/pria.*lengkap/, /mempelai.*pria/, /groom/, /pengantin.*pria/, /nama.*pria/], 9);
+          const groomPar   = pick([/ortu.*pria/, /orang.*tua.*pria/, /putra.*dari/], 10);
 
           let coupleTwoNames = pickCoverCouple();
           if (!coupleTwoNames) {
