@@ -1410,6 +1410,68 @@
       if (loader) loader.classList.add("hide");
     };
 
+    const KNOWN_THEMES = new Set([
+      "sage", "rose", "slate", "coklat", "cokelat",
+      "cream", "lavender", "sky", "burgundy", "abu", "olive",
+      "apricot-champagne", "apricot"
+    ]);
+
+    const extractDriveId = (rawUrl) => {
+      if (!rawUrl) return "";
+      const s = String(rawUrl).trim();
+      const patterns = [
+        /[?&]id=([a-zA-Z0-9_-]{10,})/,
+        /\/file\/d\/([a-zA-Z0-9_-]{10,})/,
+        /\/folders\/([a-zA-Z0-9_-]{10,})/,
+        /\/d\/([a-zA-Z0-9_-]{10,})/,
+        /uc\?export=download&id=([a-zA-Z0-9_-]{10,})/,
+        /uc\?export=view&id=([a-zA-Z0-9_-]{10,})/
+      ];
+      for (const p of patterns) {
+        const m = s.match(p);
+        if (m && m[1]) return m[1];
+      }
+      if (/^[a-zA-Z0-9_-]{20,}$/.test(s)) return s;
+      return "";
+    };
+
+    const buildImgCandidates = (url) => {
+      if (!url) return [];
+      const firstPart = String(url).trim().split(/[,;\n]+/)[0].trim();
+      if (!firstPart) return [];
+      const driveId = extractDriveId(firstPart);
+      if (driveId) {
+        return [
+          `https://lh3.googleusercontent.com/d/${driveId}`,
+          `https://drive.google.com/thumbnail?id=${driveId}&sz=w1200`,
+          `https://drive.google.com/uc?export=view&id=${driveId}`
+        ];
+      }
+      if (!/^https?:\/\//i.test(firstPart) && !firstPart.startsWith("data:") && !firstPart.startsWith("blob:")) {
+        return [BASE_SONG_URL + firstPart.replace(/^\/+/, "")];
+      }
+      return [firstPart];
+    };
+
+    const setImgWithFallback = (imgEl, rawUrl, extraFallbacks = []) => {
+      if (!imgEl) return;
+      const list = [...buildImgCandidates(rawUrl), ...extraFallbacks].filter(Boolean);
+      if (!list.length) return;
+      const uniqueList = [...new Set(list)];
+      let attempt = 0;
+      imgEl.loading = "eager";
+      imgEl.referrerPolicy = "no-referrer";
+      imgEl.onerror = () => {
+        attempt += 1;
+        if (attempt < uniqueList.length) {
+          imgEl.src = uniqueList[attempt];
+        } else {
+          imgEl.onerror = null;
+        }
+      };
+      imgEl.src = uniqueList[0];
+    };
+
     const findColIndex = (cols, patterns) => {
       for (let i = 0; i < cols.length; i++) {
         const label = String((cols[i] && (cols[i].label || cols[i].id)) || "").toLowerCase();
@@ -1425,11 +1487,6 @@
         document.getElementById("wName").value = guest;
       }
 
-      if (!weddingSlug) {
-        setTimeout(hideLoader, 750);
-        return;
-      }
-
       try {
         const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&gid=${SHEET_GID}`;
         const res = await fetch(url);
@@ -1439,28 +1496,71 @@
         const cols = (data.table && data.table.cols) ? data.table.cols : [];
         const rows = (data.table && data.table.rows) ? data.table.rows : [];
 
+        const val = (row, idx) => {
+          if (!row || !row.c || idx < 0 || idx >= row.c.length || !row.c[idx]) return "";
+          const cell = row.c[idx];
+          if (cell.v != null) return String(cell.v).trim();
+          if (cell.f != null) return String(cell.f).trim();
+          return "";
+        };
+
         const idxSlug = findColIndex(cols, [/slug/, /link/, /wedding/]);
         const slugCol = idxSlug >= 0 ? idxSlug : 30;
 
-        const val = (row, idx) => (idx >= 0 && row.c && row.c[idx] && row.c[idx].v != null) ? String(row.c[idx].v).trim() : "";
+        let matched = null;
+        if (weddingSlug) {
+          matched = rows.find((r) => {
+            const slugVal = val(r, slugCol).toLowerCase();
+            if (slugVal && (slugVal === weddingSlug || slugVal.includes(weddingSlug) || weddingSlug.includes(slugVal))) {
+              return true;
+            }
+            for (let c = 0; c < (r.c ? r.c.length : 0); c++) {
+              const cellStr = val(r, c).toLowerCase();
+              if (cellStr && cellStr === weddingSlug) return true;
+            }
+            return false;
+          });
+        }
 
-        const matched = rows.find((r) => {
-          const slugVal = val(r, slugCol).toLowerCase();
-          if (slugVal && (slugVal === weddingSlug || slugVal.includes(weddingSlug) || weddingSlug.includes(slugVal))) {
-            return true;
-          }
-          for (let c = 0; c < (r.c ? r.c.length : 0); c++) {
-            const cellStr = val(r, c).toLowerCase();
-            if (cellStr && cellStr === weddingSlug) return true;
-          }
-          return false;
-        });
+        // Jika parameter ?wedding= tidak diisi di URL, gunakan baris pertama yang punya data agar warna & foto tetap sinkron
+        if (!matched && rows.length > 0) {
+          matched = rows.find((r) => r && Array.isArray(r.c) && r.c.some((cell) => cell && cell.v != null && String(cell.v).trim() !== "")) || null;
+        }
 
         if (matched) {
           const pick = (patterns, fallbackIdx) => {
             const idx = findColIndex(cols, patterns);
-            const v = val(matched, idx >= 0 ? idx : fallbackIdx);
-            return v || (idx >= 0 && fallbackIdx >= 0 ? val(matched, fallbackIdx) : "");
+            if (idx >= 0) {
+              const v = val(matched, idx);
+              if (v) return v;
+            }
+            if (fallbackIdx >= 0) {
+              return val(matched, fallbackIdx);
+            }
+            return "";
+          };
+
+          // Deteksi warna tema langsung dari kolom "Warna/Tema" atau sel yang cocok dengan daftar warna tema
+          const detectColorFromRow = () => {
+            const labeledIdx = findColIndex(cols, [/^warna$/, /warna/, /tema/, /theme/]);
+            if (labeledIdx >= 0) {
+              const v = val(matched, labeledIdx).toLowerCase();
+              if (v) return v;
+            }
+            // Cek juga kolom-kolom umum (seperti kolom E / index 4 pada tangkapan layar spreadsheet)
+            for (const candIdx of [4, 5, 29, 28, 27]) {
+              const v = val(matched, candIdx).toLowerCase();
+              if (v && KNOWN_THEMES.has(slugify(v))) return v;
+            }
+            // Scan seluruh sel di baris ini untuk nilai warna yang dikenali
+            for (let c = 0; c < (matched.c ? matched.c.length : 0); c++) {
+              const v = val(matched, c).toLowerCase();
+              const slugV = slugify(v);
+              if (slugV && KNOWN_THEMES.has(slugV) && !v.includes("http")) {
+                return v;
+              }
+            }
+            return "";
           };
 
           const shortFirstWord = (fullName) => {
@@ -1477,10 +1577,9 @@
                 if (v) return v;
               }
             }
-            // Pada tangkapan layar spreadsheet, kolom G (indeks 6) berisi "Nama cover pasangan..."
             for (const idxTry of [6, 5]) {
               const v = val(matched, idxTry);
-              if (v) return v;
+              if (v && !KNOWN_THEMES.has(slugify(v))) return v;
             }
             return "";
           };
@@ -1508,38 +1607,57 @@
           const map1       = pick([/maps.*akad/, /map.*akad/, /link.*peta.*1/, /maps.*1/, /gmaps.*1/, /maps/], 14);
           const venue2     = pick([/alamat.*resepsi/, /tempat.*resepsi/, /alamat.*2/, /lokasi.*2/, /tempat.*kedua/], 15);
           const map2       = pick([/maps.*resepsi/, /map.*resepsi/, /link.*peta.*2/, /maps.*2/, /gmaps.*2/], 16);
-          const fotoFirst  = toDriveImgUrl(pick([/foto.*cover/, /foto.*utama/, /foto.*pertama/, /cover/], 17));
-          const fotoBride  = toDriveImgUrl(pick([/foto.*wanita/, /foto.*bride/], 18));
-          const fotoGroom  = toDriveImgUrl(pick([/foto.*pria/, /foto.*groom/], 19));
-          const galRaw     = pick([/galeri/, /gallery/, /foto.*prewed/], 20);
-          const bank1      = pick([/rekening.*1/, /bank.*1/, /no.*rek.*1/, /rekening/, /no.*rek/], 21);
-          const bank2      = pick([/rekening.*2/, /bank.*2/, /no.*rek.*2/, /ewallet/, /e-wallet/], 22);
-          const giftAddr   = pick([/kado/, /alamat.*kado/, /penerima/], 23);
-          const story1     = pick([/cerita.*1/, /awal/], 24);
-          const story2     = pick([/cerita.*2/, /lamaran/], 25);
-          const story3     = pick([/cerita.*3/, /menikah/], 26);
-          const musicRaw   = pick([/musik/, /lagu/, /song/], 27);
-          const warna      = pick([/warna/, /tema/, /theme/], 29).toLowerCase();
+          const fotoFirstRaw = pick([/foto.*cover/, /foto.*utama/, /foto.*pertama/, /cover/], 17);
+          const fotoBrideRaw = pick([/foto.*wanita/, /foto.*bride/], 18);
+          const fotoGroomRaw = pick([/foto.*pria/, /foto.*groom/], 19);
+          const galRaw       = pick([/galeri/, /gallery/, /foto.*prewed/], 20);
+          const bank1        = pick([/rekening.*1/, /bank.*1/, /no.*rek.*1/, /rekening/, /no.*rek/], 21);
+          const bank2        = pick([/rekening.*2/, /bank.*2/, /no.*rek.*2/, /ewallet/, /e-wallet/], 22);
+          const giftAddr     = pick([/kado/, /alamat.*kado/, /penerima/], 23);
+          const story1       = pick([/cerita.*1/, /awal/], 24);
+          const story2       = pick([/cerita.*2/, /lamaran/], 25);
+          const story3       = pick([/cerita.*3/, /menikah/], 26);
+          const musicRaw     = pick([/musik/, /lagu/, /song/], 27);
+          const warna        = detectColorFromRow();
 
-          if (warna && !urlTheme) applyTheme(warna);
+          if (warna && !urlTheme) {
+            applyTheme(warna);
+          }
 
-          const gUrls = galRaw ? galRaw.split(",").map((u) => toDriveImgUrl(u)).filter(Boolean) : [];
-          const anyRowImg = (() => {
-            for (let c = 0; c < (matched.c ? matched.c.length : 0); c++) {
-              const v = val(matched, c);
-              if (v && (v.includes("drive.google.com") || v.includes("googleusercontent.com") || /\.(jpg|jpeg|png|webp)(\?|$)/i.test(v))) {
-                const conv = toDriveImgUrl(v);
-                if (conv) return conv;
+          const gEntries = galRaw
+            ? galRaw.split(/[,;\n]+/).map((u) => u.trim()).filter(Boolean)
+            : [];
+
+          // Kumpulkan semua link gambar/drive yang ada di baris ini sebagai cadangan
+          const rowMediaUrls = [];
+          for (let c = 0; c < (matched.c ? matched.c.length : 0); c++) {
+            const v = val(matched, c);
+            if (!v) continue;
+            const parts = v.split(/[,;\n]+/).map((p) => p.trim()).filter(Boolean);
+            for (const p of parts) {
+              if (
+                p.includes("drive.google.com") ||
+                p.includes("googleusercontent.com") ||
+                /\.(jpg|jpeg|png|webp|gif)(\?|$)/i.test(p)
+              ) {
+                rowMediaUrls.push(p);
               }
             }
-            return "";
-          })();
-          // Samakan foto cover dengan foto pertama di bagian isi (.hero-photo img)
-          const mainPhoto = fotoFirst || gUrls[0] || fotoBride || fotoGroom || anyRowImg || "";
-          if (mainPhoto) {
+          }
+
+          const fallbackPool = [
+            ...buildImgCandidates(fotoFirstRaw),
+            ...gEntries.flatMap((u) => buildImgCandidates(u)),
+            ...buildImgCandidates(fotoBrideRaw),
+            ...buildImgCandidates(fotoGroomRaw),
+            ...rowMediaUrls.flatMap((u) => buildImgCandidates(u))
+          ];
+
+          // Foto cover disamakan dengan foto pertama di bagian isi (.hero-photo img)
+          const mainPhotoRaw = fotoFirstRaw || gEntries[0] || fotoBrideRaw || fotoGroomRaw || rowMediaUrls[0] || "";
+          if (mainPhotoRaw) {
             document.querySelectorAll(".cover-card img, .hero-photo img").forEach((img) => {
-              img.loading = "eager";
-              img.src = mainPhoto;
+              setImgWithFallback(img, mainPhotoRaw, fallbackPool);
             });
           } else {
             const heroImgEl = document.querySelector(".hero-photo img");
@@ -1550,25 +1668,24 @@
           }
 
           const coupleImgs = document.querySelectorAll("#sec-couple .couple-photo-wrap img");
-          if (fotoBride && coupleImgs[0]) {
-            coupleImgs[0].loading = "eager";
-            coupleImgs[0].src = fotoBride;
+          if (fotoBrideRaw && coupleImgs[0]) {
+            setImgWithFallback(coupleImgs[0], fotoBrideRaw, fallbackPool);
           }
-          if (fotoGroom && coupleImgs[1]) {
-            coupleImgs[1].loading = "eager";
-            coupleImgs[1].src = fotoGroom;
+          if (fotoGroomRaw && coupleImgs[1]) {
+            setImgWithFallback(coupleImgs[1], fotoGroomRaw, fallbackPool);
           }
-          if (gUrls.length > 0) {
+          if (gEntries.length > 0) {
             const galImgs = document.querySelectorAll(".gal-grid img");
-            gUrls.forEach((u, i) => { if (galImgs[i]) galImgs[i].src = u; });
-            if (gUrls[0]) {
-              const stImg = document.querySelector(".story-photo img");
-              if (stImg) stImg.src = gUrls[0];
-            }
-            if (gUrls[1]) {
-              const clImg = document.querySelector(".closing-photo img");
-              if (clImg) clImg.src = gUrls[1];
-            }
+            gEntries.forEach((u, i) => {
+              if (galImgs[i]) setImgWithFallback(galImgs[i], u, fallbackPool);
+            });
+            const stImg = document.querySelector(".story-photo img");
+            if (stImg) setImgWithFallback(stImg, gEntries[0], fallbackPool);
+            const clImg = document.querySelector(".closing-photo img");
+            if (clImg) setImgWithFallback(clImg, gEntries[1] || gEntries[0], fallbackPool);
+          } else if (mainPhotoRaw) {
+            const stImg = document.querySelector(".story-photo img");
+            if (stImg) setImgWithFallback(stImg, mainPhotoRaw, fallbackPool);
           }
 
           const resolvedMusic = resolveMusicSrc(musicRaw);
