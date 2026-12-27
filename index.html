@@ -345,10 +345,16 @@
       animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
       animation-fill-mode: both;
     }
-    .phone-frame img.m-enter.in,
-    .cover-card img.m-enter.in {
+    .phone-frame img.m-enter.in {
       animation-duration: 2.9s;
       animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .cover-card img,
+    .cover-card .floral-photo-frame,
+    .cover-card .floral-photo-frame img {
+      opacity: 1 !important;
+      transform: none !important;
+      animation: none !important;
     }
     .from-left.in   { animation-name: enterLeft; }
     .from-right.in  { animation-name: enterRight; }
@@ -601,12 +607,13 @@
       position: absolute;
       left: 50%;
       bottom: -14px;
-      transform: translateX(-50%);
+      transform: translateX(-50%) !important;
       width: 204px;
       height: 76px;
       pointer-events: none;
       z-index: 4;
       opacity: 0.96;
+      animation: none !important;
     }
 
     .verse-box {
@@ -1286,6 +1293,7 @@
     );
 
     mediaAndText.forEach((el, idx) => {
+      if (el.closest(".cover-card") || el.classList.contains("bottom-floral-overlay")) return;
       el.classList.add("m-enter", dirs[idx % dirs.length]);
       el.style.animationDelay = ((idx % 3) * 0.24) + "s";
     });
@@ -1452,7 +1460,7 @@
       return BASE_SONG_URL + rawStr.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") + ".mp3";
     };
 
-    const waitForKeyImages = (timeoutMs = 1200) => {
+    const waitForKeyImages = (timeoutMs = 650) => {
       const imgs = Array.from(document.querySelectorAll(".cover-card .floral-photo-frame img, .hero-photo img, #sec-couple .floral-photo-frame img, .story-photo img, .gal-grid img, .closing-photo img"));
       if (!imgs.length) return Promise.resolve();
       const promises = imgs.map((img) => {
@@ -1708,7 +1716,7 @@
           const galRaw       = pick([/galeri/, /gallery/, /foto.*prewed/], 20);
           const bank1        = pick([/rekening.*1/, /bank.*1/, /no.*rek.*1/, /atas.*nama.*1/, /rekening/, /no.*rek/], 22);
           const bank2        = pick([/rekening.*2/, /bank.*2/, /no.*rek.*2/, /atas.*nama.*2/, /ewallet/, /e-wallet/], 23);
-          const giftAddr     = pick([/kado/, /alamat.*kado/, /penerima/], 23);
+          const giftAddr     = pick([/kado/, /alamat.*kado/, /penerima/], 24);
           const story1       = pick([/cerita.*1/, /awal/], 24);
           const story2       = pick([/cerita.*2/, /lamaran/], 25);
           const story3       = pick([/cerita.*3/, /menikah/], 26);
@@ -1961,6 +1969,13 @@
               uniqueReks.push(clean);
             }
           }
+          // Fallback langsung ke kolom indeks 22 & 23 jika hasil pick kosong/terlewat
+          const directW = val(matched, 22);
+          const directX = val(matched, 23);
+          if (!uniqueReks[0] && directW) uniqueReks[0] = directW;
+          if (!uniqueReks[1] && directX && directX.toLowerCase() !== String(uniqueReks[0] || "").toLowerCase()) {
+            uniqueReks[1] = directX;
+          }
 
           if (atmCard1) atmCard1.style.display = "none";
           if (atmCard2) atmCard2.style.display = "none";
@@ -1978,7 +1993,7 @@
       } catch (err) {
         console.warn("Gagal memuat data spreadsheet:", err);
       } finally {
-        await waitForKeyImages(1200);
+        await waitForKeyImages(650);
         hideLoader();
       }
     }
