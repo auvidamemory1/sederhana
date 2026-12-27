@@ -1074,10 +1074,7 @@
         <h1 class="script" style="font-size:50px; color:var(--accent); line-height:1.06;">Sang Zhi &amp; Duan Jiaxu</h1>
         <p class="muted" style="margin-top:6px;">Jumat, 01 Januari 2027</p>
         <a class="pill-btn" href="#sec-event" style="margin-top:14px;">Save The Date</a>
-        <div class="theme-detail-box" id="themeDetailBox">
-          <strong id="themeDetailTitle">Tema Warna: Sage</strong>
-          <span id="themeDetailDesc">Hijau keabu-abuan yang kalem dan alami.</span>
-        </div>
+
       </div>
     </header>
 
@@ -1311,11 +1308,7 @@
       themeBtns.forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.themeChoice === chosen);
       });
-      const meta = themeMeta[chosen] || themeMeta.sage;
-      const titleEl = document.getElementById("themeDetailTitle");
-      const descEl = document.getElementById("themeDetailDesc");
-      if (titleEl) titleEl.textContent = "Tema Warna: " + meta.label;
-      if (descEl) descEl.textContent = meta.desc;
+
     };
 
     const urlTheme = (params.get("tema") || "").trim().toLowerCase();
