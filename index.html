@@ -1145,30 +1145,46 @@
       document.getElementById("wName").value = to;
     }
 
+    // Pemetaan lengkap 10 tema warna + aliasnya (sage, rose, slate, coklat, cream, lavender, sky, burgundy, abu, olive)
     const themeAliases = {
       "sage": "sage",
       "hijausage": "sage",
+      "hijaumuda": "sage",
       "rose": "rose",
       "dustyrose": "rose",
+      "pink": "rose",
+      "merahmuda": "rose",
       "slate": "slate",
       "slateblue": "slate",
+      "birukeabu": "slate",
       "coklat": "coklat",
       "cokelat": "coklat",
       "warmbrown": "coklat",
+      "brown": "coklat",
       "cream": "cream",
       "warmcream": "cream",
+      "krem": "cream",
       "lavender": "lavender",
       "lavendermist": "lavender",
+      "ungu": "lavender",
       "sky": "sky",
       "skybreeze": "sky",
+      "birulangit": "sky",
+      "biru": "sky",
       "burgundy": "burgundy",
       "merahanggur": "burgundy",
+      "maroon": "burgundy",
       "abu": "abu",
       "abuminimalis": "abu",
+      "abuabu": "abu",
+      "gray": "abu",
+      "grey": "abu",
       "olive": "olive",
       "hijauzaitun": "olive",
+      "zaitun": "olive",
       "apricot": "apricot-champagne",
-      "apricotchampagne": "apricot-champagne"
+      "apricotchampagne": "apricot-champagne",
+      "champagne": "apricot-champagne"
     };
 
     const slugify = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "").trim();
@@ -1185,7 +1201,7 @@
         return;
       }
       for (const [k, v] of Object.entries(themeAliases)) {
-        if (clean && clean.includes(slugify(k))) {
+        if (clean && (clean.includes(slugify(k)) || slugify(k).includes(clean))) {
           document.body.setAttribute("data-theme", v);
           return;
         }
@@ -1193,7 +1209,14 @@
       document.body.setAttribute("data-theme", "apricot-champagne");
     };
 
-    const urlTheme = (params.get("tema") || params.get("warna") || "").trim().toLowerCase();
+    // Baca parameter tema dari URL (?tema=, ?warna=, ?theme=, ?color=)
+    const urlTheme = (
+      params.get("tema") ||
+      params.get("warna") ||
+      params.get("theme") ||
+      params.get("color") ||
+      ""
+    ).trim().toLowerCase();
     if (urlTheme) applyTheme(urlTheme);
 
     const audio = document.getElementById("bgMusic");
@@ -1308,27 +1331,6 @@
     const SHEET_ID = "1MT1akgH8Qk-1wSJhFbxLLWDdfDcD97jFcqSHLpP_6NQ";
     const SHEET_GID = "1467122320";
 
-    const toDriveImgUrl = (url) => {
-      if (!url) return "";
-      let s = String(url).trim();
-      if (s.includes(",")) s = s.split(",")[0].trim();
-      const idMatch =
-        s.match(/[?&]id=([a-zA-Z0-9_-]{10,})/) ||
-        s.match(/\/file\/d\/([a-zA-Z0-9_-]{10,})/) ||
-        s.match(/\/d\/([a-zA-Z0-9_-]{10,})/) ||
-        s.match(/uc\?export=download&id=([a-zA-Z0-9_-]{10,})/);
-      if (idMatch && idMatch[1]) {
-        return `https://lh3.googleusercontent.com/d/${idMatch[1]}`;
-      }
-      if (/^[a-zA-Z0-9_-]{20,}$/.test(s)) {
-        return `https://lh3.googleusercontent.com/d/${s}`;
-      }
-      if (!/^https?:\/\//i.test(s) && !s.startsWith("data:") && !s.startsWith("blob:")) {
-        return BASE_SONG_URL + s.replace(/^\/+/, "");
-      }
-      return s;
-    };
-
     const getWeddingAndGuest = () => {
       let weddingSlug = (params.get("wedding") || "").trim();
       let guest = (params.get("to") || "").trim();
@@ -1336,6 +1338,15 @@
         const parts = weddingSlug.split("=");
         weddingSlug = parts[0].trim();
         if (!guest && parts[1]) guest = decodeURIComponent(parts[1].replace(/\+/g, " ")).trim();
+      }
+      // Jika user menulis URL seperti ?wedding=slate atau ?slate di query
+      if (!weddingSlug) {
+        for (const [k, v] of params.entries()) {
+          if (!v && themeAliases[slugify(k)]) {
+            weddingSlug = k;
+            break;
+          }
+        }
       }
       return { weddingSlug: weddingSlug.toLowerCase(), guest };
     };
@@ -1410,11 +1421,7 @@
       if (loader) loader.classList.add("hide");
     };
 
-    const KNOWN_THEMES = new Set([
-      "sage", "rose", "slate", "coklat", "cokelat",
-      "cream", "lavender", "sky", "burgundy", "abu", "olive",
-      "apricot-champagne", "apricot"
-    ]);
+    const KNOWN_THEMES = new Set(Object.keys(themeAliases).map((k) => slugify(k)));
 
     const extractDriveId = (rawUrl) => {
       if (!rawUrl) return "";
@@ -1438,7 +1445,8 @@
 
     const buildImgCandidates = (url) => {
       if (!url) return [];
-      const firstPart = String(url).trim().split(/[,;\n]+/)[0].trim();
+      const firstPart = String(url).trim().split(/[,;
+]+/)[0].trim();
       if (!firstPart) return [];
       const driveId = extractDriveId(firstPart);
       if (driveId) {
@@ -1490,8 +1498,8 @@
       }
 
       try {
-        const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&gid=${SHEET_GID}`;
-        const res = await fetch(url);
+        const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&gid=${SHEET_GID}&t=${Date.now()}`;
+        const res = await fetch(url, { cache: "no-store" });
         const text = await res.text();
         const jsonStr = text.substring(text.indexOf("{"), text.lastIndexOf("}") + 1);
         const data = JSON.parse(jsonStr);
@@ -1547,7 +1555,6 @@
           });
         }
 
-        // Jika parameter ?wedding= tidak diisi di URL, gunakan baris pertama yang punya data agar warna & foto tetap sinkron
         if (!matched && nonEmptyRows.length > 0) {
           matched = nonEmptyRows[0];
         }
@@ -1565,19 +1572,16 @@
             return "";
           };
 
-          // Deteksi warna tema langsung dari kolom "Warna/Tema" atau sel yang cocok dengan daftar warna tema
           const detectColorFromRow = () => {
-            const labeledIdx = findColIndex(cols, [/^warna$/, /warna/, /tema/, /theme/]);
+            const labeledIdx = findColIndex(cols, [/^warna$/, /warna/, /tema/, /theme/, /color/]);
             if (labeledIdx >= 0) {
-              const v = val(matched, labeledIdx).toLowerCase();
-              if (v && KNOWN_THEMES.has(slugify(v))) return v;
+              const v = val(matched, labeledIdx).toLowerCase().trim();
+              if (v) return v;
             }
-            // Cek kolom Warna (index 5 pada tangkapan layar spreadsheet) dan kolom lainnya
             for (const candIdx of [5, 4, 29, 28, 27]) {
-              const v = val(matched, candIdx).toLowerCase();
+              const v = val(matched, candIdx).toLowerCase().trim();
               if (v && KNOWN_THEMES.has(slugify(v))) return v;
             }
-            // Scan seluruh sel di baris ini untuk nilai warna yang dikenali
             for (let c = 0; c < (matched.c ? matched.c.length : 0); c++) {
               const v = val(matched, c).toLowerCase().trim();
               if (!v || v.includes("http") || v.includes("drive.google.com")) continue;
@@ -1651,20 +1655,21 @@
           const musicRaw     = pick([/musik/, /lagu/, /song/], 27);
           const warna        = detectColorFromRow();
 
-          if (warna && !urlTheme) {
+          if (!urlTheme && warna) {
             applyTheme(warna);
           }
 
           const gEntries = galRaw
-            ? galRaw.split(/[,;\n]+/).map((u) => u.trim()).filter(Boolean)
+            ? galRaw.split(/[,;
+]+/).map((u) => u.trim()).filter(Boolean)
             : [];
 
-          // Kumpulkan semua link gambar/drive yang ada di baris ini sebagai cadangan
           const rowMediaUrls = [];
           for (let c = 0; c < (matched.c ? matched.c.length : 0); c++) {
             const v = val(matched, c);
             if (!v) continue;
-            const parts = v.split(/[,;\n]+/).map((p) => p.trim()).filter(Boolean);
+            const parts = v.split(/[,;
+]+/).map((p) => p.trim()).filter(Boolean);
             for (const p of parts) {
               if (
                 p.includes("drive.google.com") ||
@@ -1684,7 +1689,6 @@
             ...rowMediaUrls.flatMap((u) => buildImgCandidates(u))
           ];
 
-          // Foto cover disamakan dengan foto pertama di bagian isi (.hero-photo img)
           const mainPhotoRaw = fotoFirstRaw || gEntries[0] || fotoBrideRaw || fotoGroomRaw || rowMediaUrls[0] || "";
           if (mainPhotoRaw) {
             document.querySelectorAll(".cover-card img, .hero-photo img").forEach((img) => {
@@ -1759,7 +1763,7 @@
               return /wib|wita|wit/i.test(waktu) ? waktu : waktu + " WIB";
             }
             if (dateStr) {
-              const escaped = dateStr.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+              const escaped = dateStr.replace(/[.*+?^${}()|[\]\]/g, "\$&");
               s = s.replace(new RegExp(escaped, "gi"), "").replace(/^(senin|selasa|rabu|kamis|jumat|sabtu|minggu),?\s*/i, "").trim();
             }
             return s;
