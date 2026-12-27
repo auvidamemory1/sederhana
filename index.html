@@ -1438,23 +1438,54 @@
             return v || (idx >= 0 && fallbackIdx >= 0 ? val(matched, fallbackIdx) : "");
           };
 
-          const coverTitle = pick([/judul/, /panggilan/, /mempelai/, /couple/], 5);
-          const brideName  = pick([/wanita.*lengkap/, /mempelai.*wanita/, /bride/, /pengantin.*wanita/], 6);
+          const shortFirstWord = (fullName) => {
+            const cleaned = String(fullName || "").trim().replace(/^(mbak|mas|kak|bang|dr\.?|h\.?|hj\.?|mr\.?|ms\.?|nona|tuan)\s+/i, "").trim();
+            if (!cleaned) return "";
+            return cleaned.split(/\s+/)[0];
+          };
+
+          const pickCoverCouple = () => {
+            // Prioritaskan kolom nama cover pasangan / panggilan pasangan (bukan nama lengkap)
+            for (let i = 0; i < cols.length; i++) {
+              const label = String((cols[i] && (cols[i].label || cols[i].id)) || "").toLowerCase();
+              if (/cover.*pasangan|pasangan.*cover|nama.*cover|panggilan|couple/.test(label)) {
+                const v = val(matched, i);
+                if (v) return v;
+              }
+            }
+            const col5 = val(matched, 5);
+            if (col5) return col5;
+            return "";
+          };
+
+          const brideName  = pick([/wanita.*lengkap/, /mempelai.*wanita/, /bride/, /pengantin.*wanita/, /nama.*wanita/], 6);
           const bridePar   = pick([/ortu.*wanita/, /orang.*tua.*wanita/, /putri.*dari/], 7);
-          const groomName  = pick([/pria.*lengkap/, /mempelai.*pria/, /groom/, /pengantin.*pria/], 8);
+          const groomName  = pick([/pria.*lengkap/, /mempelai.*pria/, /groom/, /pengantin.*pria/, /nama.*pria/], 8);
           const groomPar   = pick([/ortu.*pria/, /orang.*tua.*pria/, /putra.*dari/], 9);
+
+          let coupleTwoNames = pickCoverCouple();
+          if (!coupleTwoNames) {
+            const bShort = shortFirstWord(brideName);
+            const gShort = shortFirstWord(groomName);
+            if (bShort && gShort) {
+              coupleTwoNames = `${bShort} & ${gShort}`;
+            } else if (brideName && groomName) {
+              coupleTwoNames = `${brideName} & ${groomName}`;
+            }
+          }
+
           const wedDate    = pick([/tanggal.*acara/, /tgl.*acara/, /tanggal/, /hari.*tanggal/], 10);
-          const akadDet    = pick([/akad/], 11);
-          const resepDet   = pick([/resepsi/], 12);
+          const akadDet    = pick([/jam.*akad/, /waktu.*akad/, /akad/], 11);
+          const resepDet   = pick([/jam.*resepsi/, /waktu.*resepsi/, /resepsi/], 12);
           const addr1      = pick([/alamat.*akad/, /tempat.*akad/, /alamat.*1/, /alamat.*acara/, /lokasi.*1/, /alamat/], 13);
           const map1       = pick([/maps.*akad/, /map.*akad/, /link.*peta.*1/, /maps.*1/, /gmaps.*1/, /maps/], 14);
           const venue2     = pick([/alamat.*resepsi/, /tempat.*resepsi/, /alamat.*2/, /lokasi.*2/, /tempat.*kedua/], 15);
           const map2       = pick([/maps.*resepsi/, /map.*resepsi/, /link.*peta.*2/, /maps.*2/, /gmaps.*2/], 16);
-          const fotoCover  = toDriveImgUrl(pick([/foto.*cover/, /cover/], 17));
+          const fotoFirst  = toDriveImgUrl(pick([/foto.*cover/, /foto.*utama/, /foto.*pertama/, /cover/], 17));
           const fotoBride  = toDriveImgUrl(pick([/foto.*wanita/, /foto.*bride/], 18));
           const fotoGroom  = toDriveImgUrl(pick([/foto.*pria/, /foto.*groom/], 19));
           const galRaw     = pick([/galeri/, /gallery/, /foto.*prewed/], 20);
-          const bank1      = pick([/rekening.*1/, /bank.*1/, /no.*rek.*1/], 21);
+          const bank1      = pick([/rekening.*1/, /bank.*1/, /no.*rek.*1/, /rekening/, /no.*rek/], 21);
           const bank2      = pick([/rekening.*2/, /bank.*2/, /no.*rek.*2/, /ewallet/, /e-wallet/], 22);
           const giftAddr   = pick([/kado/, /alamat.*kado/, /penerima/], 23);
           const story1     = pick([/cerita.*1/, /awal/], 24);
@@ -1465,18 +1496,26 @@
 
           if (warna && !urlTheme) applyTheme(warna);
 
-          if (fotoCover) {
-            document.querySelectorAll(".cover-card img, .hero-photo img").forEach((img) => { img.src = fotoCover; });
+          const gUrls = galRaw ? galRaw.split(",").map((u) => toDriveImgUrl(u)).filter(Boolean) : [];
+          // Foto cover disamakan dengan foto isi pertama (fotoFirst -> gUrls[0] -> fotoBride)
+          const mainPhoto = fotoFirst || gUrls[0] || fotoBride || "";
+          if (mainPhoto) {
+            document.querySelectorAll(".cover-card img, .hero-photo img").forEach((img) => {
+              img.loading = "eager";
+              img.src = mainPhoto;
+            });
           }
+
           const coupleImgs = document.querySelectorAll("#sec-couple .couple-photo-wrap img");
           if (fotoBride && coupleImgs[0]) {
+            coupleImgs[0].loading = "eager";
             coupleImgs[0].src = fotoBride;
           }
           if (fotoGroom && coupleImgs[1]) {
+            coupleImgs[1].loading = "eager";
             coupleImgs[1].src = fotoGroom;
           }
-          if (galRaw) {
-            const gUrls = galRaw.split(",").map((u) => toDriveImgUrl(u)).filter(Boolean);
+          if (gUrls.length > 0) {
             const galImgs = document.querySelectorAll(".gal-grid img");
             gUrls.forEach((u, i) => { if (galImgs[i]) galImgs[i].src = u; });
             if (gUrls[0]) {
@@ -1501,9 +1540,9 @@
             }
           }
 
-          if (coverTitle) {
-            document.title = `The Wedding Of ${coverTitle} — Sederhana`;
-            document.querySelectorAll("h1.script, #sec-closing h3.script").forEach((el) => { el.textContent = coverTitle; });
+          if (coupleTwoNames) {
+            document.title = `The Wedding Of ${coupleTwoNames} — Sederhana`;
+            document.querySelectorAll("h1.script, #sec-closing h3.script").forEach((el) => { el.textContent = coupleTwoNames; });
           }
           const coupleH3 = document.querySelectorAll("#sec-couple h3.script");
           const coupleP  = document.querySelectorAll("#sec-couple p.muted");
@@ -1514,43 +1553,74 @@
 
           if (wedDate) {
             document.querySelectorAll("#sec-hero p.muted, .cover-card .muted").forEach((el) => {
-              if (el.textContent.includes("2027")) el.textContent = wedDate;
+              if (el.textContent.includes("2027") || el.textContent.includes("Save The Date")) {
+                el.textContent = wedDate;
+              }
             });
           }
+
+          // Bersihkan tanggal double dari teks jam agar di bawah tanggal hanya jam saja
+          const cleanJamOnly = (rawStr, dateStr) => {
+            let s = String(rawStr || "").trim();
+            if (!s) return "";
+            const jamMatch = s.match(/(?:jam|pukul|pkl\.?)?\s*(\d{1,2}[:.]\d{2}(?:\s*(?:–|-|s\/d|sampai)\s*\d{1,2}[:.]\d{2})?(?:\s*(?:WIB|WITA|WIT))?)/i);
+            if (jamMatch) {
+              const waktu = jamMatch[1].trim();
+              return /wib|wita|wit/i.test(waktu) ? waktu : waktu + " WIB";
+            }
+            if (dateStr) {
+              const escaped = dateStr.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+              s = s.replace(new RegExp(escaped, "gi"), "").replace(/^(senin|selasa|rabu|kamis|jumat|sabtu|minggu),?\s*/i, "").trim();
+            }
+            return s;
+          };
 
           const akadParsed = splitTimeAndVenue(akadDet);
           const resepParsed = splitTimeAndVenue(resepDet);
 
+          const akadJam = cleanJamOnly(akadParsed.time || akadDet, wedDate);
+          const resepJam = cleanJamOnly(resepParsed.time || resepDet, wedDate);
+
           const addrParts = addr1.includes("||") ? addr1.split("||").map((x) => x.trim()) : [addr1, ""];
-          const akadPlace = akadParsed.venue || addrParts[0] || "Lokasi Akad Nikah";
-          const resepsiPlace = resepParsed.venue || venue2 || addrParts[1] || addrParts[0] || akadPlace;
+          const isUrlLike = (str) => /^https?:\/\//i.test(String(str || "").trim());
+
+          const akadPlace = (!isUrlLike(akadParsed.venue) ? akadParsed.venue : "") ||
+                            (!isUrlLike(addrParts[0]) ? addrParts[0] : "") ||
+                            addrParts[0] || "Lokasi Akad Nikah";
+
+          const resepsiPlace = (!isUrlLike(resepParsed.venue) ? resepParsed.venue : "") ||
+                               (!isUrlLike(venue2) ? venue2 : "") ||
+                               (!isUrlLike(addrParts[1]) ? addrParts[1] : "") ||
+                               akadPlace;
 
           const akadCard = document.getElementById("akadCard");
           if (akadCard) {
             if (wedDate) akadCard.querySelector(".ev-date").textContent = wedDate;
-            if (akadParsed.time) akadCard.querySelector(".ev-time").textContent = akadParsed.time;
+            if (akadJam) akadCard.querySelector(".ev-time").textContent = akadJam;
             document.getElementById("akadVenue").textContent = akadPlace;
           }
 
           const resepsiCard = document.getElementById("resepsiCard");
           if (resepsiCard) {
             if (wedDate) resepsiCard.querySelector(".ev-date").textContent = wedDate;
-            if (resepParsed.time) resepsiCard.querySelector(".ev-time").textContent = resepParsed.time;
+            if (resepJam) resepsiCard.querySelector(".ev-time").textContent = resepJam;
             document.getElementById("resepsiVenue").textContent = resepsiPlace;
           }
 
+          const gmap1 = map1 || (isUrlLike(addr1) ? addr1 : "");
+          const gmap2 = map2 || (isUrlLike(venue2) ? venue2 : "");
+
           const hasTwoPlaces = Boolean(
-            (resepsiPlace.toLowerCase() !== akadPlace.toLowerCase()) ||
-            (map2 && map2.toLowerCase() !== map1.toLowerCase()) ||
-            (addrParts[1] && addrParts[1].toLowerCase() !== addrParts[0].toLowerCase())
+            (resepsiPlace.trim().toLowerCase() !== akadPlace.trim().toLowerCase()) ||
+            (gmap2 && gmap1 && gmap2.trim().toLowerCase() !== gmap1.trim().toLowerCase())
           );
 
           if (hasTwoPlaces) {
             document.getElementById("mapTitle1").textContent = "Lokasi Akad Nikah";
             document.getElementById("mapAddr1").textContent = akadPlace;
-            if (map1) {
-              document.getElementById("mapLink1").href = map1;
-              const osm1 = extractCoords(map1);
+            if (gmap1) {
+              document.getElementById("mapLink1").href = gmap1;
+              const osm1 = extractCoords(gmap1);
               if (osm1) document.getElementById("mapFrame1").src = osm1;
             }
 
@@ -1558,7 +1628,7 @@
             mapCard2.style.display = "block";
             document.getElementById("mapTitle2").textContent = "Lokasi Resepsi";
             document.getElementById("mapAddr2").textContent = resepsiPlace;
-            const linkResepsi = map2 || map1;
+            const linkResepsi = gmap2 || gmap1;
             if (linkResepsi) {
               document.getElementById("mapLink2").href = linkResepsi;
               const osm2 = extractCoords(linkResepsi);
@@ -1567,9 +1637,9 @@
           } else {
             document.getElementById("mapTitle1").textContent = "Lokasi Acara";
             document.getElementById("mapAddr1").textContent = akadPlace;
-            if (map1) {
-              document.getElementById("mapLink1").href = map1;
-              const osm1 = extractCoords(map1);
+            if (gmap1) {
+              document.getElementById("mapLink1").href = gmap1;
+              const osm1 = extractCoords(gmap1);
               if (osm1) document.getElementById("mapFrame1").src = osm1;
             }
             document.getElementById("mapCard2").style.display = "none";
@@ -1580,18 +1650,36 @@
           if (story2 && storyPs[1]) storyPs[1].textContent = story2;
           if (story3 && storyPs[2]) storyPs[2].textContent = story3;
 
+          // Rekening: ikuti tepat jumlah & isi dari spreadsheet tanpa menambah label/kartu lain
           const atmCards = document.querySelectorAll(".atm-card");
-          if (bank1 && atmCards[0]) {
-            const numEl = atmCards[0].querySelector("div[style*='font-size:17px']");
-            const btnEl = atmCards[0].querySelector(".copyBtn");
-            if (numEl) numEl.textContent = bank1;
-            if (btnEl) btnEl.dataset.copy = bank1;
-          }
-          if (bank2 && atmCards[1]) {
-            const numEl = atmCards[1].querySelector("div[style*='font-size:17px']");
-            const btnEl = atmCards[1].querySelector(".copyBtn");
-            if (numEl) numEl.textContent = bank2;
-            if (btnEl) btnEl.dataset.copy = bank2;
+          const renderRekCard = (cardEl, rawRek) => {
+            if (!cardEl || !rawRek) return;
+            const parts = String(rawRek).split(/(?:a\.?n\.?|atas nama|\|)/i);
+            const rekPart = (parts[0] || rawRek).trim();
+            const anPart = parts[1] ? parts[1].trim() : coupleTwoNames;
+            const bankMatch = rekPart.match(/^([A-Za-z0-9]+)\s+(.+)$/);
+            const topSpans = cardEl.querySelectorAll(".atm-top span");
+            if (bankMatch && topSpans[0]) {
+              topSpans[0].textContent = bankMatch[1].toUpperCase();
+            }
+            const numEl = cardEl.querySelector("div[style*='font-size:17px']");
+            const anEl = cardEl.querySelector("div.muted[style*='margin-bottom:10px']");
+            const btnEl = cardEl.querySelector(".copyBtn");
+            const copyVal = bankMatch ? bankMatch[2].trim() : rekPart;
+            if (numEl) numEl.textContent = rekPart;
+            if (anEl) anEl.textContent = anPart ? ("a.n. " + anPart) : "";
+            if (btnEl) btnEl.dataset.copy = copyVal;
+          };
+
+          if (bank1 && !bank2) {
+            renderRekCard(atmCards[0], bank1);
+            if (atmCards[1]) atmCards[1].style.display = "none";
+          } else if (bank1 && bank2) {
+            renderRekCard(atmCards[0], bank1);
+            if (atmCards[1]) {
+              atmCards[1].style.display = "block";
+              renderRekCard(atmCards[1], bank2);
+            }
           }
           if (giftAddr) {
             const gEl = document.querySelector(".gift-address p.muted");
