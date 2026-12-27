@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Wedding Of Sang Zhi &amp; Duan Jiaxu — Clean Theme</title>
+  <title>The Wedding Of Sang Zhi &amp; Duan Jiaxu — Sederhana</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -1313,7 +1313,6 @@
       return { weddingSlug: weddingSlug.toLowerCase(), guest };
     };
 
-    // Pisahkan detail waktu & tempat bila digabung (misal: "08.00 WIB - Gedung A" atau "08.00 WIB | Gedung A")
     const splitTimeAndVenue = (rawText) => {
       const s = String(rawText || "").trim();
       if (!s) return { time: "", venue: "" };
@@ -1328,7 +1327,6 @@
       return { time: s, venue: "" };
     };
 
-    // Ekstrak koordinat lat/lon dari link Google Maps jika ada agar embed OSM ikut menyesuaikan
     const extractCoords = (mapUrl) => {
       const u = String(mapUrl || "");
       const qMatch = u.match(/[?&]q=(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)/) ||
@@ -1385,6 +1383,15 @@
       if (loader) loader.classList.add("hide");
     };
 
+    // Pencocokan header kolom secara fleksibel agar sesuai dengan struktur kolom spreadsheet pesanan
+    const findColIndex = (cols, patterns) => {
+      for (let i = 0; i < cols.length; i++) {
+        const label = String((cols[i] && (cols[i].label || cols[i].id)) || "").toLowerCase();
+        if (patterns.some((p) => p.test(label))) return i;
+      }
+      return -1;
+    };
+
     async function loadSpreadsheetData() {
       const { weddingSlug, guest } = getWeddingAndGuest();
       if (guest) {
@@ -1403,36 +1410,58 @@
         const text = await res.text();
         const jsonStr = text.substring(text.indexOf("{"), text.lastIndexOf("}") + 1);
         const data = JSON.parse(jsonStr);
+        const cols = (data.table && data.table.cols) ? data.table.cols : [];
         const rows = (data.table && data.table.rows) ? data.table.rows : [];
 
-        const val = (row, idx) => (row.c && row.c[idx] && row.c[idx].v != null) ? String(row.c[idx].v).trim() : "";
-        const matched = rows.find((r) => val(r, 30).toLowerCase() === weddingSlug);
+        const idxSlug = findColIndex(cols, [/slug/, /link/, /wedding/]);
+        const slugCol = idxSlug >= 0 ? idxSlug : 30;
+
+        const val = (row, idx) => (idx >= 0 && row.c && row.c[idx] && row.c[idx].v != null) ? String(row.c[idx].v).trim() : "";
+
+        // Cocokkan baris berdasarkan slug, nama mempelai, atau nomor baris
+        const matched = rows.find((r) => {
+          const slugVal = val(r, slugCol).toLowerCase();
+          if (slugVal && (slugVal === weddingSlug || slugVal.includes(weddingSlug) || weddingSlug.includes(slugVal))) {
+            return true;
+          }
+          for (let c = 0; c < (r.c ? r.c.length : 0); c++) {
+            const cellStr = val(r, c).toLowerCase();
+            if (cellStr && cellStr === weddingSlug) return true;
+          }
+          return false;
+        });
 
         if (matched) {
-          const coverTitle = val(matched, 5);
-          const brideName  = val(matched, 6);
-          const bridePar   = val(matched, 7);
-          const groomName  = val(matched, 8);
-          const groomPar   = val(matched, 9);
-          const wedDate    = val(matched, 10);
-          const akadDet    = val(matched, 11);
-          const resepDet   = val(matched, 12);
-          const addr1      = val(matched, 13);
-          const map1       = val(matched, 14);
-          const venue2     = val(matched, 15); // Kolom P: Tempat / Alamat Resepsi ke-2 jika ada
-          const map2       = val(matched, 16); // Kolom Q: Link Maps Resepsi ke-2 jika ada
-          const fotoCover  = toDriveImgUrl(val(matched, 17));
-          const fotoBride  = toDriveImgUrl(val(matched, 18));
-          const fotoGroom  = toDriveImgUrl(val(matched, 19));
-          const galRaw     = val(matched, 20);
-          const bank1      = val(matched, 21);
-          const bank2      = val(matched, 22);
-          const giftAddr   = val(matched, 23);
-          const story1     = val(matched, 24);
-          const story2     = val(matched, 25);
-          const story3     = val(matched, 26);
-          const musicRaw   = val(matched, 27);
-          const warna      = val(matched, 29).toLowerCase();
+          const pick = (patterns, fallbackIdx) => {
+            const idx = findColIndex(cols, patterns);
+            const v = val(matched, idx >= 0 ? idx : fallbackIdx);
+            return v || (idx >= 0 && fallbackIdx >= 0 ? val(matched, fallbackIdx) : "");
+          };
+
+          const coverTitle = pick([/judul/, /panggilan/, /mempelai/, /couple/], 5);
+          const brideName  = pick([/wanita.*lengkap/, /mempelai.*wanita/, /bride/, /pengantin.*wanita/], 6);
+          const bridePar   = pick([/ortu.*wanita/, /orang.*tua.*wanita/, /putri.*dari/], 7);
+          const groomName  = pick([/pria.*lengkap/, /mempelai.*pria/, /groom/, /pengantin.*pria/], 8);
+          const groomPar   = pick([/ortu.*pria/, /orang.*tua.*pria/, /putra.*dari/], 9);
+          const wedDate    = pick([/tanggal.*acara/, /tgl.*acara/, /tanggal/, /hari.*tanggal/], 10);
+          const akadDet    = pick([/akad/], 11);
+          const resepDet   = pick([/resepsi/], 12);
+          const addr1      = pick([/alamat.*akad/, /tempat.*akad/, /alamat.*1/, /alamat.*acara/, /lokasi.*1/, /alamat/], 13);
+          const map1       = pick([/maps.*akad/, /map.*akad/, /link.*peta.*1/, /maps.*1/, /gmaps.*1/, /maps/], 14);
+          const venue2     = pick([/alamat.*resepsi/, /tempat.*resepsi/, /alamat.*2/, /lokasi.*2/, /tempat.*kedua/], 15);
+          const map2       = pick([/maps.*resepsi/, /map.*resepsi/, /link.*peta.*2/, /maps.*2/, /gmaps.*2/], 16);
+          const fotoCover  = toDriveImgUrl(pick([/foto.*cover/, /cover/], 17));
+          const fotoBride  = toDriveImgUrl(pick([/foto.*wanita/, /foto.*bride/], 18));
+          const fotoGroom  = toDriveImgUrl(pick([/foto.*pria/, /foto.*groom/], 19));
+          const galRaw     = pick([/galeri/, /gallery/, /foto.*prewed/], 20);
+          const bank1      = pick([/rekening.*1/, /bank.*1/, /no.*rek.*1/], 21);
+          const bank2      = pick([/rekening.*2/, /bank.*2/, /no.*rek.*2/, /ewallet/, /e-wallet/], 22);
+          const giftAddr   = pick([/kado/, /alamat.*kado/, /penerima/], 23);
+          const story1     = pick([/cerita.*1/, /awal/], 24);
+          const story2     = pick([/cerita.*2/, /lamaran/], 25);
+          const story3     = pick([/cerita.*3/, /menikah/], 26);
+          const musicRaw   = pick([/musik/, /lagu/, /song/], 27);
+          const warna      = pick([/warna/, /tema/, /theme/], 29).toLowerCase();
 
           if (warna && !urlTheme) applyTheme(warna);
 
@@ -1473,7 +1502,7 @@
           }
 
           if (coverTitle) {
-            document.title = `The Wedding Of ${coverTitle} — Clean Theme`;
+            document.title = `The Wedding Of ${coverTitle} — Sederhana`;
             document.querySelectorAll("h1.script, #sec-closing h3.script").forEach((el) => { el.textContent = coverTitle; });
           }
           const coupleH3 = document.querySelectorAll("#sec-couple h3.script");
@@ -1489,11 +1518,9 @@
             });
           }
 
-          // Parsing waktu & nama tempat Akad dan Resepsi
           const akadParsed = splitTimeAndVenue(akadDet);
           const resepParsed = splitTimeAndVenue(resepDet);
 
-          // Dukungan pemisah ganda di addr1 (misal "Gedung A || Gedung B") atau kolom P/Q
           const addrParts = addr1.includes("||") ? addr1.split("||").map((x) => x.trim()) : [addr1, ""];
           const akadPlace = akadParsed.venue || addrParts[0] || "Lokasi Akad Nikah";
           const resepsiPlace = resepParsed.venue || venue2 || addrParts[1] || addrParts[0] || akadPlace;
@@ -1512,7 +1539,6 @@
             document.getElementById("resepsiVenue").textContent = resepsiPlace;
           }
 
-          // Cek apakah ada 2 tempat / 2 maps terpisah
           const hasTwoPlaces = Boolean(
             (resepsiPlace.toLowerCase() !== akadPlace.toLowerCase()) ||
             (map2 && map2.toLowerCase() !== map1.toLowerCase()) ||
