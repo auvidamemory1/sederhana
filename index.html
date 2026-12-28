@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Wedding Of Sang Zhi &amp; Duan Jiaxu — Sederhana</title>
+  <title>The Wedding Of Ji-eun &amp; Jong-suk — Sederhana</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -317,7 +317,6 @@
       background-size: 64px 64px;
     }
 
-    /* Animasi masuk halus (kiri, kanan, atas, bawah) */
     @keyframes enterLeft {
       0%   { opacity: 0; transform: translate3d(-28px, 0, 0); }
       100% { opacity: 1; transform: translate3d(0, 0, 0); }
@@ -372,7 +371,7 @@
       }
     }
 
-    /* Loading screen putih dengan 3 kupu-kupu bergerak kecil-kecil berjejer */
+    /* Loading Screen Putih dengan 3 kupu-kupu bergerak kecil-kecil berjejer */
     .page-loader {
       position: fixed;
       inset: 0;
@@ -404,12 +403,8 @@
       transform-origin: center;
       animation: bfFloat 1.5s ease-in-out infinite;
     }
-    .butterfly-icon:nth-child(2) {
-      animation-delay: 0.22s;
-    }
-    .butterfly-icon:nth-child(3) {
-      animation-delay: 0.44s;
-    }
+    .butterfly-icon:nth-child(2) { animation-delay: 0.22s; }
+    .butterfly-icon:nth-child(3) { animation-delay: 0.44s; }
     .bf-wing-left {
       transform-origin: 12px 12px;
       animation: wingFlapLeft 0.55s ease-in-out infinite alternate;
@@ -471,15 +466,6 @@
       box-shadow: 0 22px 48px rgba(45, 34, 30, 0.16);
     }
 
-    .cover-logo {
-      width: 82px;
-      height: auto;
-      display: block;
-      margin: 12px auto 0;
-      border-radius: 6px;
-      opacity: 0.9;
-    }
-
     .pill-btn {
       display: inline-flex;
       align-items: center;
@@ -497,10 +483,6 @@
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
     .pill-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 14px rgba(45, 34, 30, 0.18); }
-    .pill-outline {
-      background: var(--paper);
-      color: var(--accent);
-    }
 
     .ribbon-banner {
       background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
@@ -562,20 +544,8 @@
     .love-divider::after {
       background: linear-gradient(270deg, transparent, var(--gold));
     }
-    .love-icon {
-      font-size: 20px;
-      line-height: 1;
-      color: var(--accent);
-    }
+    .love-icon { font-size: 20px; line-height: 1; color: var(--accent); }
 
-    .floral-photo-box {
-      position: relative;
-      width: 210px;
-      height: 256px;
-      margin: 0 auto 10px;
-      display: grid;
-      place-items: center;
-    }
     .floral-photo-frame {
       width: 186px;
       height: 232px;
@@ -769,9 +739,7 @@
       padding: 24px 18px;
       box-shadow: 0 10px 26px rgba(45, 34, 30, 0.07);
     }
-    .rsvp-panel h2 {
-      color: var(--accent);
-    }
+    .rsvp-panel h2 { color: var(--accent); }
     .stats-row {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -873,7 +841,7 @@
     .bottom-nav a:hover { opacity: 1; font-weight: 600; }
   </style>
 </head>
-<body>
+<body data-theme="coklat">
   <!-- Loading Screen Putih + 3 Kupu-Kupu -->
   <div class="page-loader" id="pageLoader" aria-label="Memuat undangan">
     <div class="butterfly-row" aria-hidden="true">
@@ -914,7 +882,7 @@
     <div class="loader-text">Memuat Undangan...</div>
   </div>
 
-  <audio id="bgMusic" src="https://auvidamemory1.github.io/sederhana/menua-bersama.mp3" preload="metadata" loop></audio>
+  <audio id="bgMusic" src="https://auvidamemory1.github.io/sederhana/kabagyan.mp3" preload="metadata" loop></audio>
 
   <!-- Hiasan Line-Art Bunga & Daun di Bagian Bawah Bingkai Foto Mempelai -->
   <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
@@ -956,13 +924,13 @@
     <div class="cover-card">
       <div>
         <div class="muted" style="letter-spacing:2.4px; text-transform:uppercase; font-size:11px;">The Wedding Of</div>
-        <h1 class="script couple-stack" style="font-size:46px; color:var(--accent); margin-top:4px;"><span>Jungkook</span><span class="couple-amp">&amp;</span><span>Lisa</span></h1>
-        <div class="muted" style="margin-top:6px;">Jumat, 01 Januari 2027 · Save The Date</div>
+        <h1 class="script couple-stack" style="font-size:46px; color:var(--accent); margin-top:4px;"><span>Ji-eun</span><span class="couple-amp">&amp;</span><span>Jong-suk</span></h1>
+        <div class="muted" style="margin-top:6px;">Sabtu, 14 Agustus 2027</div>
       </div>
 
       <div class="couple-photo-wrap" style="margin:0 auto 10px;">
         <div class="floral-photo-frame">
-          <img src="https://auvidamemory1.github.io/sederhana/foto-1.jpg" alt="Sang Zhi & Duan Jiaxu" />
+          <img src="https://lh3.googleusercontent.com/d/1DTWhXbegNUONxzXIIUcudpxraAD9s_Yt" alt="Ji-eun &amp; Jong-suk" />
         </div>
         <svg class="bottom-floral-overlay" viewBox="0 0 196 76" aria-hidden="true">
           <use href="#bottom-sketch-floral" />
@@ -981,15 +949,15 @@
     <!-- HERO -->
     <header id="sec-hero">
       <div class="inner-card anim" style="text-align:center;">
-        <div class="hero-photo"><img src="https://auvidamemory1.github.io/sederhana/foto-1.jpg" alt="Sang Zhi & Duan Jiaxu" /></div>
+        <div class="hero-photo"><img src="https://lh3.googleusercontent.com/d/1DTWhXbegNUONxzXIIUcudpxraAD9s_Yt" alt="Ji-eun &amp; Jong-suk" /></div>
 
         <div class="love-divider" aria-hidden="true">
           <span class="love-icon">♥</span>
         </div>
 
         <div class="muted" style="letter-spacing:2px; text-transform:uppercase; font-size:11px;">The Wedding Of</div>
-        <h1 class="script couple-stack" style="font-size:48px; color:var(--accent);"><span>Jungkook</span><span class="couple-amp">&amp;</span><span>Lisa</span></h1>
-        <p class="muted" style="margin-top:6px;">Jumat, 01 Januari 2027</p>
+        <h1 class="script couple-stack" style="font-size:48px; color:var(--accent);"><span>Ji-eun</span><span class="couple-amp">&amp;</span><span>Jong-suk</span></h1>
+        <p class="muted" style="margin-top:6px;">Sabtu, 14 Agustus 2027</p>
         <a class="pill-btn" href="#sec-event" style="margin-top:14px;">Save The Date</a>
       </div>
     </header>
@@ -1001,26 +969,26 @@
 
         <div style="text-align:center; margin-bottom:26px;">
           <div class="couple-photo-wrap">
-            <div class="floral-photo-frame"><img src="https://lh3.googleusercontent.com/d/1eo_Ho78bB6PsRyWQKgZLVRzm05S63Efo" alt="Sang Zhi" /></div>
+            <div class="floral-photo-frame"><img src="https://lh3.googleusercontent.com/d/1u2afwAsNJdWChxqCLw2gN8J6h5J-482v" alt="Lee Ji-eun" /></div>
             <svg class="bottom-floral-overlay" viewBox="0 0 196 76" aria-hidden="true">
               <use href="#bottom-sketch-floral" />
             </svg>
           </div>
-          <h3 class="script" style="font-size:38px; color:var(--accent);">Sang Zhi</h3>
-          <p class="muted">Putri dari Bapak Kevin &amp; Ibu Citra</p>
+          <h3 class="script" style="font-size:38px; color:var(--accent);">Lee Ji-eun</h3>
+          <p class="muted">Putri dari Bpk. Lee Sang-hoon &amp; Ibu Kim Mi-kyu</p>
         </div>
 
         <div class="script" style="text-align:center; font-size:38px; color:var(--gold); margin:4px 0 18px;">&amp;</div>
 
         <div style="text-align:center;">
           <div class="couple-photo-wrap">
-            <div class="floral-photo-frame"><img src="https://lh3.googleusercontent.com/d/1lp2TwSMTCyJWJQtVjYjxfdKdec1AeYDO" alt="Duan Jiaxu" /></div>
+            <div class="floral-photo-frame"><img src="https://lh3.googleusercontent.com/d/1UZssE5Oh57vGVeD83n5-kEwkt83tDO3U" alt="Lee Jong-suk" /></div>
             <svg class="bottom-floral-overlay" viewBox="0 0 196 76" aria-hidden="true">
               <use href="#bottom-sketch-floral" />
             </svg>
           </div>
-          <h3 class="script" style="font-size:38px; color:var(--accent);">Duan Jiaxu</h3>
-          <p class="muted">Putra dari Bapak Zikri &amp; Ibu Fatimah</p>
+          <h3 class="script" style="font-size:38px; color:var(--accent);">Lee Jong-suk</h3>
+          <p class="muted">Putra dari Bpk. Lee Young-chul &amp; Ibu Park Eun-ju</p>
         </div>
 
         <div class="verse-box">
@@ -1034,19 +1002,19 @@
     <section id="sec-story">
       <div class="inner-card anim">
         <div class="ribbon-banner script">Love Story</div>
-        <div class="story-photo"><img src="https://lh3.googleusercontent.com/d/1GV2gaxPbU9oP6qfYJImL_GfYQf2Z7q38" alt="Love Story" /></div>
+        <div class="story-photo"><img src="https://lh3.googleusercontent.com/d/1ZtqWlVjtqGLvBOQM11jwMilmuRjxrqNx" alt="Love Story" /></div>
         <div class="timeline">
           <div class="timeline-item">
             <strong style="color:var(--accent);">Awal Cerita</strong>
-            <p class="muted" style="margin-top:4px;">Pertemuan pertama yang membawa banyak cerita hangat.</p>
+            <p class="muted" style="margin-top:4px;">Pertemuan pertama mereka terjadi di balik panggung acara musik dan seni yang mempertemukan dua jadwal padat. Obrolan singkat tentang karya, kopi hangat, serta lelucon ringan langsung mencairkan canggung di antara keduanya. Dari sapaan sederhana itu, muncul rasa nyaman yang perlahan tumbuh menjadi ketertarikan tulus tanpa terburu-buru di tengah sorotan.</p>
           </div>
           <div class="timeline-item">
-            <strong style="color:var(--accent);">Lamaran</strong>
-            <p class="muted" style="margin-top:4px;">Langkah pasti menyatukan restu kedua keluarga.</p>
+            <strong style="color:var(--accent);">Perjalanan Bersama</strong>
+            <p class="muted" style="margin-top:4px;">Waktu berjalan melalui hari-hari penuh latihan, perjalanan lintas kota, dan jeda istirahat yang selalu mereka usahakan untuk berbagi cerita. Saat tekanan pekerjaan datang, keduanya saling menguatkan lewat pesan singkat dan perhatian kecil. Kebiasaan saling mendengarkan membuat hubungan ini terasa matang, hangat, dan jauh lebih tenang dari sekadar kisah romantis.</p>
           </div>
           <div class="timeline-item">
-            <strong style="color:var(--accent);">Resepsi</strong>
-            <p class="muted" style="margin-top:4px;">Merayakan hari bahagia pada 01 Januari 2027.</p>
+            <strong style="color:var(--accent);">Komitmen</strong>
+            <p class="muted" style="margin-top:4px;">Kini keduanya memilih melangkah ke jenjang yang lebih serius dengan restu keluarga besar. Pernikahan ini bukan sekadar perayaan, melainkan janji untuk menjaga rasa hormat, menumbuhkan kesabaran, serta membangun rumah yang selalu menjadi tempat pulang terbaik. Di bawah langit baru, mereka siap menua bersama dalam syukur dan kebersamaan.</p>
           </div>
         </div>
       </div>
@@ -1067,36 +1035,36 @@
 
         <div class="event-brown" id="akadCard">
           <h3 class="script">Akad Nikah</h3>
-          <p class="ev-date" style="font-size:15px; font-weight:600;">Jumat, 01 Januari 2027</p>
-          <p class="ev-time" style="font-size:13px; opacity:0.9; margin-top:4px;">13.00 WIB – selesai</p>
-          <div class="event-venue" id="akadVenue">Gedung Serbaguna Melati</div>
+          <p class="ev-date" style="font-size:15px; font-weight:600;">Sabtu, 14 Agustus 2027</p>
+          <p class="ev-time" style="font-size:13px; opacity:0.9; margin-top:4px;">08.00 – 10.00 WIB</p>
+          <div class="event-venue" id="akadVenue">Pendopo Griya Ageng, Jl. Slamet Riyadi No. 142, Surakarta, Jawa Tengah</div>
         </div>
 
         <div class="event-brown" id="resepsiCard">
           <h3 class="script">Resepsi</h3>
-          <p class="ev-date" style="font-size:15px; font-weight:600;">Jumat, 01 Januari 2027</p>
-          <p class="ev-time" style="font-size:13px; opacity:0.9; margin-top:4px;">14.00 WIB – selesai</p>
-          <div class="event-venue" id="resepsiVenue">Gedung Serbaguna Melati</div>
+          <p class="ev-date" style="font-size:15px; font-weight:600;">Sabtu, 14 Agustus 2027</p>
+          <p class="ev-time" style="font-size:13px; opacity:0.9; margin-top:4px;">11.30 – 15.00 WIB</p>
+          <div class="event-venue" id="resepsiVenue">Pendopo Griya Ageng, Jl. Slamet Riyadi No. 142, Surakarta, Jawa Tengah</div>
         </div>
 
         <!-- Maps 1: Lokasi Akad / Utama -->
         <div class="map-card" id="mapCard1">
           <div style="padding:12px 16px; text-align:center;">
             <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
-              <a class="pill-btn" id="mapLink1" href="https://maps.app.goo.gl/BYBNgNbDKTcHvHCk9?g_st=ac" target="_blank" rel="noopener" style="padding:8px 16px; font-size:12px;">Buka Lokasi di Peta</a>
+              <a class="pill-btn" id="mapLink1" href="https://www.google.com/maps/search/?api=1&amp;query=Jl.+Slamet+Riyadi+No.+142+Surakarta" target="_blank" rel="noopener" style="padding:8px 16px; font-size:12px;">Buka Lokasi di Peta</a>
             </div>
           </div>
-          <iframe id="mapFrame1" src="https://www.openstreetmap.org/export/embed.html?bbox=106.75%2C-6.28%2C106.90%2C-6.15&layer=mapnik" loading="lazy" title="Peta Lokasi Akad"></iframe>
+          <iframe id="mapFrame1" src="https://www.openstreetmap.org/export/embed.html?bbox=110.78%2C-7.60%2C110.86%2C-7.54&layer=mapnik" loading="lazy" title="Peta Lokasi Akad"></iframe>
         </div>
 
         <!-- Maps 2: Lokasi Resepsi (muncul jika ada tempat/maps kedua) -->
         <div class="map-card" id="mapCard2" style="display:none;">
           <div style="padding:12px 16px; text-align:center;">
             <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
-              <a class="pill-btn" id="mapLink2" href="https://maps.app.goo.gl/BYBNgNbDKTcHvHCk9?g_st=ac" target="_blank" rel="noopener" style="padding:8px 16px; font-size:12px;">Buka Lokasi di Peta</a>
+              <a class="pill-btn" id="mapLink2" href="https://www.google.com/maps/search/?api=1&amp;query=Jl.+Slamet+Riyadi+No.+142+Surakarta" target="_blank" rel="noopener" style="padding:8px 16px; font-size:12px;">Buka Lokasi di Peta</a>
             </div>
           </div>
-          <iframe id="mapFrame2" src="https://www.openstreetmap.org/export/embed.html?bbox=106.75%2C-6.28%2C106.90%2C-6.15&layer=mapnik" loading="lazy" title="Peta Lokasi Resepsi"></iframe>
+          <iframe id="mapFrame2" src="https://www.openstreetmap.org/export/embed.html?bbox=110.78%2C-7.60%2C110.86%2C-7.54&layer=mapnik" loading="lazy" title="Peta Lokasi Resepsi"></iframe>
         </div>
       </div>
     </section>
@@ -1106,11 +1074,11 @@
       <div class="inner-card anim">
         <div class="ribbon-banner script">Galeri</div>
         <div class="gal-grid">
-          <img src="https://lh3.googleusercontent.com/d/1GV2gaxPbU9oP6qfYJImL_GfYQf2Z7q38" alt="Prewedding 1" />
-          <img src="https://lh3.googleusercontent.com/d/1opnxSQgDBES5LOimGCGtc7H9Wnp7FHQ4" alt="Prewedding 2" />
-          <img src="https://lh3.googleusercontent.com/d/1VUrUSbjDuCravv7KO8RdiQ9ylXaQHrcv" alt="Prewedding 3" />
-          <img src="https://lh3.googleusercontent.com/d/1AxcKC4DpsvoMBwzN9XDyT2tOXOm7MF8l" alt="Prewedding 4" />
-          <img src="https://lh3.googleusercontent.com/d/1xd8dLcWDrGojTqaJ7bQAIFDLgksepOrc" alt="Prewedding 5" class="gal-wide" />
+          <img src="https://lh3.googleusercontent.com/d/1ZtqWlVjtqGLvBOQM11jwMilmuRjxrqNx" alt="Prewedding 1" />
+          <img src="https://lh3.googleusercontent.com/d/1r6SxNlDJg_8mM3dEyiJmqlWQqhu-Ruaw" alt="Prewedding 2" />
+          <img src="https://lh3.googleusercontent.com/d/1pMgh9JT8dfKUSE2FtkmNkmytXZ8ZLAah" alt="Prewedding 3" />
+          <img src="https://lh3.googleusercontent.com/d/1wX-uxuQ8l8RGNtcnwENiNH1Ik-Y1AQre" alt="Prewedding 4" />
+          <img src="https://lh3.googleusercontent.com/d/1iMQGAO7lyeoYHNkpzVFXSnrk0jOVagZz" alt="Prewedding 5" class="gal-wide" />
         </div>
       </div>
     </section>
@@ -1121,21 +1089,21 @@
         <div class="ribbon-banner script">Amplop Digital</div>
         <p class="muted">Doa restu dan kehadiran Anda merupakan karunia yang sangat berarti bagi kami.</p>
 
-        <div class="atm-card" id="atmCard1">
-          <div class="atm-top"><span class="atm-bank"></span></div>
-          <div class="atm-num" style="font-size:17px; font-weight:700; letter-spacing:0.6px; margin-bottom:12px;"></div>
-          <button class="pill-btn copyBtn" data-copy="" type="button" style="padding:8px 16px; font-size:12px;">Copy</button>
+        <div class="atm-card" id="atmCard1" style="display:block;">
+          <div class="atm-top"><span class="atm-bank">BCA</span></div>
+          <div class="atm-num" style="font-size:17px; font-weight:700; letter-spacing:0.6px; margin-bottom:12px;">7820419921 a.n. Lee Ji-eun</div>
+          <button class="pill-btn copyBtn" data-copy="7820419921" type="button" style="padding:8px 16px; font-size:12px;">Copy</button>
         </div>
 
-        <div class="atm-card" id="atmCard2">
-          <div class="atm-top"><span class="atm-bank"></span></div>
-          <div class="atm-num" style="font-size:17px; font-weight:700; letter-spacing:0.6px; margin-bottom:12px;"></div>
-          <button class="pill-btn copyBtn" data-copy="" type="button" style="padding:8px 16px; font-size:12px;">Copy</button>
+        <div class="atm-card" id="atmCard2" style="display:block;">
+          <div class="atm-top"><span class="atm-bank">MANDIRI</span></div>
+          <div class="atm-num" style="font-size:17px; font-weight:700; letter-spacing:0.6px; margin-bottom:12px;">1380094827105 a.n. Lee Jong suk</div>
+          <button class="pill-btn copyBtn" data-copy="1380094827105" type="button" style="padding:8px 16px; font-size:12px;">Copy</button>
         </div>
 
         <div class="gift-address" id="giftAddressBox">
           <strong style="color:var(--accent);">Kado Fisik (Alamat Penerima)</strong>
-          <p class="muted" style="margin-top:4px;">Jl. Melati No. 01, Jakarta</p>
+          <p class="muted" style="margin-top:4px;">Jl. Kalilarangan No. 27, Laweyan, Surakarta 57148</p>
         </div>
         <div id="giftMsg" class="muted" style="color:var(--accent); font-weight:600; margin-top:10px; min-height:18px;"></div>
       </div>
@@ -1162,7 +1130,7 @@
         <div class="wish-list" id="wishList">
           <div class="wish-item">
             <strong>Keluarga Besar</strong> <span class="muted">· Hadir</span>
-            <p style="margin-top:4px;">Semoga sakinah, mawaddah, warahmah untuk Sang Zhi &amp; Duan Jiaxu.</p>
+            <p style="margin-top:4px;">Semoga sakinah, mawaddah, warahmah untuk Lee Ji-eun &amp; Lee Jong-suk.</p>
           </div>
         </div>
       </div>
@@ -1171,9 +1139,9 @@
     <!-- PENUTUP -->
     <footer id="sec-closing" style="text-align:center;">
       <div class="inner-card anim">
-        <div class="closing-photo"><img src="https://lh3.googleusercontent.com/d/1VUrUSbjDuCravv7KO8RdiQ9ylXaQHrcv" alt="Sang Zhi & Duan Jiaxu" /></div>
-        <p class="muted">Terima kasih atas doa dan restu Bapak/Ibu/Saudara/i untuk pernikahan Sang Zhi &amp; Duan Jiaxu.</p>
-        <h3 class="script couple-stack" style="font-size:42px; color:var(--accent); margin-top:10px;"><span>Jungkook</span><span class="couple-amp">&amp;</span><span>Lisa</span></h3>
+        <div class="closing-photo"><img src="https://lh3.googleusercontent.com/d/1r6SxNlDJg_8mM3dEyiJmqlWQqhu-Ruaw" alt="Ji-eun &amp; Jong-suk" /></div>
+        <p class="muted">Terima kasih atas doa dan restu Bapak/Ibu/Saudara/i untuk pernikahan Lee Ji-eun &amp; Lee Jong-suk.</p>
+        <h3 class="script couple-stack" style="font-size:42px; color:var(--accent); margin-top:10px;"><span>Ji-eun</span><span class="couple-amp">&amp;</span><span>Jong-suk</span></h3>
         <img class="brand-logo" src="https://auvidamemory1.github.io/sederhana/auvida-memory.jpg" alt="auvida memory" />
       </div>
     </footer>
@@ -1198,29 +1166,17 @@
     }
 
     const themeAliases = {
-      "sage": "sage",
-      "hijausage": "sage",
-      "rose": "rose",
-      "dustyrose": "rose",
-      "slate": "slate",
-      "slateblue": "slate",
-      "coklat": "coklat",
-      "cokelat": "coklat",
-      "warmbrown": "coklat",
-      "cream": "cream",
-      "warmcream": "cream",
-      "lavender": "lavender",
-      "lavendermist": "lavender",
-      "sky": "sky",
-      "skybreeze": "sky",
-      "burgundy": "burgundy",
-      "merahanggur": "burgundy",
-      "abu": "abu",
-      "abuminimalis": "abu",
-      "olive": "olive",
-      "hijauzaitun": "olive",
-      "apricot": "apricot-champagne",
-      "apricotchampagne": "apricot-champagne"
+      "sage": "sage", "hijausage": "sage",
+      "rose": "rose", "dustyrose": "rose",
+      "slate": "slate", "slateblue": "slate",
+      "coklat": "coklat", "cokelat": "coklat", "warmbrown": "coklat",
+      "cream": "cream", "warmcream": "cream",
+      "lavender": "lavender", "lavendermist": "lavender",
+      "sky": "sky", "skybreeze": "sky",
+      "burgundy": "burgundy", "merahanggur": "burgundy",
+      "abu": "abu", "abuminimalis": "abu",
+      "olive": "olive", "hijauzaitun": "olive",
+      "apricot": "apricot-champagne", "apricotchampagne": "apricot-champagne"
     };
 
     const slugify = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "").trim();
@@ -1228,21 +1184,12 @@
     const applyTheme = (name) => {
       const raw = String(name || "").trim().toLowerCase();
       const clean = slugify(raw);
-      if (themeAliases[raw]) {
-        document.body.setAttribute("data-theme", themeAliases[raw]);
-        return;
-      }
-      if (themeAliases[clean]) {
-        document.body.setAttribute("data-theme", themeAliases[clean]);
-        return;
-      }
+      if (themeAliases[raw]) { document.body.setAttribute("data-theme", themeAliases[raw]); return; }
+      if (themeAliases[clean]) { document.body.setAttribute("data-theme", themeAliases[clean]); return; }
       for (const [k, v] of Object.entries(themeAliases)) {
-        if (clean && clean.includes(slugify(k))) {
-          document.body.setAttribute("data-theme", v);
-          return;
-        }
+        if (clean && clean.includes(slugify(k))) { document.body.setAttribute("data-theme", v); return; }
       }
-      document.body.setAttribute("data-theme", "abu");
+      document.body.setAttribute("data-theme", "coklat");
     };
 
     const urlTheme = (params.get("tema") || params.get("warna") || "").trim().toLowerCase();
@@ -1270,7 +1217,24 @@
       setMusic(true);
     });
 
-    const target = new Date("2027-01-01T13:00:00+07:00").getTime();
+    let target = new Date("2027-08-14T08:00:00+07:00").getTime();
+    const parseWeddingTarget = (dateStr, akadStr) => {
+      const monthMap = {
+        januari: "01", februari: "02", maret: "03", april: "04", mei: "05", juni: "06",
+        juli: "07", agustus: "08", september: "09", oktober: "10", november: "11", desember: "12"
+      };
+      const combined = `${dateStr || ""} ${akadStr || ""}`.toLowerCase();
+      const dMatch = combined.match(/(\d{1,2})\s+(januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember)\s+(\d{4})/);
+      if (!dMatch) return null;
+      const day = dMatch[1].padStart(2, "0");
+      const month = monthMap[dMatch[2]];
+      const year = dMatch[3];
+      const tMatch = combined.match(/(?:jam|pukul|pkl\.?)?\s*(\d{1,2})[:.](\d{2})/);
+      const hh = tMatch ? tMatch[1].padStart(2, "0") : "08";
+      const mm = tMatch ? tMatch[2].padStart(2, "0") : "00";
+      const parsed = new Date(`${year}-${month}-${day}T${hh}:${mm}:00+07:00`).getTime();
+      return Number.isNaN(parsed) ? null : parsed;
+    };
     const pad = (n) => String(Math.max(0, n)).padStart(2, "0");
     const tick = () => {
       const diff = target - Date.now();
@@ -1299,29 +1263,20 @@
     });
 
     const animEls = document.querySelectorAll(".anim, .m-enter");
-    const triggerAnim = (el) => {
-      if (!el.classList.contains("in")) {
-        el.classList.add("in");
-      }
-    };
+    const triggerAnim = (el) => { if (!el.classList.contains("in")) el.classList.add("in"); };
 
     const checkVisible = () => {
       const vh = window.innerHeight || 800;
       animEls.forEach((el) => {
         const rect = el.getBoundingClientRect();
-        if (rect.top < vh * 0.98 && rect.bottom > -60) {
-          triggerAnim(el);
-        }
+        if (rect.top < vh * 0.98 && rect.bottom > -60) triggerAnim(el);
       });
     };
 
     if ("IntersectionObserver" in window) {
       const obs = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            triggerAnim(entry.target);
-            obs.unobserve(entry.target);
-          }
+          if (entry.isIntersecting) { triggerAnim(entry.target); obs.unobserve(entry.target); }
         });
       }, { threshold: 0.02, rootMargin: "0px 0px 40px 0px" });
       animEls.forEach((el) => obs.observe(el));
@@ -1330,7 +1285,6 @@
     }
 
     document.querySelectorAll(".cover-card .m-enter").forEach(triggerAnim);
-
     document.getElementById("openBtn").addEventListener("click", () => {
       setTimeout(() => {
         checkVisible();
@@ -1344,10 +1298,7 @@
 
     window.addEventListener("scroll", checkVisible, { passive: true });
     window.addEventListener("resize", checkVisible, { passive: true });
-    window.addEventListener("load", () => {
-      checkVisible();
-      setTimeout(checkVisible, 300);
-    });
+    window.addEventListener("load", () => { checkVisible(); setTimeout(checkVisible, 300); });
     checkVisible();
 
     document.querySelectorAll(".copyBtn").forEach((b) => {
@@ -1359,29 +1310,41 @@
       });
     });
 
-    // === SINKRONISASI DATA GOOGLE SPREADSHEET ===
-    const SHEET_ID = "1MT1akgH8Qk-1wSJhFbxLLWDdfDcD97jFcqSHLpP_6NQ";
-    const SHEET_GID = "1467122320";
+    // === SINKRONISASI DATA GOOGLE SPREADSHEET (INDEX KOLOM A=0 .. AD=29) ===
+    const SHEET_ID = "10exxzCzIQlZ81Y38CiGQVcuccBMutjf-hfyNSjnqCLo";
+    const SHEET_GID = "0";
 
-    const toDriveImgUrl = (url) => {
-      if (!url) return "";
-      let s = String(url).trim();
-      if (s.includes(",")) s = s.split(",")[0].trim();
-      const idMatch =
-        s.match(/[?&]id=([a-zA-Z0-9_-]{10,})/) ||
-        s.match(/\/file\/d\/([a-zA-Z0-9_-]{10,})/) ||
-        s.match(/\/d\/([a-zA-Z0-9_-]{10,})/) ||
-        s.match(/uc\?export=download&id=([a-zA-Z0-9_-]{10,})/);
-      if (idMatch && idMatch[1]) {
-        return `https://lh3.googleusercontent.com/d/${idMatch[1]}`;
-      }
-      if (/^[a-zA-Z0-9_-]{20,}$/.test(s)) {
-        return `https://lh3.googleusercontent.com/d/${s}`;
-      }
-      if (!/^https?:\/\//i.test(s) && !s.startsWith("data:") && !s.startsWith("blob:")) {
-        return BASE_SONG_URL + s.replace(/^\/+/, "");
-      }
-      return s;
+    const IDX = {
+      TIMESTAMP: 0,      // A: Cap waktu
+      SHOPEE_USER: 1,    // B: Username shopee
+      ORDER_ID: 2,       // C: No.pesanan
+      CONTACT: 3,        // D: Email/No WhatsApp
+      THEME: 4,          // E: Tema
+      COLOR: 5,          // F: Warna
+      MUSIC: 6,          // G: Musik Latar Belakang
+      COVER_COUPLE: 7,   // H: Nama cover Pasangan
+      BRIDE_NAME: 8,     // I: Nama lengkap mempelai wanita
+      BRIDE_PARENTS: 9,  // J: Nama Orang tua Mempelai Wanita
+      GROOM_NAME: 10,    // K: Nama lengkap mempelai Pria
+      GROOM_PARENTS: 11, // L: Nama Orang tua Mempelai Pria
+      WED_DATE: 12,      // M: Tanggal Pernikahan
+      AKAD_DETAIL: 13,   // N: Detail Akad
+      RESEPSI_DETAIL: 14,// O: Detail Resepsi
+      ADDR_MAIN: 15,     // P: Alamat Resepsi dan Akad
+      MAP_MAIN: 16,      // Q: Link Google Maps
+      ADDR_2: 17,        // R: Alamat 2
+      MAP_2: 18,         // S: Link Google Maps 2
+      STORY_1: 19,       // T: Love Story Singkat (awal pertemuan)
+      STORY_2: 20,       // U: Love Story singkat (perjalanan bersama)
+      STORY_3: 21,       // V: Love Story Singkat (Komitmen)
+      PHOTO_COVER: 22,   // W: Foto Cover
+      PHOTO_BRIDE: 23,   // X: Foto Mempelai Wanita
+      PHOTO_GROOM: 24,   // Y: Foto Mempelai Pria
+      PHOTO_GALLERY: 25, // Z: Foto Galeri Upload (5 foto)
+      BANK_1: 26,        // AA: Nama bank, No Rekening, atas nama 1
+      BANK_2: 27,        // AB: Nama bank, No Rekening, atas nama 2
+      GIFT_ADDR: 28,     // AC: Alamat Kirim Kado
+      LINK_SLUG: 29      // AD: link
     };
 
     const getWeddingAndGuest = () => {
@@ -1399,9 +1362,7 @@
       const s = String(rawText || "").trim();
       if (!s) return { time: "", venue: "" };
       const sepMatch = s.match(/^(.+?)\s*(?:\||@|di\s+|lokasi:\s*|tempat:\s*)\s*(.+)$/i);
-      if (sepMatch) {
-        return { time: sepMatch[1].trim(), venue: sepMatch[2].trim() };
-      }
+      if (sepMatch) return { time: sepMatch[1].trim(), venue: sepMatch[2].trim() };
       const dashSplit = s.split(/\s+[-–—]\s+/);
       if (dashSplit.length >= 2 && /\d/.test(dashSplit[0])) {
         return { time: dashSplit[0].trim(), venue: dashSplit.slice(1).join(" - ").trim() };
@@ -1442,20 +1403,12 @@
       if (!musicRaw) return "";
       const rawStr = String(musicRaw).trim();
       const lower = rawStr.toLowerCase();
-      if (lower.startsWith("http://") || lower.startsWith("https://")) {
-        return rawStr;
-      }
-      if (lower.endsWith(".mp3") || lower.endsWith(".wav") || lower.endsWith(".m4a") || lower.endsWith(".ogg")) {
-        return BASE_SONG_URL + rawStr.replace(/^\/+/, "");
-      }
+      if (lower.startsWith("http://") || lower.startsWith("https://")) return rawStr;
+      if (/\.(mp3|wav|m4a|ogg)$/i.test(lower)) return BASE_SONG_URL + rawStr.replace(/^\/+/, "");
       const key = slugify(rawStr);
-      if (musicMap[key]) {
-        return musicMap[key];
-      }
+      if (musicMap[key]) return musicMap[key];
       for (const [k, v] of Object.entries(musicMap)) {
-        if (key && (key.includes(k) || k.includes(key))) {
-          return v;
-        }
+        if (key && (key.includes(k) || k.includes(key))) return v;
       }
       return BASE_SONG_URL + rawStr.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") + ".mp3";
     };
@@ -1466,31 +1419,18 @@
       const promises = imgs.map((img) => {
         if (img.complete && img.naturalWidth > 0) return Promise.resolve();
         return new Promise((resolve) => {
-          const done = () => {
-            img.removeEventListener("load", done);
-            img.removeEventListener("error", done);
-            resolve();
-          };
+          const done = () => { img.removeEventListener("load", done); img.removeEventListener("error", done); resolve(); };
           img.addEventListener("load", done, { once: true });
           img.addEventListener("error", done, { once: true });
         });
       });
-      return Promise.race([
-        Promise.all(promises),
-        new Promise((resolve) => setTimeout(resolve, timeoutMs))
-      ]);
+      return Promise.race([Promise.all(promises), new Promise((resolve) => setTimeout(resolve, timeoutMs))]);
     };
 
     const hideLoader = () => {
       const loader = document.getElementById("pageLoader");
       if (loader) loader.classList.add("hide");
     };
-
-    const KNOWN_THEMES = new Set([
-      "sage", "rose", "slate", "coklat", "cokelat",
-      "cream", "lavender", "sky", "burgundy", "abu", "olive",
-      "apricot-champagne", "apricot"
-    ]);
 
     const extractDriveId = (rawUrl) => {
       if (!rawUrl) return "";
@@ -1541,21 +1481,10 @@
       imgEl.referrerPolicy = "no-referrer";
       imgEl.onerror = () => {
         attempt += 1;
-        if (attempt < uniqueList.length) {
-          imgEl.src = uniqueList[attempt];
-        } else {
-          imgEl.onerror = null;
-        }
+        if (attempt < uniqueList.length) imgEl.src = uniqueList[attempt];
+        else imgEl.onerror = null;
       };
       imgEl.src = uniqueList[0];
-    };
-
-    const findColIndex = (cols, patterns) => {
-      for (let i = 0; i < cols.length; i++) {
-        const label = String((cols[i] && (cols[i].label || cols[i].id)) || "").toLowerCase();
-        if (patterns.some((p) => p.test(label))) return i;
-      }
-      return -1;
     };
 
     async function loadSpreadsheetData() {
@@ -1566,13 +1495,48 @@
       }
 
       try {
-        const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&gid=${SHEET_GID}`;
+        const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&gid=${SHEET_GID}&_t=${Date.now()}`;
         const res = await fetch(url);
         const text = await res.text();
         const jsonStr = text.substring(text.indexOf("{"), text.lastIndexOf("}") + 1);
         const data = JSON.parse(jsonStr);
         const cols = (data.table && data.table.cols) ? data.table.cols : [];
         const rows = (data.table && data.table.rows) ? data.table.rows : [];
+        const findColByHeader = (patterns, fallbackIdx) => {
+          for (let i = 0; i < cols.length; i++) {
+            const label = String((cols[i] && (cols[i].label || cols[i].id)) || "").toLowerCase();
+            if (patterns.some((p) => p.test(label))) return i;
+          }
+          return fallbackIdx;
+        };
+        const COL = {
+          THEME: findColByHeader([/^tema$/], IDX.THEME),
+          COLOR: findColByHeader([/^warna$/], IDX.COLOR),
+          MUSIC: findColByHeader([/musik/, /lagu/], IDX.MUSIC),
+          COVER_COUPLE: findColByHeader([/nama cover pasangan/i], IDX.COVER_COUPLE),
+          BRIDE_NAME: findColByHeader([/mempelai wanita/i], IDX.BRIDE_NAME),
+          BRIDE_PARENTS: findColByHeader([/orang tua mempelai wanita/i], IDX.BRIDE_PARENTS),
+          GROOM_NAME: findColByHeader([/mempelai pria/i], IDX.GROOM_NAME),
+          GROOM_PARENTS: findColByHeader([/orang tua mempelai pria/i], IDX.GROOM_PARENTS),
+          WED_DATE: findColByHeader([/tanggal pernikahan/i], IDX.WED_DATE),
+          AKAD_DETAIL: findColByHeader([/detail akad/i], IDX.AKAD_DETAIL),
+          RESEPSI_DETAIL: findColByHeader([/detail resepsi/i], IDX.RESEPSI_DETAIL),
+          ADDR_MAIN: findColByHeader([/alamat resepsi dan akad/i], IDX.ADDR_MAIN),
+          MAP_MAIN: findColByHeader([/^link google maps$/i], IDX.MAP_MAIN),
+          ADDR_2: findColByHeader([/alamat 2/i], IDX.ADDR_2),
+          MAP_2: findColByHeader([/link google maps 2/i], IDX.MAP_2),
+          STORY_1: findColByHeader([/awal pertemuan/i], IDX.STORY_1),
+          STORY_2: findColByHeader([/perjalanan bersama/i], IDX.STORY_2),
+          STORY_3: findColByHeader([/komitmen/i], IDX.STORY_3),
+          PHOTO_COVER: findColByHeader([/foto cover/i], IDX.PHOTO_COVER),
+          PHOTO_BRIDE: findColByHeader([/foto mempelai wanita/i], IDX.PHOTO_BRIDE),
+          PHOTO_GROOM: findColByHeader([/foto mempelai pria/i], IDX.PHOTO_GROOM),
+          PHOTO_GALLERY: findColByHeader([/foto galeri/i], IDX.PHOTO_GALLERY),
+          BANK_1: findColByHeader([/atas nama 1/i], IDX.BANK_1),
+          BANK_2: findColByHeader([/atas nama 2/i], IDX.BANK_2),
+          GIFT_ADDR: findColByHeader([/alamat kirim kado/i], IDX.GIFT_ADDR),
+          LINK_SLUG: findColByHeader([/^link$/i], IDX.LINK_SLUG)
+        };
 
         const val = (row, idx) => {
           if (!row || !row.c || idx < 0 || idx >= row.c.length || !row.c[idx]) return "";
@@ -1582,211 +1546,86 @@
           return "";
         };
 
-        const idxSlug = findColIndex(cols, [/slug/, /link/, /wedding/]);
-        const slugCol = idxSlug >= 0 ? idxSlug : 30;
-
         const nonEmptyRows = rows.filter((r) => r && Array.isArray(r.c) && r.c.some((cell) => cell && cell.v != null && String(cell.v).trim() !== ""));
         const rowParam = (params.get("row") || params.get("baris") || params.get("no") || "").trim();
         let matched = null;
 
         if (rowParam && /^\d+$/.test(rowParam)) {
           const idxNum = parseInt(rowParam, 10) - 1;
-          if (idxNum >= 0 && idxNum < nonEmptyRows.length) {
-            matched = nonEmptyRows[idxNum];
-          }
+          if (idxNum >= 0 && idxNum < nonEmptyRows.length) matched = nonEmptyRows[idxNum];
         }
-
         if (!matched && weddingSlug) {
           if (/^\d+$/.test(weddingSlug)) {
             const idxNum = parseInt(weddingSlug, 10) - 1;
-            if (idxNum >= 0 && idxNum < nonEmptyRows.length) {
-              matched = nonEmptyRows[idxNum];
-            }
+            if (idxNum >= 0 && idxNum < nonEmptyRows.length) matched = nonEmptyRows[idxNum];
+          } else {
+            const cleanSlug = slugify(weddingSlug);
+            matched = nonEmptyRows.find((r) => {
+              const linkVal = val(r, IDX.LINK_SLUG).toLowerCase();
+              const coverVal = val(r, IDX.COVER_COUPLE).toLowerCase();
+              return (linkVal && (linkVal.includes(weddingSlug) || slugify(linkVal).includes(cleanSlug))) ||
+                     (coverVal && slugify(coverVal).includes(cleanSlug));
+            });
           }
         }
-
-        if (!matched && weddingSlug) {
-          const cleanSlug = slugify(weddingSlug);
-          matched = nonEmptyRows.find((r) => {
-            const slugVal = val(r, slugCol).toLowerCase();
-            if (slugVal && (slugVal === weddingSlug || slugVal.includes(weddingSlug) || weddingSlug.includes(slugVal))) {
-              return true;
-            }
-            for (let c = 0; c < (r.c ? r.c.length : 0); c++) {
-              const cellStr = val(r, c).toLowerCase();
-              if (!cellStr) continue;
-              if (cellStr === weddingSlug || (cleanSlug.length >= 3 && slugify(cellStr).includes(cleanSlug))) {
-                return true;
-              }
-            }
-            return false;
-          });
-        }
-
-        if (!matched && nonEmptyRows.length > 0) {
-          matched = nonEmptyRows[0];
+        if (!matched) {
+          matched = nonEmptyRows.find((r) => slugify(val(r, IDX.COVER_COUPLE)).includes("jieunjongsuk")) || nonEmptyRows[0] || null;
         }
 
         if (matched) {
-          const pick = (patterns, fallbackIdx) => {
-            const idx = findColIndex(cols, patterns);
-            if (idx >= 0) {
-              const v = val(matched, idx);
-              if (v) return v;
-            }
-            if (fallbackIdx >= 0) {
-              return val(matched, fallbackIdx);
-            }
-            return "";
-          };
+          const warna        = val(matched, COL.COLOR);
+          const musicRaw     = val(matched, COL.MUSIC);
+          const coupleTwo    = val(matched, COL.COVER_COUPLE);
+          const brideName    = val(matched, COL.BRIDE_NAME);
+          const bridePar     = val(matched, COL.BRIDE_PARENTS);
+          const groomName    = val(matched, COL.GROOM_NAME);
+          const groomPar     = val(matched, COL.GROOM_PARENTS);
+          const wedDate      = val(matched, COL.WED_DATE);
+          const akadDet      = val(matched, COL.AKAD_DETAIL);
+          const resepDet     = val(matched, COL.RESEPSI_DETAIL);
+          const addr1        = val(matched, COL.ADDR_MAIN);
+          const map1         = val(matched, COL.MAP_MAIN);
+          const venue2       = val(matched, COL.ADDR_2);
+          const map2         = val(matched, COL.MAP_2);
+          const story1       = val(matched, COL.STORY_1);
+          const story2       = val(matched, COL.STORY_2);
+          const story3       = val(matched, COL.STORY_3);
+          const fotoFirstRaw = val(matched, COL.PHOTO_COVER);
+          const fotoBrideRaw = val(matched, COL.PHOTO_BRIDE);
+          const fotoGroomRaw = val(matched, COL.PHOTO_GROOM);
+          const galRaw       = val(matched, COL.PHOTO_GALLERY);
+          const bank1        = val(matched, COL.BANK_1);
+          const bank2        = val(matched, COL.BANK_2);
+          const giftAddr     = val(matched, COL.GIFT_ADDR);
 
-          const detectColorFromRow = () => {
-            const labeledIdx = findColIndex(cols, [/^warna$/, /warna/, /tema/, /theme/]);
-            if (labeledIdx >= 0) {
-              const v = val(matched, labeledIdx).toLowerCase();
-              if (v && KNOWN_THEMES.has(slugify(v))) return v;
-            }
-            for (const candIdx of [5, 4, 29, 28, 27]) {
-              const v = val(matched, candIdx).toLowerCase();
-              if (v && KNOWN_THEMES.has(slugify(v))) return v;
-            }
-            for (let c = 0; c < (matched.c ? matched.c.length : 0); c++) {
-              const v = val(matched, c).toLowerCase().trim();
-              if (!v || v.includes("http") || v.includes("drive.google.com")) continue;
-              const slugV = slugify(v);
-              if (slugV && KNOWN_THEMES.has(slugV)) {
-                return v;
-              }
-              for (const kt of KNOWN_THEMES) {
-                if (slugV === kt || (slugV.length <= 14 && slugV.includes(kt) && !v.includes(" "))) {
-                  return kt;
-                }
-              }
-            }
-            return "";
-          };
+          if (warna && !urlTheme) applyTheme(warna);
 
-          const shortFirstWord = (fullName) => {
-            const cleaned = String(fullName || "").trim().replace(/^(mbak|mas|kak|bang|dr\.?|h\.?|hj\.?|mr\.?|ms\.?|nona|tuan)\s+/i, "").trim();
-            if (!cleaned) return "";
-            return cleaned.split(/\s+/)[0];
-          };
-
-          const pickCoverCouple = () => {
-            for (let i = 0; i < cols.length; i++) {
-              const label = String((cols[i] && (cols[i].label || cols[i].id)) || "").toLowerCase();
-              if (/cover.*pasangan|pasangan.*cover|nama.*cover|panggilan|couple/.test(label)) {
-                const v = val(matched, i);
-                if (v) return v;
-              }
-            }
-            for (const idxTry of [6, 7]) {
-              const v = val(matched, idxTry);
-              if (v && !KNOWN_THEMES.has(slugify(v))) return v;
-            }
-            return "";
-          };
-
-          const brideName  = pick([/wanita.*lengkap/, /mempelai.*wanita/, /bride/, /pengantin.*wanita/, /nama.*wanita/], 7);
-          const bridePar   = pick([/ortu.*wanita/, /orang.*tua.*wanita/, /putri.*dari/], 8);
-          const groomName  = pick([/pria.*lengkap/, /mempelai.*pria/, /groom/, /pengantin.*pria/, /nama.*pria/], 9);
-          const groomPar   = pick([/ortu.*pria/, /orang.*tua.*pria/, /putra.*dari/], 10);
-
-          let coupleTwoNames = pickCoverCouple();
-          if (!coupleTwoNames) {
-            const bShort = shortFirstWord(brideName);
-            const gShort = shortFirstWord(groomName);
-            if (bShort && gShort) {
-              coupleTwoNames = `${bShort} & ${gShort}`;
-            } else if (brideName && groomName) {
-              coupleTwoNames = `${brideName} & ${groomName}`;
-            }
-          }
-
-          const wedDate    = pick([/tanggal.*acara/, /tgl.*acara/, /tanggal/, /hari.*tanggal/], 10);
-          const akadDet    = pick([/jam.*akad/, /waktu.*akad/, /akad/], 11);
-          const resepDet   = pick([/jam.*resepsi/, /waktu.*resepsi/, /resepsi/], 12);
-          const addr1      = pick([/alamat.*akad/, /tempat.*akad/, /alamat.*1/, /alamat.*acara/, /lokasi.*1/, /alamat/], 13);
-          const map1       = pick([/maps.*akad/, /map.*akad/, /link.*peta.*1/, /maps.*1/, /gmaps.*1/, /maps/], 14);
-          const venue2     = pick([/alamat.*resepsi/, /tempat.*resepsi/, /alamat.*2/, /lokasi.*2/, /tempat.*kedua/], 15);
-          const map2       = pick([/maps.*resepsi/, /map.*resepsi/, /link.*peta.*2/, /maps.*2/, /gmaps.*2/], 16);
-          const fotoFirstRaw = pick([/foto.*cover/, /foto.*utama/, /foto.*pertama/, /cover/], 17);
-          const fotoBrideRaw = pick([/foto.*wanita/, /foto.*bride/], 18);
-          const fotoGroomRaw = pick([/foto.*pria/, /foto.*groom/], 19);
-          const galRaw       = pick([/galeri/, /gallery/, /foto.*prewed/], 20);
-          const bank1        = pick([/rekening.*1/, /bank.*1/, /no.*rek.*1/, /atas.*nama.*1/, /rekening/, /no.*rek/], 22);
-          const bank2        = pick([/rekening.*2/, /bank.*2/, /no.*rek.*2/, /atas.*nama.*2/, /ewallet/, /e-wallet/], 23);
-          const giftAddr     = pick([/kado/, /alamat.*kado/, /penerima/], 24);
-          const story1       = pick([/cerita.*1/, /awal/], 24);
-          const story2       = pick([/cerita.*2/, /lamaran/], 25);
-          const story3       = pick([/cerita.*3/, /menikah/], 26);
-          const musicRaw     = pick([/musik/, /lagu/, /song/], 27);
-          const warna        = detectColorFromRow();
-
-          if (warna && !urlTheme) {
-            applyTheme(warna);
-          }
-
-          const gEntries = galRaw
-            ? galRaw.split(/[,;\n]+/).map((u) => u.trim()).filter(Boolean)
-            : [];
-
-          const rowMediaUrls = [];
-          for (let c = 0; c < (matched.c ? matched.c.length : 0); c++) {
-            const v = val(matched, c);
-            if (!v) continue;
-            const parts = v.split(/[,;\n]+/).map((p) => p.trim()).filter(Boolean);
-            for (const p of parts) {
-              if (
-                p.includes("drive.google.com") ||
-                p.includes("googleusercontent.com") ||
-                /\.(jpg|jpeg|png|webp|gif)(\?|$)/i.test(p)
-              ) {
-                rowMediaUrls.push(p);
-              }
-            }
-          }
-
+          const gEntries = galRaw ? galRaw.split(/[,;\n]+/).map((u) => u.trim()).filter(Boolean) : [];
           const fallbackPool = [
             ...buildImgCandidates(fotoFirstRaw),
             ...gEntries.flatMap((u) => buildImgCandidates(u)),
             ...buildImgCandidates(fotoBrideRaw),
-            ...buildImgCandidates(fotoGroomRaw),
-            ...rowMediaUrls.flatMap((u) => buildImgCandidates(u))
+            ...buildImgCandidates(fotoGroomRaw)
           ];
 
-          const mainPhotoRaw = fotoFirstRaw || gEntries[0] || fotoBrideRaw || fotoGroomRaw || rowMediaUrls[0] || "";
+          const mainPhotoRaw = fotoFirstRaw || gEntries[0] || fotoBrideRaw || fotoGroomRaw || "";
           if (mainPhotoRaw) {
             document.querySelectorAll(".cover-card .floral-photo-frame img, .hero-photo img").forEach((img) => {
               setImgWithFallback(img, mainPhotoRaw, fallbackPool);
             });
-          } else {
-            const heroImgEl = document.querySelector(".hero-photo img");
-            const coverImgEl = document.querySelector(".cover-card .floral-photo-frame img");
-            if (heroImgEl && coverImgEl && heroImgEl.getAttribute("src")) {
-              coverImgEl.src = heroImgEl.getAttribute("src");
-            }
           }
 
           const coupleImgs = document.querySelectorAll("#sec-couple .couple-photo-wrap img");
-          if (fotoBrideRaw && coupleImgs[0]) {
-            setImgWithFallback(coupleImgs[0], fotoBrideRaw, fallbackPool);
-          }
-          if (fotoGroomRaw && coupleImgs[1]) {
-            setImgWithFallback(coupleImgs[1], fotoGroomRaw, fallbackPool);
-          }
+          if (fotoBrideRaw && coupleImgs[0]) setImgWithFallback(coupleImgs[0], fotoBrideRaw, fallbackPool);
+          if (fotoGroomRaw && coupleImgs[1]) setImgWithFallback(coupleImgs[1], fotoGroomRaw, fallbackPool);
+
           if (gEntries.length > 0) {
             const galImgs = document.querySelectorAll(".gal-grid img");
-            gEntries.forEach((u, i) => {
-              if (galImgs[i]) setImgWithFallback(galImgs[i], u, fallbackPool);
-            });
+            gEntries.forEach((u, i) => { if (galImgs[i]) setImgWithFallback(galImgs[i], u, fallbackPool); });
             const stImg = document.querySelector(".story-photo img");
             if (stImg) setImgWithFallback(stImg, gEntries[0], fallbackPool);
             const clImg = document.querySelector(".closing-photo img");
             if (clImg) setImgWithFallback(clImg, gEntries[1] || gEntries[0], fallbackPool);
-          } else if (mainPhotoRaw) {
-            const stImg = document.querySelector(".story-photo img");
-            if (stImg) setImgWithFallback(stImg, mainPhotoRaw, fallbackPool);
           }
 
           const resolvedMusic = resolveMusicSrc(musicRaw);
@@ -1795,9 +1634,7 @@
             if (audioEl.src !== resolvedMusic) {
               audioEl.src = resolvedMusic;
               audioEl.load();
-              if (playing) {
-                try { await audioEl.play(); } catch (_) {}
-              }
+              if (playing) { try { await audioEl.play(); } catch (_) {} }
             }
           }
 
@@ -1809,25 +1646,35 @@
             return `<span>${String(rawCouple || "").trim()}</span>`;
           };
 
-          if (coupleTwoNames) {
-            document.title = `The Wedding Of ${coupleTwoNames} — Sederhana`;
+          const dynamicTarget = parseWeddingTarget(wedDate, akadDet);
+          if (dynamicTarget) {
+            target = dynamicTarget;
+            tick();
+          }
+
+          if (coupleTwo) {
+            document.title = `The Wedding Of ${coupleTwo} — Sederhana`;
             document.querySelectorAll("h1.script, #sec-closing h3.script").forEach((el) => {
               el.classList.add("couple-stack");
-              el.innerHTML = formatCoupleStackHtml(coupleTwoNames);
+              el.innerHTML = formatCoupleStackHtml(coupleTwo);
             });
           }
+          const firstWishP = document.querySelector("#wishList .wish-item p");
+          if (firstWishP && (brideName || groomName || coupleTwo)) {
+            const pairText = (brideName && groomName) ? `${brideName} & ${groomName}` : coupleTwo;
+            firstWishP.textContent = `Semoga sakinah, mawaddah, warahmah untuk ${pairText}.`;
+          }
+
           const coupleH3 = document.querySelectorAll("#sec-couple h3.script");
           const coupleP  = document.querySelectorAll("#sec-couple p.muted");
           if (brideName && coupleH3[0]) coupleH3[0].textContent = brideName;
-          if (bridePar  && coupleP[0])  coupleP[0].textContent  = "Putri dari " + bridePar;
+          if (bridePar  && coupleP[0])  coupleP[0].textContent  = /^putri\s+dari/i.test(bridePar) ? bridePar : "Putri dari " + bridePar;
           if (groomName && coupleH3[1]) coupleH3[1].textContent = groomName;
-          if (groomPar  && coupleP[1])  coupleP[1].textContent  = "Putra dari " + groomPar;
+          if (groomPar  && coupleP[1])  coupleP[1].textContent  = /^putra\s+dari/i.test(groomPar) ? groomPar : "Putra dari " + groomPar;
 
           if (wedDate) {
             document.querySelectorAll("#sec-hero p.muted, .cover-card .muted").forEach((el) => {
-              if (el.textContent.includes("2027") || el.textContent.includes("Save The Date")) {
-                el.textContent = wedDate;
-              }
+              if (el.textContent.includes("2027") || el.textContent.includes("Save The Date")) el.textContent = wedDate;
             });
           }
 
@@ -1848,21 +1695,12 @@
 
           const akadParsed = splitTimeAndVenue(akadDet);
           const resepParsed = splitTimeAndVenue(resepDet);
-
           const akadJam = cleanJamOnly(akadParsed.time || akadDet, wedDate);
           const resepJam = cleanJamOnly(resepParsed.time || resepDet, wedDate);
-
-          const addrParts = addr1.includes("||") ? addr1.split("||").map((x) => x.trim()) : [addr1, ""];
           const isUrlLike = (str) => /^https?:\/\//i.test(String(str || "").trim());
 
-          const akadPlace = (!isUrlLike(akadParsed.venue) ? akadParsed.venue : "") ||
-                            (!isUrlLike(addrParts[0]) ? addrParts[0] : "") ||
-                            addrParts[0] || "Lokasi Akad Nikah";
-
-          const resepsiPlace = (!isUrlLike(resepParsed.venue) ? resepParsed.venue : "") ||
-                               (!isUrlLike(venue2) ? venue2 : "") ||
-                               (!isUrlLike(addrParts[1]) ? addrParts[1] : "") ||
-                               akadPlace;
+          const akadPlace = (!isUrlLike(akadParsed.venue) ? akadParsed.venue : "") || (!isUrlLike(addr1) ? addr1 : "") || "Lokasi Akad Nikah";
+          const resepsiPlace = (!isUrlLike(resepParsed.venue) ? resepParsed.venue : "") || (!isUrlLike(venue2) ? venue2 : "") || akadPlace;
 
           const akadCard = document.getElementById("akadCard");
           if (akadCard) {
@@ -1878,36 +1716,28 @@
             document.getElementById("resepsiVenue").textContent = resepsiPlace;
           }
 
-          const gmap1 = map1 || (isUrlLike(addr1) ? addr1 : "");
-          const gmap2 = map2 || (isUrlLike(venue2) ? venue2 : "");
-
           const hasTwoPlaces = Boolean(
             (resepsiPlace.trim().toLowerCase() !== akadPlace.trim().toLowerCase()) ||
-            (gmap2 && gmap1 && gmap2.trim().toLowerCase() !== gmap1.trim().toLowerCase())
+            (map2 && map1 && map2.trim().toLowerCase() !== map1.trim().toLowerCase())
           );
 
-          if (hasTwoPlaces) {
-            if (gmap1) {
-              document.getElementById("mapLink1").href = gmap1;
-              const osm1 = extractCoords(gmap1);
-              if (osm1) document.getElementById("mapFrame1").src = osm1;
-            }
+          if (map1) {
+            document.getElementById("mapLink1").href = map1;
+            const osm1 = extractCoords(map1);
+            if (osm1) document.getElementById("mapFrame1").src = osm1;
+          }
 
-            const mapCard2 = document.getElementById("mapCard2");
+          const mapCard2 = document.getElementById("mapCard2");
+          if (hasTwoPlaces) {
             mapCard2.style.display = "block";
-            const linkResepsi = gmap2 || gmap1;
+            const linkResepsi = map2 || map1;
             if (linkResepsi) {
               document.getElementById("mapLink2").href = linkResepsi;
               const osm2 = extractCoords(linkResepsi);
               if (osm2) document.getElementById("mapFrame2").src = osm2;
             }
           } else {
-            if (gmap1) {
-              document.getElementById("mapLink1").href = gmap1;
-              const osm1 = extractCoords(gmap1);
-              if (osm1) document.getElementById("mapFrame1").src = osm1;
-            }
-            document.getElementById("mapCard2").style.display = "none";
+            mapCard2.style.display = "none";
           }
 
           const storyPs = document.querySelectorAll(".timeline-item p.muted");
@@ -1915,79 +1745,51 @@
           if (story2 && storyPs[1]) storyPs[1].textContent = story2;
           if (story3 && storyPs[2]) storyPs[2].textContent = story3;
 
-          // Hanya tampilkan rekening yang tersedia di spreadsheet dan cegah duplikasi
           const atmCard1 = document.getElementById("atmCard1");
           const atmCard2 = document.getElementById("atmCard2");
           const renderRekCard = (cardEl, rawRek) => {
             if (!cardEl || !rawRek) return;
-            let fullStr = String(rawRek).trim();
-            // Bersihkan prefix aneh seperti "?id " jika ada
-            fullStr = fullStr.replace(/^[^A-Za-z0-9]*id\s+/i, "").trim();
-
+            let fullStr = String(rawRek).trim().replace(/^[^A-Za-z0-9]*id\s+/i, "").trim();
             const anMatch = fullStr.match(/^(.*?)\s+(?:a\.?n\.?|atas nama)\s+(.+)$/i);
             let mainLine = anMatch ? anMatch[1].trim() : fullStr;
             const anPart = anMatch ? anMatch[2].trim() : "";
 
-            // Ambil nama bank di awal, lalu buang pengulangan nama bank yang sama persis di depannya
-            const firstTokenMatch = mainLine.match(/^([A-Za-zÀ-ÿ0-9_-]+)\s+(.+)$/);
+            const firstTokenMatch = mainLine.match(/^([A-Za-zÀ-ÿ0-9_-]+)[:\s]+(.+)$/);
             const bankLabel = firstTokenMatch ? firstTokenMatch[1] : "Rekening";
             let restLine = firstTokenMatch ? firstTokenMatch[2].trim() : mainLine;
-            restLine = restLine.replace(new RegExp(`^(?:${bankLabel}\s*)+`, "i"), "").trim();
+            restLine = restLine.replace(new RegExp(`^(?:${bankLabel}[:\\s]*)+`, "i"), "").trim();
 
             const numOnlyMatch = restLine.match(/([0-9][0-9\s-]{4,})/);
-            const copyVal = numOnlyMatch ? numOnlyMatch[1].trim() : restLine;
+            const copyVal = numOnlyMatch ? numOnlyMatch[1].replace(/\s+/g, "").trim() : restLine;
 
             const bankEl = cardEl.querySelector(".atm-bank");
             const numEl = cardEl.querySelector(".atm-num");
             const btnEl = cardEl.querySelector(".copyBtn");
 
             if (bankEl) bankEl.textContent = bankLabel.toUpperCase();
-            if (numEl) numEl.textContent = anMatch ? `${restLine} a.n ${anPart}` : restLine;
+            if (numEl) numEl.textContent = anMatch ? `${restLine} a.n. ${anPart}` : restLine;
             if (btnEl) btnEl.dataset.copy = copyVal;
             cardEl.style.display = "block";
           };
 
-          const splitRekEntries = (raw) => {
-            const s = String(raw || "").trim();
-            if (!s || s === "-") return [];
-            // Jika ada pemisah jelas antar 2 rekening (mis. " | ", " ; ", baris baru, atau " / " di luar nomor rek)
-            const parts = s.split(/\s*(?:\n+|;|\|\|)\s*/).map((p) => p.trim()).filter(Boolean);
-            return parts.length ? parts : [s];
-          };
-
-          const rawCandidates = [
-            ...splitRekEntries(bank1),
-            ...splitRekEntries(bank2)
-          ];
-
+          const rawCandidates = [bank1, bank2].map((r) => String(r || "").trim()).filter((r) => r && r !== "-");
           const uniqueReks = [];
           for (const r of rawCandidates) {
-            const clean = String(r || "").trim();
-            if (!clean || clean === "-") continue;
-            const norm = clean.replace(/^[^A-Za-z0-9]*id\s+/i, "").toLowerCase();
-            if (!uniqueReks.some((existing) => existing.replace(/^[^A-Za-z0-9]*id\s+/i, "").toLowerCase() === norm)) {
-              uniqueReks.push(clean);
-            }
-          }
-          // Fallback langsung ke kolom indeks 22 & 23 jika hasil pick kosong/terlewat
-          const directW = val(matched, 22);
-          const directX = val(matched, 23);
-          if (!uniqueReks[0] && directW) uniqueReks[0] = directW;
-          if (!uniqueReks[1] && directX && directX.toLowerCase() !== String(uniqueReks[0] || "").toLowerCase()) {
-            uniqueReks[1] = directX;
+            if (!uniqueReks.some((ex) => ex.toLowerCase() === r.toLowerCase())) uniqueReks.push(r);
           }
 
-          if (atmCard1) atmCard1.style.display = "none";
-          if (atmCard2) atmCard2.style.display = "none";
+          atmCard1.style.display = "none";
+          atmCard2.style.display = "none";
           if (uniqueReks[0]) renderRekCard(atmCard1, uniqueReks[0]);
           if (uniqueReks[1]) renderRekCard(atmCard2, uniqueReks[1]);
 
+          const gBox = document.getElementById("giftAddressBox");
           if (giftAddr) {
-            const gEl = document.querySelector(".gift-address p.muted");
+            const gEl = gBox.querySelector("p.muted");
             if (gEl) gEl.textContent = giftAddr;
+            gBox.style.display = "block";
           } else {
-            const gBox = document.getElementById("giftAddressBox");
-            if (gBox) gBox.style.display = "none";
+            gBox.style.display = "none";
           }
         }
       } catch (err) {
@@ -1998,6 +1800,10 @@
       }
     }
     loadSpreadsheetData();
+    const refreshSec = parseInt(params.get("refresh") || "0", 10);
+    if (refreshSec >= 5) {
+      setInterval(loadSpreadsheetData, refreshSec * 1000);
+    }
 
     let hadir = 1, absen = 0;
     wishForm.addEventListener("submit", (e) => {
