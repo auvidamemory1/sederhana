@@ -404,6 +404,26 @@
     }
     .cover.hide { opacity: 0; visibility: hidden; pointer-events: none; }
 
+    .cover-corner-video {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 145px;
+      height: auto;
+      pointer-events: none;
+      z-index: 3;
+      mix-blend-mode: screen;
+      filter: var(--floral-filter);
+      opacity: 0.92;
+      transition: filter 0.45s ease;
+    }
+    .cover-corner-video-bl {
+      top: auto;
+      right: auto;
+      bottom: 0;
+      left: 0;
+      transform: rotate(180deg);
+    }
     .cover-card {
       width: 100%;
       max-width: 416px;
@@ -830,6 +850,8 @@
   <!-- COVER -->
   <div class="cover" id="cover">
     <div class="cover-card">
+      <video class="cover-corner-video" src="video_1.mp4" autoplay loop muted playsinline aria-hidden="true"></video>
+      <video class="cover-corner-video cover-corner-video-bl" src="video_1.mp4" autoplay loop muted playsinline aria-hidden="true"></video>
       <div>
         <div class="muted" style="letter-spacing:2.4px; text-transform:uppercase; font-size:11px;">The Wedding Of</div>
         <h1 class="script couple-stack" style="font-size:46px; color:var(--accent); margin-top:4px;"><span>Ji-eun</span><span class="couple-amp">&amp;</span><span>Jong-suk</span></h1>
