@@ -404,31 +404,6 @@
     }
     .cover.hide { opacity: 0; visibility: hidden; pointer-events: none; }
 
-    .top-overlay-video-wrap {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      max-width: 440px;
-      margin: 0 auto;
-      pointer-events: none;
-      z-index: 100;
-      overflow: hidden;
-    }
-    .top-overlay-video {
-      position: absolute;
-      top: 0;
-      right: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top right;
-      pointer-events: none;
-      mix-blend-mode: screen;
-      filter: var(--floral-filter) brightness(0.75) contrast(1.25) saturate(1.3);
-      opacity: 0.92;
-      transition: filter 0.45s ease;
-    }
     .cover-card {
       width: 100%;
       max-width: 416px;
@@ -791,15 +766,44 @@
     }
     .bottom-nav a { color: var(--accent-ink); text-decoration: none; text-align: center; font-size: 11px; padding: 8px 2px; opacity: 0.92; }
     .bottom-nav a:hover { opacity: 1; font-weight: 600; }
+    /* === ORNAMEN BUNGA & KUPU-KUPU SAMPING (PNG BERGERAK) === */
+    .side-floral-strip {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: 92px;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 4;
+      background-image: url("bunga-kupu-samping.png");
+      background-repeat: repeat-y;
+      background-size: 100% auto;
+      background-position: left top;
+      filter: var(--floral-filter) saturate(1.15);
+      opacity: 0.92;
+      transition: filter 0.45s ease;
+    }
+    .side-floral-left {
+      left: max(0px, calc(50% - 220px));
+      animation: sideFloatLeft 6s ease-in-out infinite alternate;
+    }
+    .side-floral-right {
+      right: max(0px, calc(50% - 220px));
+      transform: scaleX(-1);
+      animation: sideFloatRight 6s ease-in-out infinite alternate;
+    }
+    @keyframes sideFloatLeft {
+      0%   { transform: translate3d(0, -6px, 0) scale(1); }
+      100% { transform: translate3d(4px, 6px, 0) scale(1.02); }
+    }
+    @keyframes sideFloatRight {
+      0%   { transform: scaleX(-1) translate3d(0, 6px, 0) scale(1); }
+      100% { transform: scaleX(-1) translate3d(4px, -6px, 0) scale(1.02); }
+    }
   </style>
 </head>
 <body data-theme="coklat">
   <div class="bg-photo-layer" aria-hidden="true"></div>
-
-  <!-- VIDEO OVERLAY LAYER PALING ATAS (FULL LAYAR HP) -->
-  <div class="top-overlay-video-wrap" aria-hidden="true">
-    <video class="top-overlay-video" src="video_1.mp4" autoplay loop muted playsinline></video>
-  </div>
 
   <div class="page-loader" id="pageLoader" aria-label="Memuat undangan">
     <div class="butterfly-row" aria-hidden="true">
@@ -884,6 +888,9 @@
   </div>
 
   <div class="phone-frame">
+  <!-- ORNAMEN BUNGA & KUPU-KUPU SAMPING -->
+  <div class="side-floral-strip side-floral-left" aria-hidden="true"></div>
+  <div class="side-floral-strip side-floral-right" aria-hidden="true"></div>
     <!-- HERO -->
     <header id="sec-hero">
       <div class="inner-card anim" style="text-align:center;">
