@@ -199,7 +199,6 @@
       transition: background 0.45s ease, color 0.35s ease;
     }
 
-    /* Background Video Berulang & Otomatis Menyesuaikan Warna Tema */
     .bg-video-wrap {
       position: fixed;
       inset: 0;
@@ -212,8 +211,11 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0.65;
+      object-position: center;
+      opacity: 0.45;
       filter: var(--floral-filter);
+      mix-blend-mode: multiply;
+      transition: filter 0.45s ease, opacity 0.35s ease;
     }
 
     .serif { font-family: "Cormorant Garamond", serif; }
@@ -245,22 +247,36 @@
       min-width: 0;
     }
 
-    /* Tanpa tepi / border / bayangan */
     .phone-frame {
       width: 100%;
       max-width: 440px;
       min-height: 100vh;
       margin: 0 auto;
-      background: transparent;
+      background: var(--frame-bg);
       position: relative;
-      z-index: 2;
+      z-index: 1;
       overflow-x: hidden;
-      border: none;
-      box-shadow: none;
+      border-left: 1px solid var(--accent-soft);
+      border-right: 1px solid var(--accent-soft);
+      box-shadow: 0 20px 54px rgba(45, 34, 30, 0.14);
     }
-    .phone-frame::before { display: none; }
 
-    /* Animasi: geser dari luar, muncul dari jauh, & zoom in */
+    .phone-frame::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.22;
+      background-image: url("1001346891.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      filter: var(--floral-filter);
+      mix-blend-mode: multiply;
+    }
+
+    /* === ANIMASI: GESER DARI LUAR, MUNCUL DARI JAUH, & ZOOM IN === */
     @keyframes enterLeft {
       0%   { opacity: 0; transform: translate3d(-44px, 0, 0) scale(0.96); }
       100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
@@ -313,6 +329,7 @@
       animation-name: enterZoomIn;
     }
 
+    /* Jaga kemiringan Polaroid tetap setelah animasi masuk */
     .gal-polaroid-5 .gal-item.in:nth-child(1) { transform: rotate(-4.5deg); }
     .gal-polaroid-5 .gal-item.in:nth-child(2) { transform: rotate(3.8deg); }
     .gal-polaroid-5 .gal-item.in:nth-child(3) { transform: rotate(-2.5deg); }
@@ -379,7 +396,7 @@
       align-items: center;
       width: 100%;
       padding: 12px;
-      background: transparent;
+      background: var(--outer-bg);
       transition: opacity 0.6s ease, visibility 0.6s ease;
     }
     .cover.hide { opacity: 0; visibility: hidden; pointer-events: none; }
@@ -389,10 +406,8 @@
       max-width: 416px;
       height: 100%;
       max-height: 820px;
-      background: rgba(255, 255, 255, 0.56);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      border: none;
+      background: var(--card-bg);
+      border: 1.5px solid var(--accent-soft);
       border-radius: 26px;
       padding: 28px 20px 20px;
       display: flex;
@@ -402,7 +417,7 @@
       text-align: center;
       position: relative;
       overflow: hidden;
-      box-shadow: none;
+      box-shadow: 0 22px 48px rgba(45, 34, 30, 0.16), var(--frame-ring);
     }
 
     .pill-btn {
@@ -412,7 +427,7 @@
       gap: 8px;
       padding: 11px 24px;
       border-radius: 999px;
-      border: none;
+      border: 1px solid var(--accent);
       background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
       color: var(--accent-ink);
       font-size: 13px;
@@ -421,8 +436,8 @@
       cursor: pointer;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .pill-btn:hover { transform: translateY(-1px); }
-    .pill-btn.outline { background: rgba(255, 255, 255, 0.5); color: var(--accent); border: 1px solid var(--accent); }
+    .pill-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 14px rgba(45, 34, 30, 0.18); }
+    .pill-btn.outline { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
 
     .ribbon-banner {
       background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
@@ -434,17 +449,16 @@
       border-radius: 999px;
       font-size: 34px;
       letter-spacing: 0.4px;
+      box-shadow: 0 6px 16px rgba(45, 34, 30, 0.12);
     }
 
-    section, header, footer { padding: 22px 16px; position: relative; z-index: 2; }
+    section, header, footer { padding: 26px 20px; position: relative; z-index: 2; }
     .inner-card {
-      background: rgba(255, 255, 255, 0.56);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      border: none;
+      background: var(--card-bg);
+      border: 1.5px solid var(--accent-soft);
       border-radius: var(--radius-card);
       padding: 24px 18px;
-      box-shadow: none;
+      box-shadow: 0 10px 26px rgba(45, 34, 30, 0.07), var(--frame-ring);
       position: relative;
     }
 
@@ -453,6 +467,7 @@
       height: 360px;
       border-radius: 20px;
       overflow: hidden;
+      border: 1.5px solid var(--gold);
       margin-bottom: 14px;
     }
     .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 12%; }
@@ -474,9 +489,11 @@
       height: 232px;
       border-radius: 96px 96px 12px 12px;
       overflow: hidden;
+      border: 2px solid var(--gold);
+      box-shadow: 0 10px 22px rgba(45, 34, 30, 0.14);
       position: relative;
       z-index: 2;
-      background: transparent;
+      background: var(--paper);
     }
     .floral-photo-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 12%; display: block; }
 
@@ -504,8 +521,8 @@
 
     .verse-box {
       margin-top: 22px;
-      background: rgba(255, 255, 255, 0.45);
-      border: none;
+      background: var(--soft-box);
+      border: 1px solid var(--accent-soft);
       border-radius: 16px;
       padding: 18px 16px;
       text-align: center;
@@ -518,14 +535,15 @@
       height: 230px;
       border-radius: 16px;
       overflow: hidden;
+      border: 1.5px solid var(--gold);
       margin-bottom: 18px;
     }
     .story-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 14%; }
     .timeline { border-left: 2px solid var(--accent); padding-left: 16px; margin-left: 6px; display: grid; gap: 14px; }
     .timeline-item {
       position: relative;
-      background: rgba(255, 255, 255, 0.45);
-      border: none;
+      background: var(--soft-box);
+      border: 1px solid var(--accent-soft);
       border-radius: 14px;
       padding: 14px 16px;
     }
@@ -538,6 +556,7 @@
       height: 12px;
       border-radius: 50%;
       background: var(--accent);
+      border: 2px solid var(--paper);
     }
 
     .cd-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 6px 0 20px; }
@@ -571,15 +590,15 @@
     }
 
     .map-card {
-      background: rgba(255, 255, 255, 0.45);
-      border: none;
+      background: var(--soft-box);
+      border: 1.5px solid var(--accent-soft);
       border-radius: 18px;
       overflow: hidden;
       margin-top: 14px;
     }
     .map-card iframe { width: 100%; height: 220px; border: 0; display: block; }
 
-    /* Galeri Polaroid: menyesuaikan jumlah foto (1..4 & 5) */
+    /* === GALERI POLAROID: MENYESUAIKAN JUMLAH FOTO (1..4 & 5) === */
     .gal-grid {
       display: flex;
       flex-direction: column;
@@ -589,11 +608,11 @@
     .gal-grid .gal-item {
       position: relative;
       width: 82%;
-      background: rgba(255, 255, 255, 0.92);
-      border: none;
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.08);
       border-radius: 4px;
       padding: 9px 9px 26px 9px;
-      box-shadow: 0 10px 22px rgba(34, 26, 22, 0.14);
+      box-shadow: 0 12px 26px rgba(34, 26, 22, 0.16);
       transition: transform 0.28s ease, z-index 0.1s;
     }
     .gal-grid .gal-item img {
@@ -606,18 +625,26 @@
     }
     .gal-grid .gal-item:hover { z-index: 10; transform: scale(1.03) rotate(0deg) !important; }
 
+    /* 1 foto */
     .gal-grid.gal-count-1 .gal-item:nth-child(1) { transform: rotate(-2deg); }
+
+    /* 2 foto */
     .gal-grid.gal-count-2 { gap: 14px; }
     .gal-grid.gal-count-2 .gal-item:nth-child(1) { align-self: flex-start; transform: rotate(-3.5deg); }
     .gal-grid.gal-count-2 .gal-item:nth-child(2) { align-self: flex-end; margin-top: -26px; transform: rotate(3.5deg); }
+
+    /* 3 foto */
     .gal-grid.gal-count-3 .gal-item:nth-child(1) { align-self: flex-start; transform: rotate(-4deg); z-index: 1; }
     .gal-grid.gal-count-3 .gal-item:nth-child(2) { align-self: flex-end; margin-top: -36px; transform: rotate(3.2deg); z-index: 2; }
     .gal-grid.gal-count-3 .gal-item:nth-child(3) { align-self: center; margin-top: -32px; transform: rotate(-2deg); z-index: 3; }
+
+    /* 4 foto */
     .gal-grid.gal-count-4 .gal-item:nth-child(1) { align-self: flex-start; transform: rotate(-4deg); z-index: 1; }
     .gal-grid.gal-count-4 .gal-item:nth-child(2) { align-self: flex-end; margin-top: -38px; transform: rotate(3.5deg); z-index: 2; }
     .gal-grid.gal-count-4 .gal-item:nth-child(3) { align-self: flex-start; margin-top: -36px; margin-left: 3%; transform: rotate(-2.8deg); z-index: 3; }
     .gal-grid.gal-count-4 .gal-item:nth-child(4) { align-self: flex-end; margin-top: -34px; transform: rotate(2.6deg); z-index: 4; }
 
+    /* 5 foto: 5 bingkai Polaroid agak miring & saling bertumpuk ringan secara asimetris */
     .gal-grid.gal-polaroid-5 { padding-bottom: 26px; }
     .gal-grid.gal-polaroid-5 .gal-item { width: 78%; }
     .gal-grid.gal-polaroid-5 .gal-item:nth-child(1) { align-self: flex-start; transform: rotate(-4.5deg); z-index: 1; }
@@ -627,18 +654,19 @@
     .gal-grid.gal-polaroid-5 .gal-item:nth-child(5) { align-self: center; margin-top: -34px; width: 82%; transform: rotate(-1.8deg); z-index: 5; }
 
     .atm-card {
-      background: rgba(255, 255, 255, 0.45);
-      border: none;
+      background: var(--soft-box);
+      border: 1px solid var(--accent-soft);
       border-radius: 16px;
       padding: 18px;
       margin-top: 12px;
       text-align: left;
+      box-shadow: 0 8px 18px rgba(45, 34, 30, 0.06);
       display: none;
     }
     .atm-top { display: flex; justify-content: space-between; align-items: center; font-weight: 700; color: var(--accent); margin-bottom: 10px; }
     .gift-address {
-      background: rgba(255, 255, 255, 0.45);
-      border: none;
+      background: var(--soft-box);
+      border: 1px dashed var(--accent);
       border-radius: 16px;
       padding: 16px;
       margin-top: 12px;
@@ -646,14 +674,12 @@
     }
 
     .rsvp-panel {
-      background: rgba(255, 255, 255, 0.56);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
+      background: var(--card-bg);
       color: var(--ink);
-      border: none;
+      border: 1.5px solid var(--accent-soft);
       border-radius: var(--radius-card);
       padding: 24px 18px;
-      box-shadow: none;
+      box-shadow: 0 10px 26px rgba(45, 34, 30, 0.07), var(--frame-ring);
     }
     .rsvp-panel h2 { color: var(--accent); }
     .stats-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 14px 0 18px; }
@@ -662,7 +688,9 @@
       padding: 12px;
       text-align: center;
       font-weight: 600;
-      border: none;
+      border: 1px solid var(--accent-soft);
+      box-shadow: 0 4px 12px rgba(45, 34, 30, 0.05);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
       transition: background 0.35s ease, color 0.35s ease;
     }
     .stat-ok { background: var(--ok); color: var(--accent-ink); }
@@ -673,17 +701,17 @@
       width: 100%;
       padding: 12px 14px;
       border-radius: 12px;
-      border: none;
-      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--accent-soft);
+      background: var(--paper);
       color: var(--ink);
       font-family: inherit;
       font-size: 13px;
     }
     .wish-list { display: grid; gap: 10px; margin-top: 16px; }
     .wish-item {
-      background: rgba(255, 255, 255, 0.45);
+      background: var(--soft-box);
       color: var(--ink);
-      border: none;
+      border: 1px solid var(--accent-soft);
       border-radius: 14px;
       padding: 13px 15px;
       font-size: 13px;
@@ -695,17 +723,10 @@
       margin: 0 auto 18px;
       border-radius: 96px 96px 20px 20px;
       overflow: hidden;
+      border: 2px solid var(--gold);
     }
     .closing-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 12%; }
-    .brand-logo {
-      width: 104px;
-      height: auto;
-      display: block;
-      margin: 24px auto 6px;
-      border-radius: 8px;
-      background: transparent;
-      mix-blend-mode: multiply;
-    }
+    .brand-logo { width: 104px; height: auto; display: block; margin: 24px auto 6px; border-radius: 8px; }
 
     .music-fab {
       position: fixed;
@@ -715,7 +736,7 @@
       width: 44px;
       height: 44px;
       border-radius: 50%;
-      border: none;
+      border: 1.5px solid var(--paper);
       background: var(--accent);
       color: var(--accent-ink);
       font-size: 16px;
@@ -738,6 +759,7 @@
       grid-template-columns: repeat(5, 1fr);
       align-items: center;
       z-index: 60;
+      box-shadow: 0 -6px 20px rgba(45, 34, 30, 0.16);
     }
     .bottom-nav a { color: var(--accent-ink); text-decoration: none; text-align: center; font-size: 11px; padding: 8px 2px; opacity: 0.92; }
     .bottom-nav a:hover { opacity: 1; font-weight: 600; }
@@ -745,7 +767,7 @@
 </head>
 <body data-theme="coklat">
   <div class="bg-video-wrap" aria-hidden="true">
-    <video class="bg-video" src="1001346675.mp4" autoplay loop muted playsinline></video>
+    <img class="bg-video" src="1001346891.jpg" alt="" />
   </div>
 
   <div class="page-loader" id="pageLoader" aria-label="Memuat undangan">
@@ -1092,7 +1114,7 @@
 
     const dDays = document.getElementById("dDays");
     const dHours = document.getElementById("dHours");
-    const dMins = document.getElementById("dMins");
+    const dMins = document.getElementById("dSecs") ? document.getElementById("dMins") : document.getElementById("dMins");
     const dSecs = document.getElementById("dSecs");
     const giftMsg = document.getElementById("giftMsg");
 
@@ -1125,6 +1147,7 @@
     tick();
     setInterval(tick, 1000);
 
+    // === SETUP ANIMASI UNTUK SEMUA TEKS & FOTO ===
     const motionClasses = ["from-left", "from-right", "from-top", "from-bottom", "zoom-in", "from-far"];
     let animObserver = null;
 
@@ -1372,8 +1395,11 @@
       galGrid.innerHTML = "";
       galGrid.classList.remove("gal-polaroid-5", "gal-count-1", "gal-count-2", "gal-count-3", "gal-count-4");
 
-      if (entries.length === 5) galGrid.classList.add("gal-polaroid-5");
-      else if (entries.length >= 1 && entries.length <= 4) galGrid.classList.add(`gal-count-${entries.length}`);
+      if (entries.length === 5) {
+        galGrid.classList.add("gal-polaroid-5");
+      } else if (entries.length >= 1 && entries.length <= 4) {
+        galGrid.classList.add(`gal-count-${entries.length}`);
+      }
 
       entries.forEach((u, i) => {
         const item = document.createElement("div");
