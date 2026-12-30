@@ -766,40 +766,65 @@
     }
     .bottom-nav a { color: var(--accent-ink); text-decoration: none; text-align: center; font-size: 11px; padding: 8px 2px; opacity: 0.92; }
     .bottom-nav a:hover { opacity: 1; font-weight: 600; }
-    /* === ORNAMEN BUNGA & KUPU-KUPU SAMPING (PNG BERGERAK) === */
-    .side-floral-strip {
+    /* === KUPU-KUPU DI TEPI (SAYAP BERGERAK, TANPA BUNGA) === */
+    .edge-butterflies {
       position: fixed;
-      top: 0;
-      bottom: 0;
-      width: 92px;
-      height: 100vh;
+      inset: 0;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
       pointer-events: none;
       z-index: 4;
-      background-image: url("bunga-kupu-samping.png");
-      background-repeat: repeat-y;
-      background-size: 100% auto;
-      background-position: left top;
-      filter: var(--floral-filter) saturate(1.15);
-      opacity: 0.92;
-      transition: filter 0.45s ease;
+      overflow: hidden;
     }
-    .side-floral-left {
-      left: max(0px, calc(50% - 220px));
-      animation: sideFloatLeft 6s ease-in-out infinite alternate;
+    .edge-bf {
+      position: absolute;
+      color: var(--accent);
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.14));
+      opacity: 0.9;
+      transition: color 0.45s ease;
     }
-    .side-floral-right {
-      right: max(0px, calc(50% - 220px));
-      transform: scaleX(-1);
-      animation: sideFloatRight 6s ease-in-out infinite alternate;
+    .edge-bf svg {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
-    @keyframes sideFloatLeft {
-      0%   { transform: translate3d(0, -6px, 0) scale(1); }
-      100% { transform: translate3d(4px, 6px, 0) scale(1.02); }
+    .edge-bf .wing-l {
+      transform-origin: 12px 12px;
+      animation: edgeWingLeft 0.48s ease-in-out infinite alternate;
     }
-    @keyframes sideFloatRight {
-      0%   { transform: scaleX(-1) translate3d(0, 6px, 0) scale(1); }
-      100% { transform: scaleX(-1) translate3d(4px, -6px, 0) scale(1.02); }
+    .edge-bf .wing-r {
+      transform-origin: 12px 12px;
+      animation: edgeWingRight 0.48s ease-in-out infinite alternate;
     }
+    @keyframes edgeWingLeft {
+      0%   { transform: scaleX(1); }
+      100% { transform: scaleX(0.32); }
+    }
+    @keyframes edgeWingRight {
+      0%   { transform: scaleX(1); }
+      100% { transform: scaleX(0.32); }
+    }
+    @keyframes bfDriftA {
+      0%   { transform: translate3d(0, 0, 0) rotate(-14deg); }
+      100% { transform: translate3d(5px, -10px, 0) rotate(-6deg); }
+    }
+    @keyframes bfDriftB {
+      0%   { transform: translate3d(0, 0, 0) rotate(14deg); }
+      100% { transform: translate3d(-5px, -12px, 0) rotate(6deg); }
+    }
+    /* Posisi tepi kiri & kanan supaya tidak menutupi isi */
+    .bf-1 { left: 2px;  top: 10%; width: 28px; height: 28px; animation: bfDriftA 3.4s ease-in-out infinite alternate; }
+    .bf-2 { right: 4px; top: 20%; width: 24px; height: 24px; animation: bfDriftB 3.8s ease-in-out 0.4s infinite alternate; }
+    .bf-3 { left: 4px;  top: 38%; width: 22px; height: 22px; animation: bfDriftA 4.1s ease-in-out 0.8s infinite alternate; }
+    .bf-4 { right: 2px; top: 52%; width: 30px; height: 30px; animation: bfDriftB 3.5s ease-in-out 0.2s infinite alternate; }
+    .bf-5 { left: 2px;  top: 68%; width: 26px; height: 26px; animation: bfDriftA 3.9s ease-in-out 0.6s infinite alternate; }
+    .bf-6 { right: 4px; top: 82%; width: 22px; height: 22px; animation: bfDriftB 4.2s ease-in-out 1.0s infinite alternate; }
+    .bf-2 .wing-l, .bf-2 .wing-r { animation-duration: 0.42s; }
+    .bf-3 .wing-l, .bf-3 .wing-r { animation-duration: 0.56s; }
+    .bf-4 .wing-l, .bf-4 .wing-r { animation-duration: 0.45s; }
+    .bf-5 .wing-l, .bf-5 .wing-r { animation-duration: 0.52s; }
+    .bf-6 .wing-l, .bf-6 .wing-r { animation-duration: 0.60s; }
   </style>
 </head>
 <body data-theme="coklat">
@@ -888,9 +913,15 @@
   </div>
 
   <div class="phone-frame">
-  <!-- ORNAMEN BUNGA & KUPU-KUPU SAMPING -->
-  <div class="side-floral-strip side-floral-left" aria-hidden="true"></div>
-  <div class="side-floral-strip side-floral-right" aria-hidden="true"></div>
+  <!-- KUPU-KUPU DI TEPI (SAYAP BERGERAK) -->
+  <div class="edge-butterflies" aria-hidden="true">
+    <div class="edge-bf bf-1"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g class="wing-l"><path d="M12 12 C9 4, 1.5 3.5, 1.5 9.5 C1.5 13, 6 13.8, 11.5 12.6 Z" opacity="0.92"/><path d="M11.5 13 C6.8 14, 3.8 18, 6.5 20 C8.6 21.4, 11.6 18.2, 12 13.6 Z" opacity="0.76"/></g><g class="wing-r"><path d="M12 12 C15 4, 22.5 3.5, 22.5 9.5 C22.5 13, 18 13.8, 12.5 12.6 Z" opacity="0.92"/><path d="M12.5 13 C17.2 14, 20.2 18, 17.5 20 C15.4 21.4, 12.4 18.2, 12 13.6 Z" opacity="0.76"/></g><rect x="11.3" y="7.8" width="1.4" height="8.4" rx="0.7"/></svg></div>
+    <div class="edge-bf bf-2"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g class="wing-l"><path d="M12 12 C9 4, 1.5 3.5, 1.5 9.5 C1.5 13, 6 13.8, 11.5 12.6 Z" opacity="0.92"/><path d="M11.5 13 C6.8 14, 3.8 18, 6.5 20 C8.6 21.4, 11.6 18.2, 12 13.6 Z" opacity="0.76"/></g><g class="wing-r"><path d="M12 12 C15 4, 22.5 3.5, 22.5 9.5 C22.5 13, 18 13.8, 12.5 12.6 Z" opacity="0.92"/><path d="M12.5 13 C17.2 14, 20.2 18, 17.5 20 C15.4 21.4, 12.4 18.2, 12 13.6 Z" opacity="0.76"/></g><rect x="11.3" y="7.8" width="1.4" height="8.4" rx="0.7"/></svg></div>
+    <div class="edge-bf bf-3"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g class="wing-l"><path d="M12 12 C9 4, 1.5 3.5, 1.5 9.5 C1.5 13, 6 13.8, 11.5 12.6 Z" opacity="0.92"/><path d="M11.5 13 C6.8 14, 3.8 18, 6.5 20 C8.6 21.4, 11.6 18.2, 12 13.6 Z" opacity="0.76"/></g><g class="wing-r"><path d="M12 12 C15 4, 22.5 3.5, 22.5 9.5 C22.5 13, 18 13.8, 12.5 12.6 Z" opacity="0.92"/><path d="M12.5 13 C17.2 14, 20.2 18, 17.5 20 C15.4 21.4, 12.4 18.2, 12 13.6 Z" opacity="0.76"/></g><rect x="11.3" y="7.8" width="1.4" height="8.4" rx="0.7"/></svg></div>
+    <div class="edge-bf bf-4"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g class="wing-l"><path d="M12 12 C9 4, 1.5 3.5, 1.5 9.5 C1.5 13, 6 13.8, 11.5 12.6 Z" opacity="0.92"/><path d="M11.5 13 C6.8 14, 3.8 18, 6.5 20 C8.6 21.4, 11.6 18.2, 12 13.6 Z" opacity="0.76"/></g><g class="wing-r"><path d="M12 12 C15 4, 22.5 3.5, 22.5 9.5 C22.5 13, 18 13.8, 12.5 12.6 Z" opacity="0.92"/><path d="M12.5 13 C17.2 14, 20.2 18, 17.5 20 C15.4 21.4, 12.4 18.2, 12 13.6 Z" opacity="0.76"/></g><rect x="11.3" y="7.8" width="1.4" height="8.4" rx="0.7"/></svg></div>
+    <div class="edge-bf bf-5"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g class="wing-l"><path d="M12 12 C9 4, 1.5 3.5, 1.5 9.5 C1.5 13, 6 13.8, 11.5 12.6 Z" opacity="0.92"/><path d="M11.5 13 C6.8 14, 3.8 18, 6.5 20 C8.6 21.4, 11.6 18.2, 12 13.6 Z" opacity="0.76"/></g><g class="wing-r"><path d="M12 12 C15 4, 22.5 3.5, 22.5 9.5 C22.5 13, 18 13.8, 12.5 12.6 Z" opacity="0.92"/><path d="M12.5 13 C17.2 14, 20.2 18, 17.5 20 C15.4 21.4, 12.4 18.2, 12 13.6 Z" opacity="0.76"/></g><rect x="11.3" y="7.8" width="1.4" height="8.4" rx="0.7"/></svg></div>
+    <div class="edge-bf bf-6"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g class="wing-l"><path d="M12 12 C9 4, 1.5 3.5, 1.5 9.5 C1.5 13, 6 13.8, 11.5 12.6 Z" opacity="0.92"/><path d="M11.5 13 C6.8 14, 3.8 18, 6.5 20 C8.6 21.4, 11.6 18.2, 12 13.6 Z" opacity="0.76"/></g><g class="wing-r"><path d="M12 12 C15 4, 22.5 3.5, 22.5 9.5 C22.5 13, 18 13.8, 12.5 12.6 Z" opacity="0.92"/><path d="M12.5 13 C17.2 14, 20.2 18, 17.5 20 C15.4 21.4, 12.4 18.2, 12 13.6 Z" opacity="0.76"/></g><rect x="11.3" y="7.8" width="1.4" height="8.4" rx="0.7"/></svg></div>
+  </div>
     <!-- HERO -->
     <header id="sec-hero">
       <div class="inner-card anim" style="text-align:center;">
