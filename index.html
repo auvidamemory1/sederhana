@@ -199,7 +199,7 @@
       transition: background 0.45s ease, color 0.35s ease;
     }
 
-    .bg-video-wrap {
+    .bg-photo-layer {
       position: fixed;
       inset: 0;
       z-index: 0;
@@ -207,12 +207,15 @@
       overflow: hidden;
       background: var(--outer-bg);
     }
-    .bg-video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      opacity: 0.45;
+    .bg-photo-layer::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("1001346891.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0.55;
       filter: var(--floral-filter);
       mix-blend-mode: multiply;
       transition: filter 0.45s ease, opacity 0.35s ease;
@@ -267,7 +270,7 @@
       inset: 0;
       pointer-events: none;
       z-index: 0;
-      opacity: 0.22;
+      opacity: 0.4;
       background-image: url("1001346891.jpg");
       background-size: cover;
       background-position: center;
@@ -766,9 +769,7 @@
   </style>
 </head>
 <body data-theme="coklat">
-  <div class="bg-video-wrap" aria-hidden="true">
-    <img class="bg-video" src="1001346891.jpg" alt="" />
-  </div>
+  <div class="bg-photo-layer" aria-hidden="true"></div>
 
   <div class="page-loader" id="pageLoader" aria-label="Memuat undangan">
     <div class="butterfly-row" aria-hidden="true">
