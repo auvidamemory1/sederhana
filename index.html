@@ -943,17 +943,47 @@
         const slug = (params.get("wedding") || "").toLowerCase();
         const rawIdx = params.get("data") || params.get("row");
         const parsedIdx = rawIdx !== null ? parseInt(rawIdx, 10) : NaN;
+
+        // Deteksi otomatis kolom Warna & Nama Pasangan dari data aktual jika label header tidak sesuai
+        const findColorCol = () => {
+          if (COL.COLOR >= 0 && cols[COL.COLOR] && /^warna$/i.test(String(cols[COL.COLOR].label || ""))) return COL.COLOR;
+          const idx = rows.reduce((best, r) => {
+            if (best !== -1) return best;
+            (r.c || []).forEach((c, ci) => {
+              const v = String(c?.v || "").toLowerCase().trim();
+              if (themeAliases[slugify(v)] && ci >= 4 && ci <= 8) best = ci;
+            });
+            return best;
+          }, -1);
+          return idx >= 0 ? idx : COL.COLOR;
+        };
+        const findCoupleCol = () => {
+          if (COL.COVER_COUPLE >= 0 && cols[COL.COVER_COUPLE] && /nama cover pasangan/i.test(String(cols[COL.COVER_COUPLE].label || ""))) return COL.COVER_COUPLE;
+          const idx = rows.reduce((best, r) => {
+            if (best !== -1) return best;
+            (r.c || []).forEach((c, ci) => {
+              const v = String(c?.v || "");
+              if (/&| dan /i.test(v) && v.length < 60 && ci >= 5 && ci <= 11) best = ci;
+            });
+            return best;
+          }, -1);
+          return idx >= 0 ? idx : COL.COVER_COUPLE;
+        };
+        const colorCol = findColorCol();
+        const coupleCol = findCoupleCol();
+
         let row = null;
         if (slug) {
-          row = rows.find((r) => slugify(val(r, COL.COVER_COUPLE)).includes(slugify(slug))) || null;
+          row = rows.find((r) => slugify(val(r, coupleCol)).includes(slugify(slug))) || null;
         }
         if (!row && !isNaN(parsedIdx) && parsedIdx >= 1) {
-          row = rows[Math.min(rows.length - 1, parsedIdx - 1)] || null;
+          // Cocokkan berdasarkan nomor urut/baris sheet bila ada, atau index array
+          row = rows.find((r) => String(r?.c?.[0]?.v ?? "").trim() === String(parsedIdx)) || rows[Math.min(rows.length - 1, parsedIdx - 1)] || null;
         }
         if (!row) {
-          // Otomatis ambil baris terakhir yang memiliki nama pasangan / data terisi (di baris 1, 2, 3, atau mana pun)
+          // Selalu ambil baris terbaru (paling bawah) yang memiliki data pasangan/warna/tanggal
           for (let i = rows.length - 1; i >= 0; i--) {
-            if (val(rows[i], COL.COVER_COUPLE) || val(rows[i], COL.WED_DATE) || val(rows[i], COL.COLOR)) {
+            if (val(rows[i], coupleCol) || val(rows[i], COL.WED_DATE) || val(rows[i], colorCol)) {
               row = rows[i];
               break;
             }
@@ -962,7 +992,7 @@
         }
         if (!row) return;
 
-        const sheetTheme = val(row, COL.COLOR);
+        const sheetTheme = val(row, colorCol);
         if (!urlTheme && sheetTheme) applyTheme(sheetTheme, true);
 
         
@@ -986,7 +1016,7 @@
           }
         }
 
-        const couple = val(row, COL.COVER_COUPLE);
+        const couple = val(row, coupleCol);
         if (couple) {
           setCoupleStack($("coverTitle"), couple);
           setCoupleStack($("heroTitle"), couple);
