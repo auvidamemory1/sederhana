@@ -226,11 +226,18 @@
       background-size: 100% auto;
       background-position: top center;
       background-repeat: repeat-y;
-      opacity: 0.92;
-      transition: opacity 0.35s ease;
+      opacity: 0.55;
+      filter: var(--floral-filter);
+      transition: opacity 0.35s ease, filter 0.35s ease;
     }
     .bg-photo-layer::after {
-      content: none;
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--outer-bg);
+      mix-blend-mode: multiply;
+      opacity: 0.72;
+      pointer-events: none;
     }
 
     .serif { font-family: "Cormorant Garamond", serif; }
@@ -282,11 +289,13 @@
       inset: 0;
       pointer-events: none;
       z-index: 0;
-      opacity: 0.96;
-      background-image: url("1001350273.jpg");
+      opacity: 0.45;
+      filter: var(--floral-filter);
+      background-image: linear-gradient(180deg, var(--bg-overlay-tint), var(--bg-overlay-tint)), url("1001350273.jpg");
       background-size: 100% auto;
       background-position: top center;
       background-repeat: repeat-y;
+      transition: filter 0.35s ease, opacity 0.35s ease;
     }
     .phone-frame::after {
       content: none;
@@ -364,7 +373,7 @@
       position: fixed;
       inset: 0;
       z-index: 120;
-      background: transparent;
+      background: var(--outer-bg);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -924,9 +933,19 @@
     .bf-4 .wing-l, .bf-4 .wing-r { animation-duration: 0.34s; }
     .bf-5 .wing-l, .bf-5 .wing-r { animation-duration: 0.30s; }
     .bf-6 .wing-l, .bf-6 .wing-r { animation-duration: 0.40s; }
+    body.sheet-syncing .phone-frame,
+    body.sheet-syncing .cover-card {
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    body:not(.sheet-syncing) .phone-frame,
+    body:not(.sheet-syncing) .cover-card {
+      opacity: 1;
+      transition: opacity 0.25s ease;
+    }
   </style>
 </head>
-<body data-theme="coklat">
+<body data-theme="coklat" class="sheet-syncing">
   <div class="bg-photo-layer" aria-hidden="true"></div>
 
   <div class="page-loader" id="pageLoader" aria-label="Memuat undangan">
@@ -1306,8 +1325,18 @@
     const musicBtn = document.getElementById("musicBtn");
     let playing = false;
     let sheetReadyPromise = null;
+    let desiredMusicSrc = "";
+    audio.muted = false;
+    audio.volume = 1;
+
     const setMusic = async (play) => {
+      if (!audio) return;
       if (play) {
+        audio.muted = false;
+        if (!audio.src) {
+          audio.src = desiredMusicSrc || (BASE_SONG_URL + "kabagyan.mp3");
+          audio.load();
+        }
         try {
           await audio.play();
           playing = true;
@@ -1324,25 +1353,48 @@
     };
     audio.addEventListener("play", () => { playing = true; musicBtn.textContent = "❚❚"; });
     audio.addEventListener("pause", () => { playing = false; musicBtn.textContent = "♪"; });
+    audio.addEventListener("error", () => {
+      const cur = audio.currentSrc || audio.src || "";
+      const driveMatch = cur.match(/[?&]id=([a-zA-Z0-9_-]{10,})/);
+      if (driveMatch && cur.includes("export=download") && !audio.dataset.driveRetried) {
+        audio.dataset.driveRetried = "1";
+        audio.src = `https://docs.google.com/uc?export=open&id=${driveMatch[1]}`;
+        audio.load();
+        if (playing) audio.play().catch(() => {});
+        return;
+      }
+      if (cur !== BASE_SONG_URL + "kabagyan.mp3" && !audio.dataset.fallbackRetried) {
+        audio.dataset.fallbackRetried = "1";
+        audio.src = BASE_SONG_URL + "kabagyan.mp3";
+        audio.load();
+        if (playing) audio.play().catch(() => {});
+      }
+    });
     musicBtn.addEventListener("click", () => setMusic(!playing));
 
     const cover = document.getElementById("cover");
     document.getElementById("openBtn").addEventListener("click", async () => {
       cover.classList.add("hide");
-      if (sheetReadyPromise) {
-        try { await Promise.race([sheetReadyPromise, new Promise((r) => setTimeout(r, 900))]); } catch (_) {}
-      }
       const urlMusic = (params.get("musik") || params.get("music") || "").trim();
       const resolvedUrlMusic = resolveMusicSrc(urlMusic);
-      if (resolvedUrlMusic && audio.src !== resolvedUrlMusic) {
-        audio.src = resolvedUrlMusic;
-        audio.load();
-      } else if (!audio.src) {
-        audio.src = BASE_SONG_URL + "kabagyan.mp3";
+      if (resolvedUrlMusic) desiredMusicSrc = resolvedUrlMusic;
+      if (!audio.src) {
+        audio.src = desiredMusicSrc || (BASE_SONG_URL + "kabagyan.mp3");
         audio.load();
       }
-      musicBtn.dataset.musicSrc = audio.src;
+      // Unlock playback immediately within the user gesture
       await setMusic(true);
+      if (sheetReadyPromise) {
+        try { await Promise.race([sheetReadyPromise, new Promise((r) => setTimeout(r, 1200))]); } catch (_) {}
+      }
+      if (desiredMusicSrc && audio.src !== desiredMusicSrc) {
+        delete audio.dataset.driveRetried;
+        delete audio.dataset.fallbackRetried;
+        audio.src = desiredMusicSrc;
+        audio.load();
+        await setMusic(true);
+      }
+      musicBtn.dataset.musicSrc = audio.src;
     });
 
     const dDays = document.getElementById("dDays");
@@ -1671,8 +1723,12 @@
       }
 
       try {
-        const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&gid=${SHEET_GID}&_t=${Date.now()}&r=${Math.random().toString(36).slice(2)}`;
-        const res = await fetch(url, { cache: "no-store" });
+        const bust = `${Date.now()}_${Math.random().toString(36).slice(2)}`;
+        const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&gid=${SHEET_GID}&cachebust=${bust}`;
+        const res = await fetch(url, {
+          cache: "reload",
+          headers: { "Cache-Control": "no-cache, no-store, must-revalidate", "Pragma": "no-cache" }
+        });
         const text = await res.text();
         const jsonStr = text.substring(text.indexOf("{"), text.lastIndexOf("}") + 1);
         const data = JSON.parse(jsonStr);
@@ -1801,24 +1857,20 @@
           if (fotoBrideRaw && coupleImgs[0]) setImgWithFallback(coupleImgs[0], fotoBrideRaw, fallbackPool);
           if (fotoGroomRaw && coupleImgs[1]) setImgWithFallback(coupleImgs[1], fotoGroomRaw, fallbackPool);
 
-          const defaultStoryPhoto = "https://lh3.googleusercontent.com/d/1ZtqWlVjtqGLvBOQM11jwMilmuRjxrqNx";
-          const defaultClosingPhoto = "https://lh3.googleusercontent.com/d/1r6SxNlDJg_8mM3dEyiJmqlWQqhu-Ruaw";
-          const defaultMainPhoto = "https://lh3.googleusercontent.com/d/1DTWhXbegNUONxzXIIUcudpxraAD9s_Yt";
-          const defaultBridePhoto = "https://lh3.googleusercontent.com/d/1u2afwAsNJdWChxqCLw2gN8J6h5J-482v";
-          const defaultGroomPhoto = "https://lh3.googleusercontent.com/d/1UZssE5Oh57vGVeD83n5-kEwkt83tDO3U";
-
-          document.querySelectorAll(".cover-card .floral-photo-frame img, .hero-photo img").forEach((img) => {
-            setImgWithFallback(img, mainPhotoRaw || defaultMainPhoto, fallbackPool);
-          });
-          if (coupleImgs[0]) setImgWithFallback(coupleImgs[0], fotoBrideRaw || defaultBridePhoto, fallbackPool);
-          if (coupleImgs[1]) setImgWithFallback(coupleImgs[1], fotoGroomRaw || defaultGroomPhoto, fallbackPool);
+          if (mainPhotoRaw) {
+            document.querySelectorAll(".cover-card .floral-photo-frame img, .hero-photo img").forEach((img) => {
+              setImgWithFallback(img, mainPhotoRaw, fallbackPool);
+            });
+          }
+          if (coupleImgs[0] && fotoBrideRaw) setImgWithFallback(coupleImgs[0], fotoBrideRaw, fallbackPool);
+          if (coupleImgs[1] && fotoGroomRaw) setImgWithFallback(coupleImgs[1], fotoGroomRaw, fallbackPool);
 
           if (galRaw.trim() === "" || galRaw.trim() === "-") {
             renderGallery([], fallbackPool);
             const stImg = document.querySelector(".story-photo img");
-            if (stImg) setImgWithFallback(stImg, fotoFirstRaw || fotoBrideRaw || defaultStoryPhoto, fallbackPool);
+            if (stImg && (fotoFirstRaw || fotoBrideRaw)) setImgWithFallback(stImg, fotoFirstRaw || fotoBrideRaw, fallbackPool);
             const clImg = document.querySelector(".closing-photo img");
-            if (clImg) setImgWithFallback(clImg, fotoGroomRaw || fotoFirstRaw || defaultClosingPhoto, fallbackPool);
+            if (clImg && (fotoGroomRaw || fotoFirstRaw)) setImgWithFallback(clImg, fotoGroomRaw || fotoFirstRaw, fallbackPool);
           } else if (gEntries.length > 0) {
             renderGallery(gEntries, fallbackPool);
             const stImg = document.querySelector(".story-photo img");
@@ -1829,17 +1881,20 @@
 
           const urlMusicOverride = resolveMusicSrc((params.get("musik") || params.get("music") || "").trim());
           const resolvedMusic = urlMusicOverride || resolveMusicSrc(musicRaw) || (BASE_SONG_URL + "kabagyan.mp3");
+          desiredMusicSrc = resolvedMusic;
           const audioEl = document.getElementById("bgMusic");
           if (audioEl && resolvedMusic) {
             musicBtn.dataset.musicLabel = (params.get("musik") || musicRaw || "kabagyan").trim();
             musicBtn.dataset.musicSrc = resolvedMusic;
-            if (audioEl.src !== resolvedMusic) {
-              const wasPlaying = playing || !audioEl.paused;
+            if (audioEl.src !== resolvedMusic && !cover.classList.contains("hide")) {
               audioEl.src = resolvedMusic;
               audioEl.load();
-              if (wasPlaying) {
-                try { await audioEl.play(); playing = true; musicBtn.textContent = "❚❚"; } catch (_) {}
-              }
+            } else if (audioEl.src !== resolvedMusic && playing) {
+              delete audioEl.dataset.driveRetried;
+              delete audioEl.dataset.fallbackRetried;
+              audioEl.src = resolvedMusic;
+              audioEl.load();
+              try { await audioEl.play(); playing = true; musicBtn.textContent = "❚❚"; } catch (_) {}
             }
           }
 
@@ -1983,6 +2038,7 @@
         console.warn("Gagal memuat data spreadsheet:", err);
       } finally {
         await waitForKeyImages(650);
+        document.body.classList.remove("sheet-syncing");
         hideLoader();
       }
     }
