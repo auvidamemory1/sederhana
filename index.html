@@ -659,11 +659,11 @@
     .gal-grid .gal-item {
       position: relative;
       width: 82%;
-      background: var(--frame-bg);
-      border: 1.5px solid var(--accent-soft);
-      border-radius: 6px;
+      background: linear-gradient(160deg, var(--accent) 0%, var(--accent-dark) 100%);
+      border: 2px solid var(--gold);
+      border-radius: 8px;
       padding: 9px 9px 26px 9px;
-      box-shadow: 0 12px 26px rgba(34, 26, 22, 0.16);
+      box-shadow: 0 12px 26px rgba(34, 26, 22, 0.18);
       transition: transform 0.28s ease, z-index 0.1s, background 0.35s ease, border-color 0.35s ease;
     }
     .gal-grid .gal-item img {
@@ -969,7 +969,7 @@
     <div class="loader-text">Memuat Undangan...</div>
   </div>
 
-  <audio id="bgMusic" src="https://auvidamemory1.github.io/sederhana/kabagyan.mp3" preload="metadata" loop></audio>
+  <audio id="bgMusic" src="https://auvidamemory1.github.io/sederhana/kabagyan.mp3" preload="auto" playsinline loop></audio>
 
   <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
     <defs>
@@ -1309,9 +1309,9 @@
         document.documentElement.style.setProperty("--accent", raw);
         document.documentElement.style.setProperty("--accent-dark", raw);
         document.documentElement.style.setProperty("--bg-overlay-tint", "rgba(0, 0, 0, 0.08)");
-      } else {
-        document.documentElement.setAttribute("data-theme", "pink");
-        document.body.setAttribute("data-theme", "pink");
+      } else if (raw) {
+        document.documentElement.setAttribute("data-theme", raw);
+        document.body.setAttribute("data-theme", raw);
       }
     };
 
@@ -1391,13 +1391,6 @@
         audio.src = `https://docs.google.com/uc?export=open&id=${driveMatch[1]}`;
         audio.load();
         if (playing) audio.play().catch(() => {});
-        return;
-      }
-      if (cur !== BASE_SONG_URL + "kabagyan.mp3" && !audio.dataset.fallbackRetried) {
-        audio.dataset.fallbackRetried = "1";
-        audio.src = BASE_SONG_URL + "kabagyan.mp3";
-        audio.load();
-        if (playing) audio.play().catch(() => {});
       }
     });
     musicBtn.addEventListener("click", () => setMusic(!playing));
@@ -1412,17 +1405,21 @@
         audio.src = desiredMusicSrc || (BASE_SONG_URL + "kabagyan.mp3");
         audio.load();
       }
-      // Unlock playback immediately within the user gesture
+      audio.muted = false;
+      audio.volume = 1;
       await setMusic(true);
       if (sheetReadyPromise) {
         try { await Promise.race([sheetReadyPromise, new Promise((r) => setTimeout(r, 1200))]); } catch (_) {}
       }
       if (desiredMusicSrc && audio.src !== desiredMusicSrc) {
         delete audio.dataset.driveRetried;
-        delete audio.dataset.fallbackRetried;
         audio.src = desiredMusicSrc;
         audio.load();
-        await setMusic(true);
+        try {
+          await audio.play();
+          playing = true;
+          musicBtn.textContent = "❚❚";
+        } catch (_) {}
       }
       musicBtn.dataset.musicSrc = audio.src;
     });
@@ -1610,6 +1607,7 @@
       "beautifulinwhite": BASE_SONG_URL + "beautiful-in-white.mp3",
       "birdscallyourname": BASE_SONG_URL + "birds-call-your-name.mp3",
       "iwannagrowoldwithyou": BASE_SONG_URL + "i-wanna-grow-old-with-you.mp3",
+      "iwannagrowoldwithyoump3": BASE_SONG_URL + "i-wanna-grow-old-with-you.mp3",
       "jalaringtresna": BASE_SONG_URL + "jalaring-tresna.mp3",
       "kabagyan": BASE_SONG_URL + "kabagyan.mp3",
       "pujaningsih": BASE_SONG_URL + "pujaningsih.mp3",
@@ -1863,7 +1861,7 @@
           const giftAddr = val(matched, COL.GIFT_ADDR);
           const agama = COL.RELIGION >= 0 ? val(matched, COL.RELIGION) : "";
 
-          if (!urlTheme) applyTheme(warna || tema || "coklat");
+          if (!urlTheme && (warna || tema)) applyTheme(warna || tema);
           applyReligionVerse(agama || "islam");
 
           const gEntries = galRaw ? galRaw.split(/[,;\n]+/).map((u) => u.trim()).filter(Boolean) : [];
@@ -1902,7 +1900,7 @@
           }
 
           const urlMusicOverride = resolveMusicSrc((params.get("musik") || params.get("music") || "").trim());
-          const resolvedMusic = urlMusicOverride || resolveMusicSrc(musicRaw) || (BASE_SONG_URL + "kabagyan.mp3");
+          const resolvedMusic = urlMusicOverride || resolveMusicSrc(musicRaw);
           desiredMusicSrc = resolvedMusic;
           const audioEl = document.getElementById("bgMusic");
           if (audioEl && resolvedMusic) {
