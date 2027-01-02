@@ -570,13 +570,13 @@
 
     .story-photo {
       width: 100%;
-      height: 230px;
+      height: 280px;
       border-radius: 16px;
       overflow: hidden;
       border: 1.5px solid var(--gold);
       margin-bottom: 18px;
     }
-    .story-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 14%; }
+    .story-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
     .timeline { border-left: 2px solid var(--accent); padding-left: 16px; margin-left: 6px; display: grid; gap: 14px; }
     .timeline-item {
       position: relative;
@@ -946,6 +946,33 @@
   </style>
 </head>
 <body class="sheet-syncing">
+  <script>
+    (function(){
+      try {
+        var q = new URLSearchParams(location.search);
+        var w = (q.get("wedding") || "").split("=")[0].toLowerCase().replace(/[^a-z0-9]+/g, "");
+        var t = (q.get("tema") || q.get("warna") || "").trim().toLowerCase() || localStorage.getItem("theme_" + (w || "default")) || "";
+        var map = {
+          "hijau":"hijau","sage":"hijau","hijausage":"hijau","olive":"hijau",
+          "pink":"pink","rose":"pink","dustyrose":"pink",
+          "coklat":"coklat","cokelat":"coklat","warmbrown":"coklat",
+          "birumuda":"birumuda","sky":"birumuda","slate":"birumuda",
+          "birutua":"birutua","navy":"birutua",
+          "kuning":"kuning","mustard":"kuning","gold":"kuning",
+          "ungu":"ungu","lavender":"ungu",
+          "abu":"abu","abuminimalis":"abu","grey":"abu","gray":"abu",
+          "merah":"merah","burgundy":"merah","merahanggur":"merah","maroon":"merah",
+          "cream":"cream","krem":"cream","warmcream":"cream"
+        };
+        var k = t.replace(/[^a-z0-9]+/g, "");
+        var chosen = map[t] || map[k] || t;
+        if (chosen) {
+          document.documentElement.setAttribute("data-theme", chosen);
+          document.body.setAttribute("data-theme", chosen);
+        }
+      } catch (_) {}
+    })();
+  </script>
   <div class="bg-photo-layer" aria-hidden="true"></div>
 
   <div class="page-loader" id="pageLoader" aria-label="Memuat undangan">
@@ -1944,13 +1971,13 @@
           if (galRaw.trim() === "" || galRaw.trim() === "-") {
             renderGallery([], fallbackPool);
             const stImg = document.querySelector(".story-photo img");
-            if (stImg && (fotoFirstRaw || fotoBrideRaw)) setImgWithFallback(stImg, fotoFirstRaw || fotoBrideRaw, fallbackPool);
+            if (stImg && mainPhotoRaw) setImgWithFallback(stImg, mainPhotoRaw, fallbackPool);
             const clImg = document.querySelector(".closing-photo img");
             if (clImg && (fotoGroomRaw || fotoFirstRaw)) setImgWithFallback(clImg, fotoGroomRaw || fotoFirstRaw, fallbackPool);
           } else if (gEntries.length > 0) {
             renderGallery(gEntries, fallbackPool);
             const stImg = document.querySelector(".story-photo img");
-            if (stImg) setImgWithFallback(stImg, gEntries[0], fallbackPool);
+            if (stImg) setImgWithFallback(stImg, mainPhotoRaw || gEntries[0], fallbackPool);
             const clImg = document.querySelector(".closing-photo img");
             if (clImg) setImgWithFallback(clImg, mainPhotoRaw || gEntries[0], fallbackPool);
           }
