@@ -222,22 +222,12 @@
       content: "";
       position: absolute;
       inset: 0;
-      background-image: url("1001350273.jpg");
-      background-size: 100% auto;
-      background-position: top center;
-      background-repeat: repeat-y;
-      opacity: 0.55;
-      filter: var(--floral-filter);
-      transition: opacity 0.35s ease, filter 0.35s ease;
+      background: var(--outer-bg);
+      opacity: 1;
+      transition: background 0.35s ease;
     }
     .bg-photo-layer::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: var(--outer-bg);
-      mix-blend-mode: multiply;
-      opacity: 0.72;
-      pointer-events: none;
+      content: none;
     }
 
     .serif { font-family: "Cormorant Garamond", serif; }
@@ -289,13 +279,9 @@
       inset: 0;
       pointer-events: none;
       z-index: 0;
-      opacity: 0.45;
-      filter: var(--floral-filter);
-      background-image: linear-gradient(180deg, var(--bg-overlay-tint), var(--bg-overlay-tint)), url("1001350273.jpg");
-      background-size: 100% auto;
-      background-position: top center;
-      background-repeat: repeat-y;
-      transition: filter 0.35s ease, opacity 0.35s ease;
+      background: var(--frame-bg);
+      opacity: 1;
+      transition: background 0.35s ease;
     }
     .phone-frame::after {
       content: none;
@@ -428,11 +414,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background-image: url("1001350273.jpg");
-      background-size: cover;
-      background-position: center;
-      opacity: 0.28;
-      filter: var(--floral-filter);
+      background: var(--outer-bg);
       pointer-events: none;
     }
     .cover.hide { opacity: 0; visibility: hidden; pointer-events: none; }
@@ -1794,21 +1776,19 @@
           } else {
             const cleanSlug = slugify(weddingSlug);
             matched = nonEmptyRows.find((r) => {
-              const linkVal = val(r, IDX.LINK_SLUG).toLowerCase();
-              const coverVal = val(r, IDX.COVER_COUPLE).toLowerCase();
+              const linkVal = val(r, COL.LINK_SLUG).toLowerCase();
+              const coverVal = val(r, COL.COVER_COUPLE).toLowerCase();
               return (linkVal && (linkVal.includes(weddingSlug) || slugify(linkVal).includes(cleanSlug))) ||
                      (coverVal && slugify(coverVal).includes(cleanSlug));
             });
           }
         }
         if (!matched) {
-          matched = nonEmptyRows.find((r) => {
-            const c = slugify(val(r, COL.COVER_COUPLE));
-            return c.includes("lisajungkook") || c.includes("jieunjongsuk");
-          }) || nonEmptyRows[0] || null;
+          matched = nonEmptyRows[nonEmptyRows.length - 1] || nonEmptyRows[0] || null;
         }
 
         if (matched) {
+          const tema = val(matched, COL.THEME);
           const warna = val(matched, COL.COLOR);
           const musicRaw = val(matched, COL.MUSIC);
           const coupleTwo = val(matched, COL.COVER_COUPLE);
@@ -1835,7 +1815,7 @@
           const giftAddr = val(matched, COL.GIFT_ADDR);
           const agama = COL.RELIGION >= 0 ? val(matched, COL.RELIGION) : "";
 
-          if (!urlTheme) applyTheme(warna || "coklat");
+          if (!urlTheme) applyTheme(warna || tema || "coklat");
           applyReligionVerse(agama || "islam");
 
           const gEntries = galRaw ? galRaw.split(/[,;\n]+/).map((u) => u.trim()).filter(Boolean) : [];
@@ -1857,13 +1837,7 @@
           if (fotoBrideRaw && coupleImgs[0]) setImgWithFallback(coupleImgs[0], fotoBrideRaw, fallbackPool);
           if (fotoGroomRaw && coupleImgs[1]) setImgWithFallback(coupleImgs[1], fotoGroomRaw, fallbackPool);
 
-          if (mainPhotoRaw) {
-            document.querySelectorAll(".cover-card .floral-photo-frame img, .hero-photo img").forEach((img) => {
-              setImgWithFallback(img, mainPhotoRaw, fallbackPool);
-            });
-          }
-          if (coupleImgs[0] && fotoBrideRaw) setImgWithFallback(coupleImgs[0], fotoBrideRaw, fallbackPool);
-          if (coupleImgs[1] && fotoGroomRaw) setImgWithFallback(coupleImgs[1], fotoGroomRaw, fallbackPool);
+
 
           if (galRaw.trim() === "" || galRaw.trim() === "-") {
             renderGallery([], fallbackPool);
