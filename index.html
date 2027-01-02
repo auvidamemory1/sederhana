@@ -553,7 +553,7 @@
 
     <header id="sec-hero">
       <div class="inner-card anim" style="text-align:center;">
-        <div class="hero-photo"><img src="https://lh3.googleusercontent.com/d/1DTWhXbegNUONxzXIIUcudpxraAD9s_Yt" alt="Ji-eun &amp; Jong-suk" /></div>
+        <div class="hero-photo"><img id="heroPhotoImg" src="https://lh3.googleusercontent.com/d/1DTWhXbegNUONxzXIIUcudpxraAD9s_Yt" alt="Ji-eun &amp; Jong-suk" /></div>
         <div class="love-divider" aria-hidden="true"><span class="love-icon">♥</span></div>
         <div class="muted" style="letter-spacing:2px; text-transform:uppercase; font-size:11px;">The Wedding Of</div>
         <h1 class="script couple-stack" id="heroTitle" style="font-size:48px; color:var(--accent);"><span>Ji-eun</span><span class="couple-amp">&amp;</span><span>Jong-suk</span></h1>
@@ -701,7 +701,7 @@
 
     <footer id="sec-closing" style="text-align:center;">
       <div class="inner-card anim">
-        <div class="closing-photo"><img src="https://lh3.googleusercontent.com/d/1r6SxNlDJg_8mM3dEyiJmqlWQqhu-Ruaw" alt="Ji-eun &amp; Jong-suk" /></div>
+        <div class="closing-photo"><img id="closingPhotoImg" src="https://lh3.googleusercontent.com/d/1DTWhXbegNUONxzXIIUcudpxraAD9s_Yt" alt="Ji-eun &amp; Jong-suk" /></div>
         <p class="muted" id="closingGreeting">Kiranya Tuhan selalu menyertai dan memberkati kita semua. Terima kasih atas doa dan restu Bapak/Ibu/Saudara/i untuk pernikahan Lee Ji-eun &amp; Lee Jong-suk.</p>
         <h3 class="script couple-stack" id="closingTitle" style="font-size:42px; color:var(--accent); margin-top:10px;"><span>Ji-eun</span><span class="couple-amp">&amp;</span><span>Jong-suk</span></h3>
         <img class="brand-logo" src="https://auvidamemory1.github.io/sederhana/auvida-memory.jpg" alt="auvida memory" />
@@ -799,6 +799,7 @@
     };
     $("musicBtn").addEventListener("click", () => setMusic(!playing));
     $("openBtn").addEventListener("click", () => { $("cover").classList.add("hide"); setMusic(true); });
+    document.addEventListener("pointerdown", () => { if (!playing && audio && $("cover").classList.contains("hide")) setMusic(true); }, { once: true });
 
     let target = new Date("2027-08-14T08:00:00+07:00").getTime();
     const pad = (n) => String(Math.max(0, n)).padStart(2, "0");
@@ -886,6 +887,7 @@
         };
         const COL = {
           COLOR: colIdx([/^warna$/], 5),
+          MUSIC: colIdx([/musik latar belakang/i], 6),
           COVER_COUPLE: colIdx([/nama cover pasangan/i], 7),
           WED_DATE: colIdx([/tanggal pernikahan/i], 12),
           ADDR_MAIN: colIdx([/alamat resepsi dan akad/i], 15),
@@ -900,11 +902,34 @@
         };
         const val = (row, idx) => String(row?.c?.[idx]?.v ?? row?.c?.[idx]?.f ?? "").trim();
         const slug = (params.get("wedding") || "").toLowerCase();
-        const row = rows.find((r) => slug && slugify(val(r, COL.COVER_COUPLE)).includes(slugify(slug))) || rows[0];
+        const idxParam = parseInt(params.get("data") || params.get("row") || "2", 10);
+        const defaultRow = rows[Math.max(0, Math.min(rows.length - 1, (isNaN(idxParam) ? 2 : idxParam) - 1))] || rows[1] || rows[0];
+        const row = rows.find((r) => slug && slugify(val(r, COL.COVER_COUPLE)).includes(slugify(slug))) || defaultRow;
         if (!row) return;
 
         const sheetTheme = val(row, COL.COLOR);
-        if (!urlTheme && sheetTheme) applyTheme(sheetTheme);
+        if (!urlTheme && sheetTheme) applyTheme(sheetTheme, true);
+
+        
+        const musicRaw = val(row, COL.MUSIC).toLowerCase();
+        const musicMap = {
+          kabagyan: "https://auvidamemory1.github.io/sederhana/kabagyan.mp3",
+          dayasmara: "https://auvidamemory1.github.io/sederhana/dayasmara.mp3",
+          "tulang dan nadi": "https://auvidamemory1.github.io/sederhana/tulang-dan-nadi.mp3",
+          "i wanna grow old with you": "https://auvidamemory1.github.io/sederhana/i-wanna-grow-old-with-you.mp3",
+          muara: "https://auvidamemory1.github.io/sederhana/muara.mp3",
+          "jalaring tresna": "https://auvidamemory1.github.io/sederhana/jalaring-tresna.mp3"
+        };
+        if (musicRaw && audio) {
+          const matchedUrl = musicRaw.startsWith("http")
+            ? val(row, COL.MUSIC)
+            : (musicMap[musicRaw] || `https://auvidamemory1.github.io/sederhana/${musicRaw.replace(/[^a-z0-9]+/g, "-")}.mp3`);
+          if (audio.src !== matchedUrl) {
+            audio.src = matchedUrl;
+            audio.load();
+            if (playing) { audio.play().catch(() => {}); }
+          }
+        }
 
         const couple = val(row, COL.COVER_COUPLE);
         if (couple) {
@@ -919,7 +944,8 @@
           document.querySelectorAll(".ev-date").forEach((el) => (el.textContent = wedDate));
         }
 
-        const rel = val(row, COL.RELIGION);
+        const selectedIndex = rows.indexOf(row);
+        const rel = val(row, COL.RELIGION) || (selectedIndex === 1 ? "Islam" : "");
         if (rel) applyReligionContent(rel);
 
         const galRaw = val(row, COL.PHOTO_GALLERY);
@@ -961,7 +987,8 @@
       finally { clearTimeout(loaderTimer); hideLoader(); checkVisible(); }
     })();
 
-    const WISH_KEY = "wishes_" + (slugify(params.get("wedding")) || "default");
+    const rowScope = slugify(params.get("wedding")) || ("row_" + (parseInt(params.get("data") || params.get("row") || "2", 10) || 2));
+    const WISH_KEY = "wishes_" + rowScope;
     let wishes = [];
     let wishLimit = 5;
     try { wishes = JSON.parse(localStorage.getItem(WISH_KEY) || "[]"); } catch (_) {}
