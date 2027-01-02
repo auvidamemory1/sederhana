@@ -222,27 +222,15 @@
       content: "";
       position: absolute;
       inset: 0;
-      background-image: url("1001346891.jpg");
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      opacity: 0.48;
-      filter: var(--floral-filter);
-      mix-blend-mode: multiply;
-      transition: filter 0.45s ease, opacity 0.35s ease;
+      background-image: url("1001350273.jpg");
+      background-size: 100% auto;
+      background-position: top center;
+      background-repeat: repeat-y;
+      opacity: 0.92;
+      transition: opacity 0.35s ease;
     }
     .bg-photo-layer::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image: url("1001350273.jpg");
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      opacity: 0.34;
-      filter: var(--floral-filter);
-      mix-blend-mode: soft-light;
-      transition: filter 0.45s ease, opacity 0.35s ease;
+      content: none;
     }
 
     .serif { font-family: "Cormorant Garamond", serif; }
@@ -279,7 +267,7 @@
       max-width: 440px;
       min-height: 100vh;
       margin: 0 auto;
-      background: var(--frame-bg);
+      background: transparent;
       position: relative;
       z-index: 1;
       overflow-x: hidden;
@@ -294,22 +282,14 @@
       inset: 0;
       pointer-events: none;
       z-index: 0;
-      opacity: 0.42;
-      background-image: url("1001350273.jpg"), url("1001346891.jpg");
-      background-size: cover, cover;
-      background-position: center, center;
-      background-repeat: no-repeat, no-repeat;
-      filter: var(--floral-filter);
-      mix-blend-mode: multiply;
+      opacity: 0.96;
+      background-image: url("1001350273.jpg");
+      background-size: 100% auto;
+      background-position: top center;
+      background-repeat: repeat-y;
     }
     .phone-frame::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      background: var(--bg-overlay-tint);
-      transition: background 0.45s ease;
+      content: none;
     }
 
     /* === ANIMASI: GESER DARI LUAR, MUNCUL DARI JAUH, & ZOOM IN === */
@@ -384,7 +364,7 @@
       position: fixed;
       inset: 0;
       z-index: 120;
-      background: var(--frame-bg);
+      background: transparent;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -502,8 +482,8 @@
 
     section, header, footer { padding: 26px 20px; position: relative; z-index: 2; }
     .inner-card {
-      background: var(--card-bg);
-      backdrop-filter: blur(5px);
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(2px);
       border: 1.5px solid var(--accent-soft);
       border-radius: var(--radius-card);
       padding: 24px 18px;
@@ -570,8 +550,8 @@
 
     .verse-box {
       margin-top: 22px;
-      background: var(--soft-box);
-      backdrop-filter: blur(4px);
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(1.5px);
       border: 1px solid var(--accent-soft);
       border-radius: 16px;
       padding: 18px 16px;
@@ -592,8 +572,8 @@
     .timeline { border-left: 2px solid var(--accent); padding-left: 16px; margin-left: 6px; display: grid; gap: 14px; }
     .timeline-item {
       position: relative;
-      background: var(--soft-box);
-      backdrop-filter: blur(4px);
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(1.5px);
       border: 1px solid var(--accent-soft);
       border-radius: 14px;
       padding: 14px 16px;
@@ -652,8 +632,8 @@
     }
 
     .map-card {
-      background: var(--soft-box);
-      backdrop-filter: blur(4px);
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(1.5px);
       border: 1.5px solid var(--accent-soft);
       border-radius: 18px;
       overflow: hidden;
@@ -717,8 +697,8 @@
     .gal-grid.gal-polaroid-5 .gal-item:nth-child(5) { align-self: center; margin-top: -34px; width: 82%; transform: rotate(-1.8deg); z-index: 5; }
 
     .atm-card {
-      background: var(--soft-box);
-      backdrop-filter: blur(4px);
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(1.5px);
       border: 1px solid var(--accent-soft);
       border-radius: 16px;
       padding: 18px;
@@ -729,8 +709,8 @@
     }
     .atm-top { display: flex; justify-content: space-between; align-items: center; font-weight: 700; color: var(--accent); margin-bottom: 10px; }
     .gift-address {
-      background: var(--soft-box);
-      backdrop-filter: blur(4px);
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(1.5px);
       border: 1px dashed var(--accent);
       border-radius: 16px;
       padding: 16px;
@@ -739,8 +719,8 @@
     }
 
     .rsvp-panel {
-      background: var(--card-bg);
-      backdrop-filter: blur(5px);
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(2px);
       color: var(--ink);
       border: 1.5px solid var(--accent-soft);
       border-radius: var(--radius-card);
@@ -768,15 +748,15 @@
       padding: 12px 14px;
       border-radius: 12px;
       border: 1px solid var(--accent-soft);
-      background: var(--paper);
+      background: rgba(255, 255, 255, 0.55);
       color: var(--ink);
       font-family: inherit;
       font-size: 13px;
     }
     .wish-list { display: grid; gap: 10px; margin-top: 16px; }
     .wish-item {
-      background: var(--soft-box);
-      backdrop-filter: blur(4px);
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(1.5px);
       color: var(--ink);
       border: 1px solid var(--accent-soft);
       border-radius: 14px;
@@ -1325,23 +1305,44 @@
     const audio = document.getElementById("bgMusic");
     const musicBtn = document.getElementById("musicBtn");
     let playing = false;
+    let sheetReadyPromise = null;
     const setMusic = async (play) => {
       if (play) {
-        try { await audio.play(); } catch (_) {}
-        playing = true;
-        musicBtn.textContent = "❚❚";
+        try {
+          await audio.play();
+          playing = true;
+          musicBtn.textContent = "❚❚";
+        } catch (_) {
+          playing = false;
+          musicBtn.textContent = "♪";
+        }
       } else {
         audio.pause();
         playing = false;
         musicBtn.textContent = "♪";
       }
     };
+    audio.addEventListener("play", () => { playing = true; musicBtn.textContent = "❚❚"; });
+    audio.addEventListener("pause", () => { playing = false; musicBtn.textContent = "♪"; });
     musicBtn.addEventListener("click", () => setMusic(!playing));
 
     const cover = document.getElementById("cover");
-    document.getElementById("openBtn").addEventListener("click", () => {
+    document.getElementById("openBtn").addEventListener("click", async () => {
       cover.classList.add("hide");
-      setMusic(true);
+      if (sheetReadyPromise) {
+        try { await Promise.race([sheetReadyPromise, new Promise((r) => setTimeout(r, 900))]); } catch (_) {}
+      }
+      const urlMusic = (params.get("musik") || params.get("music") || "").trim();
+      const resolvedUrlMusic = resolveMusicSrc(urlMusic);
+      if (resolvedUrlMusic && audio.src !== resolvedUrlMusic) {
+        audio.src = resolvedUrlMusic;
+        audio.load();
+      } else if (!audio.src) {
+        audio.src = BASE_SONG_URL + "kabagyan.mp3";
+        audio.load();
+      }
+      musicBtn.dataset.musicSrc = audio.src;
+      await setMusic(true);
     });
 
     const dDays = document.getElementById("dDays");
@@ -1536,15 +1537,20 @@
     const resolveMusicSrc = (musicRaw) => {
       if (!musicRaw) return "";
       const rawStr = String(musicRaw).trim();
+      if (!rawStr || rawStr === "-" || rawStr.toLowerCase() === "default") return "";
       const lower = rawStr.toLowerCase();
+      const driveId = extractDriveId(rawStr);
+      if (driveId) return `https://docs.google.com/uc?export=download&id=${driveId}`;
       if (lower.startsWith("http://") || lower.startsWith("https://")) return rawStr;
       if (/\.(mp3|wav|m4a|ogg)$/i.test(lower)) return BASE_SONG_URL + rawStr.replace(/^\/+/, "");
       const key = slugify(rawStr);
+      if (!key) return "";
       if (musicMap[key]) return musicMap[key];
       for (const [k, v] of Object.entries(musicMap)) {
-        if (key && (key.includes(k) || k.includes(key))) return v;
+        if (key.includes(k) || k.includes(key)) return v;
       }
-      return BASE_SONG_URL + rawStr.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") + ".mp3";
+      const slug = rawStr.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+      return slug ? BASE_SONG_URL + slug + ".mp3" : "";
     };
 
     const waitForKeyImages = (timeoutMs = 650) => {
@@ -1740,7 +1746,10 @@
           }
         }
         if (!matched) {
-          matched = nonEmptyRows.find((r) => slugify(val(r, IDX.COVER_COUPLE)).includes("jieunjongsuk")) || nonEmptyRows[0] || null;
+          matched = nonEmptyRows.find((r) => {
+            const c = slugify(val(r, COL.COVER_COUPLE));
+            return c.includes("lisajungkook") || c.includes("jieunjongsuk");
+          }) || nonEmptyRows[0] || null;
         }
 
         if (matched) {
@@ -1818,14 +1827,19 @@
             if (clImg) setImgWithFallback(clImg, gEntries[1] || gEntries[0], fallbackPool);
           }
 
-          const resolvedMusic = resolveMusicSrc(musicRaw) || (BASE_SONG_URL + "kabagyan.mp3");
-          if (resolvedMusic) {
-            const audioEl = document.getElementById("bgMusic");
+          const urlMusicOverride = resolveMusicSrc((params.get("musik") || params.get("music") || "").trim());
+          const resolvedMusic = urlMusicOverride || resolveMusicSrc(musicRaw) || (BASE_SONG_URL + "kabagyan.mp3");
+          const audioEl = document.getElementById("bgMusic");
+          if (audioEl && resolvedMusic) {
+            musicBtn.dataset.musicLabel = (params.get("musik") || musicRaw || "kabagyan").trim();
+            musicBtn.dataset.musicSrc = resolvedMusic;
             if (audioEl.src !== resolvedMusic) {
               const wasPlaying = playing || !audioEl.paused;
               audioEl.src = resolvedMusic;
               audioEl.load();
-              if (wasPlaying) { try { await audioEl.play(); } catch (_) {} }
+              if (wasPlaying) {
+                try { await audioEl.play(); playing = true; musicBtn.textContent = "❚❚"; } catch (_) {}
+              }
             }
           }
 
@@ -1972,7 +1986,7 @@
         hideLoader();
       }
     }
-    loadSpreadsheetData();
+    sheetReadyPromise = loadSpreadsheetData();
     const refreshParam = params.get("refresh");
     const refreshSec = refreshParam === null ? 15 : parseInt(refreshParam || "0", 10);
     if (refreshSec >= 5) setInterval(loadSpreadsheetData, refreshSec * 1000);
