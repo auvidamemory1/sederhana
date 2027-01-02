@@ -913,7 +913,7 @@
     (async () => {
       try {
         const ctrl = new AbortController();
-        const t = setTimeout(() => ctrl.abort(), 1400);
+        const t = setTimeout(() => ctrl.abort(), 6000);
         const res = await fetch(`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&gid=0&_t=${Date.now()}`, { signal: ctrl.signal });
         clearTimeout(t);
         const txt = await res.text();
@@ -941,9 +941,25 @@
         };
         const val = (row, idx) => String(row?.c?.[idx]?.v ?? row?.c?.[idx]?.f ?? "").trim();
         const slug = (params.get("wedding") || "").toLowerCase();
-        const idxParam = parseInt(params.get("data") || params.get("row") || "2", 10);
-        const defaultRow = rows[Math.max(0, Math.min(rows.length - 1, (isNaN(idxParam) ? 2 : idxParam) - 1))] || rows[1] || rows[0];
-        const row = rows.find((r) => slug && slugify(val(r, COL.COVER_COUPLE)).includes(slugify(slug))) || defaultRow;
+        const rawIdx = params.get("data") || params.get("row");
+        const parsedIdx = rawIdx !== null ? parseInt(rawIdx, 10) : NaN;
+        let row = null;
+        if (slug) {
+          row = rows.find((r) => slugify(val(r, COL.COVER_COUPLE)).includes(slugify(slug))) || null;
+        }
+        if (!row && !isNaN(parsedIdx) && parsedIdx >= 1) {
+          row = rows[Math.min(rows.length - 1, parsedIdx - 1)] || null;
+        }
+        if (!row) {
+          // Otomatis ambil baris terakhir yang memiliki nama pasangan / data terisi (di baris 1, 2, 3, atau mana pun)
+          for (let i = rows.length - 1; i >= 0; i--) {
+            if (val(rows[i], COL.COVER_COUPLE) || val(rows[i], COL.WED_DATE) || val(rows[i], COL.COLOR)) {
+              row = rows[i];
+              break;
+            }
+          }
+          if (!row) row = rows[rows.length - 1] || rows[0];
+        }
         if (!row) return;
 
         const sheetTheme = val(row, COL.COLOR);
@@ -984,7 +1000,7 @@
         }
 
         const selectedIndex = rows.indexOf(row);
-        const rel = val(row, COL.RELIGION) || (selectedIndex === 1 ? "Islam" : "");
+        const rel = val(row, COL.RELIGION);
         if (rel) applyReligionContent(rel);
 
         const galRaw = val(row, COL.PHOTO_GALLERY);
@@ -1026,7 +1042,7 @@
       finally { clearTimeout(loaderTimer); hideLoader(); checkVisible(); }
     })();
 
-    const rowScope = slugify(params.get("wedding")) || ("row_" + (parseInt(params.get("data") || params.get("row") || "2", 10) || 2));
+    const rowScope = slugify(params.get("wedding")) || (params.get("data") || params.get("row") ? ("row_" + (parseInt(params.get("data") || params.get("row"), 10) || 1)) : "row_latest");
     const WISH_KEY = "wishes_" + rowScope;
     let wishes = [];
     let wishLimit = 5;
