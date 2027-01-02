@@ -558,7 +558,6 @@
     }
     .closing-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 12%; }
 
-    /* Logo paling bawah menyesuaikan tema aplikasi */
     .brand-logo-wrap {
       width: 108px;
       height: 108px;
@@ -594,13 +593,45 @@
     .brand-link-item:hover { transform: translateY(-2px); background: var(--accent); color: var(--accent-ink); }
     .brand-link-item svg { width: 16px; height: 16px; display: block; }
 
-    .music-fab {
-      position: fixed; right: max(16px, calc(50% - 204px)); bottom: 74px; z-index: 65;
-      width: 44px; height: 44px; border-radius: 50%;
-      border: 1.5px solid var(--accent-ink); background: var(--accent);
-      color: var(--accent-ink); font-size: 16px; cursor: pointer;
-      box-shadow: 0 8px 18px var(--accent-soft);
+    /* === TOMBOL MUSIK DI KANAN BAWAH === */
+    .music-toggle {
+      position: fixed;
+      right: max(16px, calc((100vw - 440px) / 2 + 16px));
+      bottom: 74px;
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 1.5px solid var(--paper);
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+      color: var(--accent-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 65;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.2s ease;
     }
+    .music-toggle.show {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .music-toggle:hover { transform: scale(1.06); }
+    .music-toggle svg { width: 20px; height: 20px; display: block; }
+    .music-toggle.playing svg {
+      animation: musicSpin 4s linear infinite;
+    }
+    @keyframes musicSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .music-toggle .icon-off { display: none; }
+    .music-toggle:not(.playing) .icon-on { display: none; }
+    .music-toggle:not(.playing) .icon-off { display: block; }
 
     .bottom-nav {
       position: fixed; left: 50%; bottom: 0; transform: translateX(-50%);
@@ -719,8 +750,6 @@
     </div>
     <div class="loader-text">Memuat Undangan...</div>
   </div>
-
-  <audio id="bgMusic" src="https://auvidamemory1.github.io/sederhana/kabagyan.mp3" preload="auto" playsinline loop></audio>
 
   <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
     <defs>
@@ -996,7 +1025,22 @@
     </footer>
   </div>
 
-  <button class="music-fab" id="musicBtn" type="button" aria-label="Musik">♪</button>
+  <!-- AUDIO & TOMBOL MUSIK -->
+  <audio id="bgMusic" loop preload="auto"></audio>
+  <button class="music-toggle" id="musicToggle" type="button" aria-label="Putar atau hentikan musik" title="Musik">
+    <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M9 18V5l12-2v13"/>
+      <circle cx="6" cy="18" r="3"/>
+      <circle cx="18" cy="16" r="3"/>
+    </svg>
+    <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M9 18V5l12-2v13"/>
+      <circle cx="6" cy="18" r="3"/>
+      <circle cx="18" cy="16" r="3"/>
+      <line x1="3" y1="3" x2="21" y2="21"/>
+    </svg>
+  </button>
+
   <nav class="bottom-nav">
     <a href="#sec-hero">Home</a>
     <a href="#sec-couple">Mempelai</a>
@@ -1006,7 +1050,7 @@
   </nav>
 
   <script>
-    const BASE_SONG_URL = "https://auvidamemory1.github.io/sederhana/";
+    const BASE_ASSET_URL = "https://auvidamemory1.github.io/sederhana/";
     const params = new URLSearchParams(location.search);
     const to = (params.get("to") || "").trim();
     const guestNameEl = document.getElementById("guestName");
@@ -1014,6 +1058,84 @@
       guestNameEl.textContent = to;
       document.getElementById("wName").value = to;
     }
+
+    /* === INDEX & KONTROL MUSIK === */
+    const MUSIC_INDEX = {
+      1: { title: "menikahimu", file: "menikahimu.mp3" },
+      2: { title: "menua bersama", file: "menua-bersama.mp3" },
+      3: { title: "sampai jadi debu", file: "sampai-jadi-debu.mp3" },
+      4: { title: "amin paling serius", file: "amin-paling-serius.mp3" },
+      5: { title: "tulang dan nadi", file: "tulang-dan-nadi.mp3" },
+      6: { title: "masa ini, nanti, dan masa indah lainnya", file: "masa-ini-nanti-dan-masa-indah-lainnya.mp3" },
+      7: { title: "muara", file: "muara.mp3" },
+      8: { title: "marry you", file: "marry-you.mp3" },
+      9: { title: "beautiful in white", file: "beautiful-in-white.mp3" },
+      10: { title: "birds call your name", file: "birds-call-your-name.mp3" },
+      11: { title: "i wanna grow old with you", file: "i-wanna-grow-old-with-you.mp3" },
+      12: { title: "jalaring tresna", file: "jalaring-tresna.mp3" },
+      13: { title: "kabagyan", file: "kabagyan.mp3" },
+      14: { title: "pujaningsih", file: "pujaningsih.mp3" },
+      15: { title: "dayasmara", file: "dayasmara.mp3" }
+    };
+
+    const bgMusic = document.getElementById("bgMusic");
+    const musicToggle = document.getElementById("musicToggle");
+    let currentMusicUrl = "";
+
+    const resolveMusicUrl = (raw) => {
+      const s = String(raw || "").trim();
+      if (!s || s === "-") return "";
+      if (/^https?:\/\//i.test(s)) return s;
+      const lower = s.toLowerCase();
+
+      // Cek jika berupa angka (misal: "1" atau "01")
+      if (/^\d+$/.test(lower) && MUSIC_INDEX[parseInt(lower, 10)]) {
+        return BASE_ASSET_URL + MUSIC_INDEX[parseInt(lower, 10)].file;
+      }
+      // Cek kecocokan judul atau nama file
+      for (const item of Object.values(MUSIC_INDEX)) {
+        if (lower === item.title || lower === item.file || lower.includes(item.title)) {
+          return BASE_ASSET_URL + item.file;
+        }
+      }
+      // Jika langsung nama file .mp3
+      if (/\.mp3$/i.test(s)) return BASE_ASSET_URL + s.replace(/^\/+/, "");
+      return "";
+    };
+
+    const setMusicSource = (raw) => {
+      const url = resolveMusicUrl(raw) || (BASE_ASSET_URL + MUSIC_INDEX[1].file);
+      if (url && url !== currentMusicUrl) {
+        currentMusicUrl = url;
+        bgMusic.src = url;
+      }
+    };
+
+    const updateMusicBtn = (isPlaying) => {
+      if (musicToggle) musicToggle.classList.toggle("playing", isPlaying);
+    };
+
+    const playMusic = async () => {
+      if (!currentMusicUrl) setMusicSource(params.get("musik") || params.get("music") || "1");
+      try {
+        await bgMusic.play();
+        updateMusicBtn(true);
+      } catch (_) {
+        updateMusicBtn(false);
+      }
+    };
+
+    // Set default musik awal (bisa dioverride dari URL atau Spreadsheet)
+    setMusicSource(params.get("musik") || params.get("music") || "1");
+
+    musicToggle.addEventListener("click", () => {
+      if (bgMusic.paused) {
+        playMusic();
+      } else {
+        bgMusic.pause();
+        updateMusicBtn(false);
+      }
+    });
 
     const themeAliases = {
       "hijau": "hijau", "sage": "hijau", "hijausage": "hijau", "olive": "hijau", "hijauzaitun": "hijau",
@@ -1105,132 +1227,11 @@
       }
     };
 
-    const audio = document.getElementById("bgMusic");
-    const musicBtn = document.getElementById("musicBtn");
-    let playing = false;
-    let usingSynth = false;
-    let sheetReadyPromise = null;
-    let desiredMusicSrc = BASE_SONG_URL + "kabagyan.mp3";
-    audio.muted = false;
-    audio.volume = 1;
-
-    let synthTimer = null;
-    let synthCtx = null;
-    const stopSynth = () => {
-      usingSynth = false;
-      if (synthTimer) { clearInterval(synthTimer); synthTimer = null; }
-      if (synthCtx && synthCtx.state === "running") {
-        synthCtx.suspend().catch(() => {});
-      }
-    };
-    const startSynth = async () => {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return false;
-      if (!synthCtx) synthCtx = new AudioCtx();
-      if (synthCtx.state === "suspended") await synthCtx.resume();
-      const notes = [523.25, 659.25, 783.99, 659.25, 587.33, 783.99, 880.0, 783.99];
-      let step = 0;
-      const playNote = () => {
-        if (!synthCtx || synthCtx.state !== "running") return;
-        const now = synthCtx.currentTime;
-        const osc = synthCtx.createOscillator();
-        const gain = synthCtx.createGain();
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(notes[step % notes.length], now);
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.linearRampToValueAtTime(0.14, now + 0.08);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 1.15);
-        osc.connect(gain);
-        gain.connect(synthCtx.destination);
-        osc.start(now);
-        osc.stop(now + 1.2);
-        step += 1;
-      };
-      stopSynth();
-      usingSynth = true;
-      playNote();
-      synthTimer = setInterval(playNote, 920);
-      return true;
-    };
-
-    const setMusic = async (play) => {
-      if (!audio) return;
-      if (play) {
-        audio.muted = false;
-        audio.volume = 1;
-        if (!audio.src) {
-          audio.src = desiredMusicSrc || (BASE_SONG_URL + "kabagyan.mp3");
-          audio.load();
-        }
-        try {
-          await audio.play();
-          stopSynth();
-          playing = true;
-          musicBtn.textContent = "❚❚";
-        } catch (_) {
-          const ok = await startSynth().catch(() => false);
-          playing = ok;
-          musicBtn.textContent = ok ? "❚❚" : "♪";
-        }
-      } else {
-        audio.pause();
-        stopSynth();
-        playing = false;
-        musicBtn.textContent = "♪";
-      }
-    };
-
-    audio.addEventListener("play", () => { playing = true; musicBtn.textContent = "❚❚"; });
-    audio.addEventListener("pause", () => { if (!usingSynth) { playing = false; musicBtn.textContent = "♪"; } });
-    audio.addEventListener("error", () => {
-      const cur = audio.currentSrc || audio.src || "";
-      const driveMatch = cur.match(/[?&]id=([a-zA-Z0-9_-]{10,})/);
-      if (driveMatch && cur.includes("export=download") && !audio.dataset.driveRetried) {
-        audio.dataset.driveRetried = "1";
-        audio.src = `https://docs.google.com/uc?export=open&id=${driveMatch[1]}`;
-        audio.load();
-        if (playing) audio.play().catch(() => startSynth());
-        return;
-      }
-      if (cur !== BASE_SONG_URL + "kabagyan.mp3" && !audio.dataset.defaultRetried) {
-        audio.dataset.defaultRetried = "1";
-        audio.src = BASE_SONG_URL + "kabagyan.mp3";
-        audio.load();
-        if (playing) audio.play().catch(() => startSynth());
-        return;
-      }
-      if (playing) startSynth().catch(() => {});
-    });
-    musicBtn.addEventListener("click", () => setMusic(!playing));
-
     const cover = document.getElementById("cover");
-    document.getElementById("openBtn").addEventListener("click", async () => {
+    document.getElementById("openBtn").addEventListener("click", () => {
       cover.classList.add("hide");
-      const urlMusic = (params.get("musik") || params.get("music") || "").trim();
-      const resolvedUrlMusic = resolveMusicSrc(urlMusic);
-      if (resolvedUrlMusic) desiredMusicSrc = resolvedUrlMusic;
-      if (!audio.src) {
-        audio.src = desiredMusicSrc || (BASE_SONG_URL + "kabagyan.mp3");
-        audio.load();
-      }
-      audio.muted = false;
-      audio.volume = 1;
-      await setMusic(true);
-      if (sheetReadyPromise) {
-        try { await Promise.race([sheetReadyPromise, new Promise((r) => setTimeout(r, 1200))]); } catch (_) {}
-      }
-      if (desiredMusicSrc && audio.src !== desiredMusicSrc && !usingSynth) {
-        delete audio.dataset.driveRetried;
-        delete audio.dataset.defaultRetried;
-        audio.src = desiredMusicSrc;
-        audio.load();
-        try {
-          await audio.play();
-          playing = true;
-          musicBtn.textContent = "❚❚";
-        } catch (_) {}
-      }
-      musicBtn.dataset.musicSrc = audio.src;
+      musicToggle.classList.add("show");
+      playMusic();
     });
 
     const dDays = document.getElementById("dDays");
@@ -1399,25 +1400,6 @@
       return "https://maps.google.com/maps?q=Surakarta&z=14&output=embed";
     };
 
-    const musicMap = {
-      "menikahimu": BASE_SONG_URL + "menikahimu.mp3",
-      "menuabersama": BASE_SONG_URL + "menua-bersama.mp3",
-      "sampaijadidebu": BASE_SONG_URL + "sampai-jadi-debu.mp3",
-      "aminpalingserius": BASE_SONG_URL + "amin-paling-serius.mp3",
-      "tulangdannadi": BASE_SONG_URL + "tulang-dan-nadi.mp3",
-      "masaininantidanmasaindahlainnya": BASE_SONG_URL + "masa-ini-nanti-dan-masa-indah-lainnya.mp3",
-      "muara": BASE_SONG_URL + "muara.mp3",
-      "marryyou": BASE_SONG_URL + "marry-you.mp3",
-      "beautifulinwhite": BASE_SONG_URL + "beautiful-in-white.mp3",
-      "birdscallyourname": BASE_SONG_URL + "birds-call-your-name.mp3",
-      "iwannagrowoldwithyou": BASE_SONG_URL + "i-wanna-grow-old-with-you.mp3",
-      "iwannagrowoldwithyoump3": BASE_SONG_URL + "i-wanna-grow-old-with-you.mp3",
-      "jalaringtresna": BASE_SONG_URL + "jalaring-tresna.mp3",
-      "kabagyan": BASE_SONG_URL + "kabagyan.mp3",
-      "pujaningsih": BASE_SONG_URL + "pujaningsih.mp3",
-      "dayasmara": BASE_SONG_URL + "dayasmara.mp3"
-    };
-
     const extractDriveId = (rawUrl) => {
       if (!rawUrl) return "";
       const s = String(rawUrl).trim();
@@ -1436,25 +1418,6 @@
       }
       if (/^[a-zA-Z0-9_-]{15,}$/.test(s)) return s;
       return "";
-    };
-
-    const resolveMusicSrc = (musicRaw) => {
-      if (!musicRaw) return "";
-      const rawStr = String(musicRaw).trim();
-      if (!rawStr || rawStr === "-" || rawStr.toLowerCase() === "default") return "";
-      const lower = rawStr.toLowerCase();
-      const driveId = extractDriveId(rawStr);
-      if (driveId) return `https://docs.google.com/uc?export=download&id=${driveId}`;
-      if (lower.startsWith("http://") || lower.startsWith("https://")) return rawStr;
-      if (/\.(mp3|wav|m4a|ogg)$/i.test(lower)) return BASE_SONG_URL + rawStr.replace(/^\/+/, "");
-      const key = slugify(rawStr);
-      if (!key) return "";
-      if (musicMap[key]) return musicMap[key];
-      for (const [k, v] of Object.entries(musicMap)) {
-        if (key.includes(k) || k.includes(key)) return v;
-      }
-      const slug = rawStr.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
-      return slug ? BASE_SONG_URL + slug + ".mp3" : "";
     };
 
     const waitForKeyImages = (timeoutMs = 650) => {
@@ -1490,7 +1453,7 @@
         ];
       }
       if (!/^https?:\/\//i.test(firstPart) && !firstPart.startsWith("data:") && !firstPart.startsWith("blob:")) {
-        return [BASE_SONG_URL + firstPart.replace(/^\/+/, "")];
+        return [BASE_ASSET_URL + firstPart.replace(/^\/+/, "")];
       }
       return [firstPart];
     };
@@ -1573,7 +1536,7 @@
         const COL = {
           THEME: findColByHeader([/^tema$/], IDX.THEME),
           COLOR: findColByHeader([/^warna$/], IDX.COLOR),
-          MUSIC: findColByHeader([/musik/, /lagu/], IDX.MUSIC),
+          MUSIC: findColByHeader([/^musik$/i, /^music$/i, /^lagu$/i], IDX.MUSIC),
           COVER_COUPLE: findColByHeader([/nama cover pasangan/i], IDX.COVER_COUPLE),
           BRIDE_NAME: findColByHeader([/mempelai wanita/i], IDX.BRIDE_NAME),
           BRIDE_PARENTS: findColByHeader([/orang tua mempelai wanita/i], IDX.BRIDE_PARENTS),
@@ -1635,7 +1598,7 @@
         if (matched) {
           const tema = val(matched, COL.THEME);
           const warna = val(matched, COL.COLOR);
-          const musicRaw = val(matched, COL.MUSIC);
+          const musik = val(matched, COL.MUSIC);
           const coupleTwo = val(matched, COL.COVER_COUPLE);
           const brideName = val(matched, COL.BRIDE_NAME);
           const bridePar = val(matched, COL.BRIDE_PARENTS);
@@ -1661,6 +1624,9 @@
           const agama = COL.RELIGION >= 0 ? val(matched, COL.RELIGION) : "";
 
           if (!urlTheme && (warna || tema)) applyTheme(warna || tema);
+          if (!(params.get("musik") || params.get("music")) && musik) {
+            setMusicSource(musik);
+          }
           applyReligionVerse(agama || "islam");
 
           const gEntries = galRaw ? galRaw.split(/[,;\n]+/).map((u) => u.trim()).filter(Boolean) : [];
@@ -1694,25 +1660,6 @@
             if (stImg) setImgWithFallback(stImg, mainPhotoRaw || gEntries[0], fallbackPool);
             const clImg = document.querySelector(".closing-photo img");
             if (clImg) setImgWithFallback(clImg, mainPhotoRaw || gEntries[0], fallbackPool);
-          }
-
-          const urlMusicOverride = resolveMusicSrc((params.get("musik") || params.get("music") || "").trim());
-          const resolvedMusic = urlMusicOverride || resolveMusicSrc(musicRaw) || (BASE_SONG_URL + "kabagyan.mp3");
-          desiredMusicSrc = resolvedMusic;
-          const audioEl = document.getElementById("bgMusic");
-          if (audioEl && resolvedMusic) {
-            musicBtn.dataset.musicLabel = (params.get("musik") || musicRaw || "kabagyan").trim();
-            musicBtn.dataset.musicSrc = resolvedMusic;
-            if (audioEl.src !== resolvedMusic && !cover.classList.contains("hide")) {
-              audioEl.src = resolvedMusic;
-              audioEl.load();
-            } else if (audioEl.src !== resolvedMusic && playing && !usingSynth) {
-              delete audioEl.dataset.driveRetried;
-              delete audioEl.dataset.defaultRetried;
-              audioEl.src = resolvedMusic;
-              audioEl.load();
-              try { await audioEl.play(); playing = true; musicBtn.textContent = "❚❚"; } catch (_) {}
-            }
           }
 
           const formatCoupleStackHtml = (rawCouple) => {
@@ -1859,7 +1806,7 @@
         hideLoader();
       }
     }
-    sheetReadyPromise = loadSpreadsheetData();
+    loadSpreadsheetData();
     const refreshParam = params.get("refresh");
     const refreshSec = refreshParam === null ? 15 : parseInt(refreshParam || "0", 10);
     if (refreshSec >= 5) setInterval(loadSpreadsheetData, refreshSec * 1000);
