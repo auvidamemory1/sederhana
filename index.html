@@ -1059,7 +1059,7 @@
       document.getElementById("wName").value = to;
     }
 
-    /* === INDEX & KONTROL MUSIK === */
+    /* === INDEX & KONTROL MUSIK (GABUNGAN) === */
     const MUSIC_INDEX = {
       1: { title: "menikahimu", file: "menikahimu.mp3" },
       2: { title: "menua bersama", file: "menua-bersama.mp3" },
@@ -1078,37 +1078,40 @@
       15: { title: "dayasmara", file: "dayasmara.mp3" }
     };
 
+    const MUSIC_FOLDERS = [
+      BASE_ASSET_URL,
+      BASE_ASSET_URL + "music/",
+      BASE_ASSET_URL + "musik/",
+      BASE_ASSET_URL + "audio/"
+    ];
+
     const bgMusic = document.getElementById("bgMusic");
     const musicToggle = document.getElementById("musicToggle");
-    let currentMusicUrl = "";
+    let musicCandidates = [];
+    let musicCandidateIdx = 0;
 
-    const resolveMusicUrl = (raw) => {
+    const buildMusicCandidates = (raw) => {
       const s = String(raw || "").trim();
-      if (!s || s === "-") return "";
-      if (/^https?:\/\//i.test(s)) return s;
+      if (!s || s === "-") return [BASE_ASSET_URL + MUSIC_INDEX[1].file];
+      if (/^https?:\/\//i.test(s)) return [s];
+
       const lower = s.toLowerCase();
+      let file = "";
 
-      // Cek jika berupa angka (misal: "1" atau "01")
       if (/^\d+$/.test(lower) && MUSIC_INDEX[parseInt(lower, 10)]) {
-        return BASE_ASSET_URL + MUSIC_INDEX[parseInt(lower, 10)].file;
-      }
-      // Cek kecocokan judul atau nama file
-      for (const item of Object.values(MUSIC_INDEX)) {
-        if (lower === item.title || lower === item.file || lower.includes(item.title)) {
-          return BASE_ASSET_URL + item.file;
+        file = MUSIC_INDEX[parseInt(lower, 10)].file;
+      } else {
+        for (const item of Object.values(MUSIC_INDEX)) {
+          if (lower === item.title || lower === item.file || lower.includes(item.title)) {
+            file = item.file;
+            break;
+          }
         }
+        if (!file && /\.mp3$/i.test(s)) file = s.replace(/^\/+/, "");
       }
-      // Jika langsung nama file .mp3
-      if (/\.mp3$/i.test(s)) return BASE_ASSET_URL + s.replace(/^\/+/, "");
-      return "";
-    };
 
-    const setMusicSource = (raw) => {
-      const url = resolveMusicUrl(raw) || (BASE_ASSET_URL + MUSIC_INDEX[1].file);
-      if (url && url !== currentMusicUrl) {
-        currentMusicUrl = url;
-        bgMusic.src = url;
-      }
+      if (!file) return [BASE_ASSET_URL + MUSIC_INDEX[1].file];
+      return MUSIC_FOLDERS.map((base) => base + file.replace(/^\/+/, ""));
     };
 
     const updateMusicBtn = (isPlaying) => {
@@ -1116,8 +1119,10 @@
     };
 
     const playMusic = async () => {
-      if (!currentMusicUrl) setMusicSource(params.get("musik") || params.get("music") || "1");
+      if (!bgMusic.src) setMusicSource(params.get("musik") || params.get("music") || "1", false);
       try {
+        bgMusic.muted = false;
+        bgMusic.volume = 1;
         await bgMusic.play();
         updateMusicBtn(true);
       } catch (_) {
@@ -1125,11 +1130,43 @@
       }
     };
 
-    // Set default musik awal (bisa dioverride dari URL atau Spreadsheet)
-    setMusicSource(params.get("musik") || params.get("music") || "1");
+    const setMusicSource = (raw, autoPlayAfterSet = false) => {
+      const nextList = buildMusicCandidates(raw);
+      const sameList =
+        nextList.length === musicCandidates.length &&
+        nextList.every((u, i) => u === musicCandidates[i]);
+      if (sameList && bgMusic.src) return;
+
+      musicCandidates = nextList;
+      musicCandidateIdx = 0;
+      bgMusic.src = musicCandidates[0];
+      bgMusic.load();
+      if (autoPlayAfterSet) playMusic();
+    };
+
+    bgMusic.addEventListener("playing", () => updateMusicBtn(true));
+    bgMusic.addEventListener("pause", () => updateMusicBtn(false));
+    bgMusic.addEventListener("ended", () => updateMusicBtn(false));
+    bgMusic.addEventListener("error", () => {
+      if (musicCandidateIdx + 1 < musicCandidates.length) {
+        musicCandidateIdx += 1;
+        bgMusic.src = musicCandidates[musicCandidateIdx];
+        bgMusic.load();
+        if (musicToggle.classList.contains("show")) playMusic();
+      } else {
+        updateMusicBtn(false);
+      }
+    });
+
+    setMusicSource(params.get("musik") || params.get("music") || "1", false);
 
     musicToggle.addEventListener("click", () => {
       if (bgMusic.paused) {
+        if (bgMusic.error && musicCandidates.length) {
+          musicCandidateIdx = 0;
+          bgMusic.src = musicCandidates[0];
+          bgMusic.load();
+        }
         playMusic();
       } else {
         bgMusic.pause();
@@ -1625,7 +1662,7 @@
 
           if (!urlTheme && (warna || tema)) applyTheme(warna || tema);
           if (!(params.get("musik") || params.get("music")) && musik) {
-            setMusicSource(musik);
+            setMusicSource(musik, !cover.classList.contains("hide"));
           }
           applyReligionVerse(agama || "islam");
 
