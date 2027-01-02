@@ -806,6 +806,7 @@
       0%   { transform: scaleX(1); }
       100% { transform: scaleX(0.24); }
     }
+    /* Lintasan terbang naik-turun & melengkung lembut di tepi layar */
     @keyframes bfFlyLeft1 {
       0%   { transform: translate3d(0px, 0px, 0) rotate(20deg) scale(0.95); }
       25%  { transform: translate3d(38px, -70px, 0) rotate(32deg) scale(1.05); }
@@ -840,6 +841,7 @@
       100% { transform: translate3d(440px, -90px, 0) rotate(48deg) scale(0.88); opacity: 0.2; }
     }
 
+    /* Posisi awal & kecepatan terbang masing-masing kupu-kupu */
     .bf-1 { left: 2px;  top: 42%; width: 28px; height: 28px; animation: bfFlyLeft1 11s ease-in-out infinite alternate; }
     .bf-2 { right: 4px; top: 48%; width: 24px; height: 24px; animation: bfFlyRight1 12.5s ease-in-out 0.6s infinite alternate; }
     .bf-3 { left: 4px;  top: 16%; width: 22px; height: 22px; animation: bfFlyLeft2 13s ease-in-out 1.2s infinite alternate; }
@@ -1144,50 +1146,7 @@
   </nav>
 
   <script>
-    const MUSIC_CONFIG = {
-      index: 6, // fallback index kolom 0-based (IDX.MUSIC)
-      headerPatterns: [/musik/, /lagu/],
-      baseUrl: "https://auvidamemory1.github.io/sederhana/",
-      defaultSrc: "https://auvidamemory1.github.io/sederhana/kabagyan.mp3",
-      tracks: {
-        menikahimu: "menikahimu.mp3",
-        menuabersama: "menua-bersama.mp3",
-        sampaijadidebu: "sampai-jadi-debu.mp3",
-        aminpalingserius: "amin-paling-serius.mp3",
-        tulangdannadi: "tulang-dan-nadi.mp3",
-        masaininantidanmasaindahlainnya: "masa-ini-nanti-dan-masa-indah-lainnya.mp3",
-        muara: "muara.mp3",
-        marryyou: "marry-you.mp3",
-        beautifulinwhite: "beautiful-in-white.mp3",
-        birdscallyourname: "birds-call-your-name.mp3",
-        iwannagrowoldwithyou: "i-wanna-grow-old-with-you.mp3",
-        jalaringtresna: "jalaring-tresna.mp3",
-        kabagyan: "kabagyan.mp3",
-        pujaningsih: "pujaningsih.mp3",
-        dayasmara: "dayasmara.mp3"
-      },
-      elementId: "bgMusic",
-      buttonId: "musicBtn",
-      resolveCol(cols, findColByHeader) {
-        return findColByHeader(this.headerPatterns, this.index);
-      },
-      resolveSrc(musicRaw, slugify) {
-        if (!musicRaw) return "";
-        const rawStr = String(musicRaw).trim();
-        const lower = rawStr.toLowerCase();
-        if (lower.startsWith("http://") || lower.startsWith("https://")) return rawStr;
-        if (/\.(mp3|wav|m4a|ogg)$/i.test(lower)) return this.baseUrl + rawStr.replace(/^\/+/, "");
-
-        const key = slugify(rawStr);
-        if (this.tracks[key]) return this.baseUrl + this.tracks[key];
-        for (const [k, file] of Object.entries(this.tracks)) {
-          if (key && (key.includes(k) || k.includes(key))) return this.baseUrl + file;
-        }
-        return this.baseUrl + rawStr.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") + ".mp3";
-      }
-    };
-
-    const BASE_SONG_URL = MUSIC_CONFIG.baseUrl;
+    const BASE_SONG_URL = "https://auvidamemory1.github.io/sederhana/";
     const params = new URLSearchParams(location.search);
     const to = (params.get("to") || "").trim();
     const guestNameEl = document.getElementById("guestName");
@@ -1229,9 +1188,8 @@
     const urlTheme = (params.get("tema") || params.get("warna") || "").trim().toLowerCase();
     if (urlTheme) applyTheme(urlTheme);
 
-    const audio = document.getElementById(MUSIC_CONFIG.elementId);
-    const musicBtn = document.getElementById(MUSIC_CONFIG.buttonId);
-    if (audio && !audio.getAttribute("src")) audio.src = MUSIC_CONFIG.defaultSrc;
+    const audio = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicBtn");
     let playing = false;
     const setMusic = async (play) => {
       if (play) {
@@ -1364,7 +1322,7 @@
 
     const IDX = {
       TIMESTAMP: 0, SHOPEE_USER: 1, ORDER_ID: 2, CONTACT: 3, THEME: 4, COLOR: 5,
-      MUSIC: MUSIC_CONFIG.index, COVER_COUPLE: 7, BRIDE_NAME: 8, BRIDE_PARENTS: 9, GROOM_NAME: 10,
+      MUSIC: 6, COVER_COUPLE: 7, BRIDE_NAME: 8, BRIDE_PARENTS: 9, GROOM_NAME: 10,
       GROOM_PARENTS: 11, WED_DATE: 12, AKAD_DETAIL: 13, RESEPSI_DETAIL: 14,
       ADDR_MAIN: 15, MAP_MAIN: 16, ADDR_2: 17, MAP_2: 18, STORY_1: 19, STORY_2: 20,
       STORY_3: 21, PHOTO_COVER: 22, PHOTO_BRIDE: 23, PHOTO_GROOM: 24,
@@ -1423,6 +1381,38 @@
       return "https://maps.google.com/maps?q=Surakarta&z=14&output=embed";
     };
 
+    const musicMap = {
+      "menikahimu": BASE_SONG_URL + "menikahimu.mp3",
+      "menuabersama": BASE_SONG_URL + "menua-bersama.mp3",
+      "sampaijadidebu": BASE_SONG_URL + "sampai-jadi-debu.mp3",
+      "aminpalingserius": BASE_SONG_URL + "amin-paling-serius.mp3",
+      "tulangdannadi": BASE_SONG_URL + "tulang-dan-nadi.mp3",
+      "masaininantidanmasaindahlainnya": BASE_SONG_URL + "masa-ini-nanti-dan-masa-indah-lainnya.mp3",
+      "muara": BASE_SONG_URL + "muara.mp3",
+      "marryyou": BASE_SONG_URL + "marry-you.mp3",
+      "beautifulinwhite": BASE_SONG_URL + "beautiful-in-white.mp3",
+      "birdscallyourname": BASE_SONG_URL + "birds-call-your-name.mp3",
+      "iwannagrowoldwithyou": BASE_SONG_URL + "i-wanna-grow-old-with-you.mp3",
+      "jalaringtresna": BASE_SONG_URL + "jalaring-tresna.mp3",
+      "kabagyan": BASE_SONG_URL + "kabagyan.mp3",
+      "pujaningsih": BASE_SONG_URL + "pujaningsih.mp3",
+      "dayasmara": BASE_SONG_URL + "dayasmara.mp3"
+    };
+
+    const resolveMusicSrc = (musicRaw) => {
+      if (!musicRaw) return "";
+      const rawStr = String(musicRaw).trim();
+      const lower = rawStr.toLowerCase();
+      if (lower.startsWith("http://") || lower.startsWith("https://")) return rawStr;
+      if (/\.(mp3|wav|m4a|ogg)$/i.test(lower)) return BASE_SONG_URL + rawStr.replace(/^\/+/, "");
+      const key = slugify(rawStr);
+      if (musicMap[key]) return musicMap[key];
+      for (const [k, v] of Object.entries(musicMap)) {
+        if (key && (key.includes(k) || k.includes(key))) return v;
+      }
+      return BASE_SONG_URL + rawStr.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") + ".mp3";
+    };
+
     const waitForKeyImages = (timeoutMs = 650) => {
       const imgs = Array.from(document.querySelectorAll(".cover-card .floral-photo-frame img, .hero-photo img, #sec-couple .floral-photo-frame img, .story-photo img, .gal-grid img, .closing-photo img"));
       if (!imgs.length) return Promise.resolve();
@@ -1441,15 +1431,6 @@
       const loader = document.getElementById("pageLoader");
       if (loader) loader.classList.add("hide");
     };
-
-    const LOADER_FAILSAFE_MS = 2500;
-    const loaderFailsafeTimer = setTimeout(hideLoader, LOADER_FAILSAFE_MS);
-    const safeHideLoader = () => {
-      clearTimeout(loaderFailsafeTimer);
-      hideLoader();
-    };
-    window.addEventListener("error", safeHideLoader);
-    window.addEventListener("unhandledrejection", safeHideLoader);
 
     const extractDriveId = (rawUrl) => {
       if (!rawUrl) return "";
@@ -1557,7 +1538,7 @@
         const COL = {
           THEME: findColByHeader([/^tema$/], IDX.THEME),
           COLOR: findColByHeader([/^warna$/], IDX.COLOR),
-          MUSIC: MUSIC_CONFIG.resolveCol(cols, findColByHeader),
+          MUSIC: findColByHeader([/musik/, /lagu/], IDX.MUSIC),
           COVER_COUPLE: findColByHeader([/nama cover pasangan/i], IDX.COVER_COUPLE),
           BRIDE_NAME: findColByHeader([/mempelai wanita/i], IDX.BRIDE_NAME),
           BRIDE_PARENTS: findColByHeader([/orang tua mempelai wanita/i], IDX.BRIDE_PARENTS),
@@ -1672,9 +1653,9 @@
             if (clImg) setImgWithFallback(clImg, gEntries[1] || gEntries[0], fallbackPool);
           }
 
-          const resolvedMusic = MUSIC_CONFIG.resolveSrc(musicRaw, slugify);
+          const resolvedMusic = resolveMusicSrc(musicRaw);
           if (resolvedMusic) {
-            const audioEl = document.getElementById(MUSIC_CONFIG.elementId);
+            const audioEl = document.getElementById("bgMusic");
             if (audioEl.src !== resolvedMusic) {
               audioEl.src = resolvedMusic;
               audioEl.load();
@@ -1806,7 +1787,7 @@
         console.warn("Gagal memuat data spreadsheet:", err);
       } finally {
         await waitForKeyImages(650);
-        safeHideLoader();
+        hideLoader();
       }
     }
     loadSpreadsheetData();
