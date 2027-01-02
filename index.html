@@ -1313,10 +1313,25 @@
         document.documentElement.setAttribute("data-theme", raw);
         document.body.setAttribute("data-theme", raw);
       }
+      try { localStorage.setItem(THEME_CACHE_KEY, chosen || raw); } catch (_) {}
+      const loaderEl = document.getElementById("pageLoader");
+      if (loaderEl) {
+        const cs = getComputedStyle(document.documentElement);
+        const outerBg = cs.getPropertyValue("--outer-bg").trim();
+        if (outerBg) loaderEl.style.background = outerBg;
+      }
     };
 
+    const THEME_CACHE_KEY = "theme_" + (slugify((params.get("wedding") || "").split("=")[0]) || "default");
     const urlTheme = (params.get("tema") || params.get("warna") || "").trim().toLowerCase();
-    if (urlTheme) applyTheme(urlTheme);
+    if (urlTheme) {
+      applyTheme(urlTheme);
+    } else {
+      try {
+        const cachedTheme = localStorage.getItem(THEME_CACHE_KEY);
+        if (cachedTheme) applyTheme(cachedTheme);
+      } catch (_) {}
+    }
 
     const applyReligionVerse = (religionRaw) => {
       const rel = String(religionRaw || "").trim().toLowerCase();
@@ -1350,24 +1365,65 @@
     audio.muted = false;
     audio.volume = 1;
 
+    let synthTimer = null;
+    let synthCtx = null;
+    const stopSynth = () => {
+      if (synthTimer) { clearInterval(synthTimer); synthTimer = null; }
+      if (synthCtx && synthCtx.state === "running") {
+        synthCtx.suspend().catch(() => {});
+      }
+    };
+    const startSynth = async () => {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return false;
+      if (!synthCtx) synthCtx = new AudioCtx();
+      if (synthCtx.state === "suspended") await synthCtx.resume();
+      const notes = [523.25, 659.25, 783.99, 659.25, 587.33, 783.99, 880.0, 783.99];
+      let step = 0;
+      const playNote = () => {
+        if (!synthCtx || synthCtx.state !== "running") return;
+        const now = synthCtx.currentTime;
+        const osc = synthCtx.createOscillator();
+        const gain = synthCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(notes[step % notes.length], now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.05, now + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.15);
+        osc.connect(gain);
+        gain.connect(synthCtx.destination);
+        osc.start(now);
+        osc.stop(now + 1.2);
+        step += 1;
+      };
+      stopSynth();
+      playNote();
+      synthTimer = setInterval(playNote, 950);
+      return true;
+    };
+
     const setMusic = async (play) => {
       if (!audio) return;
       if (play) {
         audio.muted = false;
+        audio.volume = 1;
         if (!audio.src) {
           audio.src = desiredMusicSrc || (BASE_SONG_URL + "kabagyan.mp3");
           audio.load();
         }
         try {
           await audio.play();
+          stopSynth();
           playing = true;
           musicBtn.textContent = "❚❚";
         } catch (_) {
-          playing = false;
-          musicBtn.textContent = "♪";
+          const ok = await startSynth().catch(() => false);
+          playing = ok;
+          musicBtn.textContent = ok ? "❚❚" : "♪";
         }
       } else {
         audio.pause();
+        stopSynth();
         playing = false;
         musicBtn.textContent = "♪";
       }
